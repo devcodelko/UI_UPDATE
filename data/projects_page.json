@@ -1,0 +1,26 @@
+{
+    "hero": {
+        "subtitle": "Project Portfolio",
+        "title": "Results-Driven Projects & Case Studies"
+    },
+    "review": {
+        "quote": "“The team at @Varion Advisors is incredibly dedicated, knowledgeable, and helpful. The delivered platforms were robust, modern, and high performing.”",
+        "highlight_word": "@Varion Advisors",
+        "author_title": "Enterprise Partner",
+        "author_role": "Technology Lead",
+        "show_share": true
+    },
+    "screenshots": [
+        "assets/img/screenshots/apps/credil-4.png",
+        "assets/img/screenshots/apps/training-2.png",
+        "assets/img/screenshots/apps/daylogs-2.png",
+        "assets/img/screenshots/apps/geotagging-2.png",
+        "assets/img/screenshots/apps/credil-5.png",
+        "assets/img/screenshots/apps/training-3.png",
+        "assets/img/screenshots/apps/daylogs-3.png",
+        "assets/img/screenshots/apps/geotagging-4.png",
+        "assets/img/screenshots/apps/daylogs-4.png",
+        "assets/img/screenshots/apps/geotagging-3.png",
+        "assets/img/screenshots/apps/credil-4.png"
+    ]
+}

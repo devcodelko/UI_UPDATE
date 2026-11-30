@@ -1,0 +1,525 @@
+[
+    {
+        "id": 32,
+        "title": "QA Testing AI in 2026 - Updated Title",
+        "slug": "qa-testing-ai-1795772989",
+        "category": "Technology",
+        "category_label": "Technology",
+        "author": "QA Automation Engineer",
+        "date": "November 27, 2026",
+        "image": "assets/img/blog/b1.jpg",
+        "excerpt": "An automated test article exploring quality assurance.",
+        "content": "<p>Full content of the automated test article.</p>",
+        "tags": [
+            "QA",
+            "Testing",
+            "PHP"
+        ],
+        "created_at": "2026-11-27 15:19:49",
+        "category_slug": "technology"
+    },
+    {
+        "id": 28,
+        "title": "Data Warehouse VS Data Lake : Key Differences",
+        "slug": "data-warehouse-vs-data-lake-key-differences",
+        "category": "comparison",
+        "category_label": "Comparison",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/DataWarehouseVSDataLake_9709.png",
+        "excerpt": "As the volume of data grows daily, businesses seek innovative ways and techniques to effectively leverage their data to the fullest. Two key...",
+        "content": "As the volume of data grows daily, businesses seek innovative ways and techniques to effectively leverage their data to the fullest. Two key...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Comparison",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 27,
+        "title": "DeepSeek AI and ChatGPT : Which AI is better",
+        "slug": "deepseek-ai-and-chatgpt-which-ai-is-better",
+        "category": "comparison",
+        "category_label": "Comparison",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/deepseek-ai-and-chatgpt.jpg",
+        "excerpt": "Artificial intelligence is transforming the way we interact with technology, and two powerful AI models&amp;mdash;DeepSeek AI and ChatGPT AI&amp;mda...",
+        "content": "Artificial intelligence is transforming the way we interact with technology, and two powerful AI models&amp;mdash;DeepSeek AI and ChatGPT AI&amp;mda...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Comparison",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 26,
+        "title": "AR, MR, VR and XR",
+        "slug": "ar-mr-vr-and-xr",
+        "category": "comparison",
+        "category_label": "Comparison",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/ar-mr-vr-and-xr.jpg",
+        "excerpt": "In the ever-evolving world of immersive technology, terms like AR (Augmented Reality), MR (Mixed Reality), VR (Virtual Reality), and XR (Ext...",
+        "content": "In the ever-evolving world of immersive technology, terms like AR (Augmented Reality), MR (Mixed Reality), VR (Virtual Reality), and XR (Ext...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Comparison",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 25,
+        "title": "What is the difference between Responsible AI and Ethical AI?",
+        "slug": "what-is-the-difference-between-responsible-ai-and-ethical-ai",
+        "category": "comparison",
+        "category_label": "Comparison",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/responsible-ai-and-ethical-ai.jpg",
+        "excerpt": "Artificial Intelligence (AI) is rapidly transforming industries and societies, raising important questions about its fairness, safety, and s...",
+        "content": "Artificial Intelligence (AI) is rapidly transforming industries and societies, raising important questions about its fairness, safety, and s...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Comparison",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 24,
+        "title": "9+ Best Duolingo Alternatives Everyone Must Know",
+        "slug": "9-best-duolingo-alternatives-everyone-must-know",
+        "category": "ai-tools",
+        "category_label": "AI Tools",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/duolingo-alternatives.jpg",
+        "excerpt": "Duolingo is one of the most popular language-learning apps, but it&amp;rsquo;s not the perfect fit for everyone. Whether you&#39;re looking for more...",
+        "content": "Duolingo is one of the most popular language-learning apps, but it&amp;rsquo;s not the perfect fit for everyone. Whether you&#39;re looking for more...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "AI Tools",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 23,
+        "title": "Chat GPT5",
+        "slug": "chat-gpt5",
+        "category": "ai-tools",
+        "category_label": "AI Tools",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/chat-gpt-5.jpg",
+        "excerpt": "ChatGPT 5 is the latest and most advanced AI conversational model by OpenAI, designed to deliver smarter, faster, and more human-like intera...",
+        "content": "ChatGPT 5 is the latest and most advanced AI conversational model by OpenAI, designed to deliver smarter, faster, and more human-like intera...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "AI Tools",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 22,
+        "title": "AI Voice Assistant – Impact on the Future",
+        "slug": "ai-voice-assistant-impact-on-the-future",
+        "category": "ai-tools",
+        "category_label": "AI Tools",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/ai-voice-assistant.jpg",
+        "excerpt": "In recent times, Artificial Intelligence (AI) has evolved so fast and positioned itself in almost every sector and industry robustly. Voice ...",
+        "content": "In recent times, Artificial Intelligence (AI) has evolved so fast and positioned itself in almost every sector and industry robustly. Voice ...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "AI Tools",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 21,
+        "title": "Cloud Computing: Why It Has Become a Business Necessity?",
+        "slug": "cloud-computing-why-it-has-become-a-business-necessity",
+        "category": "ai-tools",
+        "category_label": "AI Tools",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/cloud-computing.jpg",
+        "excerpt": "Cloud computing is no longer just another IT upgrade. It has moved far beyond an experiment and useful technology. It was history when optin...",
+        "content": "Cloud computing is no longer just another IT upgrade. It has moved far beyond an experiment and useful technology. It was history when optin...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "AI Tools",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 20,
+        "title": "What Is UI Design?",
+        "slug": "what-is-ui-design",
+        "category": "development",
+        "category_label": "Development",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/what-is-ui-design.jpg",
+        "excerpt": "In the digital world, where websites, mobile apps, and software play a crucial role in our daily lives, User Interface (UI) Design has becom...",
+        "content": "In the digital world, where websites, mobile apps, and software play a crucial role in our daily lives, User Interface (UI) Design has becom...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Development",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 19,
+        "title": "XML vs HTML",
+        "slug": "xml-vs-html",
+        "category": "development",
+        "category_label": "Development",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/xml-vs-html.jpg",
+        "excerpt": "When working with web technologies, it&#39;s important to understand the difference between XML (eXtensible Markup Language) and HTML (HyperText...",
+        "content": "When working with web technologies, it&#39;s important to understand the difference between XML (eXtensible Markup Language) and HTML (HyperText...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Development",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 18,
+        "title": "Hotfix Update In 2025",
+        "slug": "hotfix-update-in-2025",
+        "category": "development",
+        "category_label": "Development",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/hotfix-updat.jpg",
+        "excerpt": "A hotfix system update is an immediate, targeted solution deployed to correct critical issues in a software application or system, outside t...",
+        "content": "A hotfix system update is an immediate, targeted solution deployed to correct critical issues in a software application or system, outside t...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Development",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 17,
+        "title": "Cyber Security: Threat/Attacks, Security and Best Practices",
+        "slug": "cyber-security-threat-attacks-security-and-best-practices",
+        "category": "development",
+        "category_label": "Development",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/cyber-security-threats.jpg",
+        "excerpt": "If you want to keep intruders away from your home, what precaution will you take in the first place? The simplest answer is locking your doo...",
+        "content": "If you want to keep intruders away from your home, what precaution will you take in the first place? The simplest answer is locking your doo...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Development",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 16,
+        "title": "VIHAAN: India’s Small Chip with A Big Message to The World!",
+        "slug": "vihaan-india-s-small-chip-with-a-big-message-to-the-world",
+        "category": "development",
+        "category_label": "Development",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/vihaan-semiconductor-silicon-chip.png",
+        "excerpt": "Can a small silicon chip make a difference in a superpower vs. a &#39;wanna-be&#39; superpower nation? Yes, it is. A tiny semiconductor chip can com...",
+        "content": "Can a small silicon chip make a difference in a superpower vs. a &#39;wanna-be&#39; superpower nation? Yes, it is. A tiny semiconductor chip can com...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Development",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 15,
+        "title": "What is Hyperintelligence AI and It’s Difference?",
+        "slug": "what-is-hyperintelligence-ai-and-it-s-difference",
+        "category": "artificial-intelligence",
+        "category_label": "Artificial Intelligence",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/hyperintelligence-ai.jpg",
+        "excerpt": "In the age of rapid technological advancement, terms like Artificial Intelligence (AI) have become commonplace, but emerging concepts such a...",
+        "content": "In the age of rapid technological advancement, terms like Artificial Intelligence (AI) have become commonplace, but emerging concepts such a...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Artificial Intelligence",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 14,
+        "title": "Top Courses in AI (for non-programmers, non-IT people)",
+        "slug": "top-courses-in-ai-for-non-programmers-non-it-people",
+        "category": "artificial-intelligence",
+        "category_label": "Artificial Intelligence",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/courses-in-ai.jpg",
+        "excerpt": "Artificial Intelligence (AI) is rapidly transforming industries, revolutionizing the way we work, communicate, and make decisions. While AI ...",
+        "content": "Artificial Intelligence (AI) is rapidly transforming industries, revolutionizing the way we work, communicate, and make decisions. While AI ...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Artificial Intelligence",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 13,
+        "title": "Ethics in AI: New Concern of the World",
+        "slug": "ethics-in-ai-new-concern-of-the-world",
+        "category": "artificial-intelligence",
+        "category_label": "Artificial Intelligence",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/ethics-in-ai.jpg",
+        "excerpt": "&amp;ldquo;With great power comes great responsibility&amp;rdquo;, Uncle Ben advised Peter Parker (in the Spiderman movie), without realizing that t...",
+        "content": "&amp;ldquo;With great power comes great responsibility&amp;rdquo;, Uncle Ben advised Peter Parker (in the Spiderman movie), without realizing that t...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Artificial Intelligence",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 12,
+        "title": "AI in Healthcare: Role, Demands, Uses, Applications, Benefits, and Challenges",
+        "slug": "ai-in-healthcare-role-demands-uses-applications-benefits-and-challenges",
+        "category": "artificial-intelligence",
+        "category_label": "Artificial Intelligence",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/ai-in-healthcare.jpg",
+        "excerpt": "Suppose you are in a waiting room of a hospital or nursing home for your normal routine medical check-up. Everything is familiar and normal ...",
+        "content": "Suppose you are in a waiting room of a hospital or nursing home for your normal routine medical check-up. Everything is familiar and normal ...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Artificial Intelligence",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 11,
+        "title": "Agentic AI: Top Features, Examples, and Works",
+        "slug": "agentic-ai-top-features-examples-and-works",
+        "category": "artificial-intelligence",
+        "category_label": "Artificial Intelligence",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/agentic-ai-features.jpg",
+        "excerpt": "Artificial Intelligence (AI) is swiftly becoming an essential part of institutions and individuals. AI generally responds to commands or pri...",
+        "content": "Artificial Intelligence (AI) is swiftly becoming an essential part of institutions and individuals. AI generally responds to commands or pri...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Artificial Intelligence",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 10,
+        "title": "Low-Code/No-Code: The Tool of the Future",
+        "slug": "low-code-no-code-the-tool-of-the-future",
+        "category": "trending",
+        "category_label": "Trending",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/low-code-no-code-lcnc.jpg",
+        "excerpt": "As the automation process is revolutionizing in the modern era, the demand for advanced automation and IT modernization has rapidly grown. B...",
+        "content": "As the automation process is revolutionizing in the modern era, the demand for advanced automation and IT modernization has rapidly grown. B...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Trending",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 9,
+        "title": "The Digital Divide – The Big Challenge in Digital Progress",
+        "slug": "the-digital-divide-the-big-challenge-in-digital-progress",
+        "category": "trending",
+        "category_label": "Trending",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/digital-transformation-challenges.png",
+        "excerpt": "- Your son is at high school, and his science teacher emails an assignment regarding the rainwater harvesting system project at 7 pm. - You ...",
+        "content": "- Your son is at high school, and his science teacher emails an assignment regarding the rainwater harvesting system project at 7 pm. - You ...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Trending",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 8,
+        "title": "Google Spam Update June 2026 Know Everything Before its’ Late!",
+        "slug": "google-spam-update-june-2026-know-everything-before-its-late",
+        "category": "trending",
+        "category_label": "Trending",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/google-spam-update.png",
+        "excerpt": "As the buzz was going around, Google rolled out its spam update. On June 24, 2026, Google officially launched its much-expected spam update....",
+        "content": "As the buzz was going around, Google rolled out its spam update. On June 24, 2026, Google officially launched its much-expected spam update....\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Trending",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 7,
+        "title": "Cybercrime: The ‘Hydra’ of Digital World, Growing Every Day in INDIA",
+        "slug": "cybercrime-the-hydra-of-digital-world-growing-every-day-in-india",
+        "category": "trending",
+        "category_label": "Trending",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/cybercrime.jpg",
+        "excerpt": "Cyber fraud, cybercrimes, online scams, and digital arrest. These are no more unfamiliar words to anyone. Today, cybercrime no longer seems ...",
+        "content": "Cyber fraud, cybercrimes, online scams, and digital arrest. These are no more unfamiliar words to anyone. Today, cybercrime no longer seems ...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Trending",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 6,
+        "title": "ABCD: Accused By Cybercriminals of Digital Arrest!",
+        "slug": "abcd-accused-by-cybercriminals-of-digital-arrest",
+        "category": "trending",
+        "category_label": "Trending",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/digital-arrest-cybercrime-senior-citizen-online-scam.png",
+        "excerpt": "The Increasing Cybercrime Threat, Targeting Indian Seniors National Cyber Security Awareness Month (NCSAM)-October 2026 Special Imagine you ...",
+        "content": "The Increasing Cybercrime Threat, Targeting Indian Seniors National Cyber Security Awareness Month (NCSAM)-October 2026 Special Imagine you ...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Trending",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 5,
+        "title": "Data Privacy Concerns – Importance, Threat and Precautions",
+        "slug": "data-privacy-concerns-importance-threat-and-precautions",
+        "category": "technology",
+        "category_label": "Technology",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/data-privacy-concerns.jpg",
+        "excerpt": "On the internet, there are various definitions of &amp;lsquo;Data&amp;rsquo;, all sum up to this- &amp;lsquo;the information, especially facts, numbers,...",
+        "content": "On the internet, there are various definitions of &amp;lsquo;Data&amp;rsquo;, all sum up to this- &amp;lsquo;the information, especially facts, numbers,...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Technology",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 4,
+        "title": "Robotics Process Automation: Benefits and Importance",
+        "slug": "robotics-process-automation-benefits-and-importance",
+        "category": "technology",
+        "category_label": "Technology",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/robotics-process-automation.jpg",
+        "excerpt": "Robotic Process Automation, RPA, as its name suggests, is a kind of business process automation. RPA is based on software robots (bots) or a...",
+        "content": "Robotic Process Automation, RPA, as its name suggests, is a kind of business process automation. RPA is based on software robots (bots) or a...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Technology",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 3,
+        "title": "DevSecOps: Principles, Practices, Benefits and Challenges",
+        "slug": "devsecops-principles-practices-benefits-and-challenges",
+        "category": "technology",
+        "category_label": "Technology",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/devsecops.jpg",
+        "excerpt": "During the previous time, it was actually a custom that security features and practices were monitored only at the last stages in the softwa...",
+        "content": "During the previous time, it was actually a custom that security features and practices were monitored only at the last stages in the softwa...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Technology",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 2,
+        "title": "What is Front-End Development?",
+        "slug": "what-is-front-end-development",
+        "category": "technology",
+        "category_label": "Technology",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/front-end-web-development.jpg",
+        "excerpt": "Every website, application, or other development project needs an engaging, attractive, and well-informed design to enhance its number of vi...",
+        "content": "Every website, application, or other development project needs an engaging, attractive, and well-informed design to enhance its number of vi...\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Technology",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 1,
+        "title": "Data Silos – The Biggest Barrier for The Businesses",
+        "slug": "data-silos-the-biggest-barrier-for-the-businesses",
+        "category": "technology",
+        "category_label": "Technology",
+        "author": "Varion Advisors",
+        "date": "October 28, 2024",
+        "image": "assets/img/blog/varion/data-silos.jpg",
+        "excerpt": "In the era of advancing AI, most of the people must have heard, &amp;lsquo;Data is the New Oil.&#39; Right! But it is not. Yes, you......",
+        "content": "In the era of advancing AI, most of the people must have heard, &amp;lsquo;Data is the New Oil.&#39; Right! But it is not. Yes, you......\n\nAt Varion Advisors Analytics (VAA), we continue to monitor emerging industry trends, digital transformation imperatives, and next-generation architectural standards. Our intelligence team advises enterprises and governmental bodies on turning complex operational challenges into scalable, high-performance competitive advantages.",
+        "tags": [
+            "Technology",
+            "Analysis",
+            "Insights"
+        ],
+        "created_at": "2026-11-27 14:04:05"
+    }
+]

@@ -1,0 +1,142 @@
+[
+    {
+        "id": 1,
+        "title": "Product Designer",
+        "full_title": "Creative Product Designer (UI/UX Expert)",
+        "slug": "product-designer",
+        "department": "Product Design & UX",
+        "tag": "Design / Creative",
+        "location": "Lucknow & Mumbai (Hybrid)",
+        "type": "Full Time",
+        "experience": "2 - 5 Years",
+        "vacancy": "02 Openings",
+        "salary": "₹ 8.0 - 15.0 LPA / Competitive",
+        "overview": "At Varion Advisors Analytics (VAA), we engineer state-of-the-art enterprise platforms, data analytics solutions, and human-centric digital experiences. We are looking for an innovative Product Designer who thrives at the intersection of clarity, design excellence, and scalable technology to craft impactful interfaces for both government and corporate initiatives.",
+        "responsibilities": [
+            "Conceptualize and craft intuitive user experiences, interactive prototypes, and production-ready design systems using Figma and Adobe Creative Suite.",
+            "Collaborate with cross-functional product managers, data analysts, and front-end engineering teams to translate complex workflow requirements into frictionless user interfaces.",
+            "Conduct user research, journey mapping, and usability testing to ensure design accessibility and optimal engagement across desktop and mobile devices.",
+            "Develop engaging branded visual assets, dashboards, marketing collateral, and digital studio graphics adhering to Varion brand guidelines."
+        ],
+        "requirements": [
+            "Bachelor s or Masters degree in Design, Computer Science, Human-Computer Interaction (HCI), or equivalent hands-on experience.",
+            "Demonstrated mastery of Figma, Adobe XD, Photoshop, Illustrator, and rapid wireframing & prototyping tools with a strong portfolio.",
+            "Solid grasp of typography, layout composition, responsive design constraints, and accessibility standards (WCAG 2.1).",
+            "Strong analytical problem-solving abilities and effective communication skills to articulate design decisions to executive stakeholders."
+        ],
+        "is_active": 1,
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 2,
+        "title": "Website Developer",
+        "full_title": "Senior Full-Stack Website Developer",
+        "slug": "website-developer",
+        "department": "Web Engineering & Cloud",
+        "tag": "Engineering / Web",
+        "location": "Lucknow & Mumbai (Hybrid)",
+        "type": "Full Time",
+        "experience": "3 - 6 Years",
+        "vacancy": "03 Openings",
+        "salary": "₹ 10.0 - 18.0 LPA / Competitive",
+        "overview": "We are seeking a seasoned Website Developer to architect, optimize, and maintain responsive, high-performance web applications and portals for Varion Advisors and client ecosystems across Uttar Pradesh and national enterprises.",
+        "responsibilities": [
+            "Architect clean, modular, and maintainable web applications using modern JavaScript/TypeScript, React/Vue, HTML5, CSS3/SCSS, and Node.js.",
+            "Ensure lightning-fast page loading speeds, pixel-perfect responsiveness across all screen sizes, and cross-browser compatibility.",
+            "Integrate RESTful APIs, third-party authentication services, analytics engines, and database backends with robust security.",
+            "Implement automated testing, CI/CD pipelines, and adhere to security best practices regarding data privacy and web vulnerabilities."
+        ],
+        "requirements": [
+            "B.Tech / MCA or equivalent in Computer Science or related engineering discipline.",
+            "3+ years of production experience in frontend and full-stack web application development.",
+            "Deep command of modern front-end frameworks, REST API integration, Git version control, and performance optimization.",
+            "Familiarity with cloud hosting (AWS, Cloudflare, Azure) and database management (PostgreSQL, MongoDB, MySQL)."
+        ],
+        "is_active": 1,
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 4,
+        "title": "UI & UX Designer",
+        "full_title": "Lead UI & UX Designer",
+        "slug": "ui-ux-designer",
+        "department": "Product Design & UX",
+        "tag": "Design / Experience",
+        "location": "Lucknow & Mumbai (Hybrid)",
+        "type": "Full Time",
+        "experience": "1 - 3 Years",
+        "vacancy": "02 Openings",
+        "salary": "₹ 6.5 - 12.0 LPA / Competitive",
+        "overview": "We are looking for an empathetic, detail-obsessed UI & UX Designer to build elegant design solutions for data visualization dashboards, mobile applications, and citizen service portals.",
+        "responsibilities": [
+            "Design intuitive user flows, interaction models, wireframes, and high-fidelity mockups for web and mobile applications.",
+            "Build and maintain scalable design systems, component libraries, and style tokens in Figma.",
+            "Conduct stakeholder interviews, heuristic evaluations, and user testing sessions to iterate on product friction points.",
+            "Partner closely with front-end developers during sprint implementation to ensure impeccable design quality."
+        ],
+        "requirements": [
+            "Degree or diploma in Interaction Design, Graphic Arts, or related field with a compelling design portfolio.",
+            "Proficiency in Figma, FigJam, Sketch, and prototyping tools (Principle, ProtoPie, or Adobe After Effects).",
+            "Deep understanding of grid systems, visual hierarchy, micro-interactions, and accessibility standards.",
+            "Ability to break down complex institutional data workflows into delightfully simple interfaces."
+        ],
+        "is_active": 1,
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 5,
+        "title": "Content Writer",
+        "full_title": "Strategic Technology & Marketing Content Writer",
+        "slug": "content-writer",
+        "department": "Brand Communications & Research",
+        "tag": "Marketing / Editorial",
+        "location": "Lucknow & Mumbai (Hybrid)",
+        "type": "Full Time",
+        "experience": "2 - 4 Years",
+        "vacancy": "01 Opening",
+        "salary": "₹ 5.5 - 10.0 LPA / Competitive",
+        "overview": "Varion Advisors Analytics is looking for an articulate Technical and Marketing Content Writer to articulate our technological breakthroughs, draft insightful whitepapers, and craft engaging digital thought-leadership pieces.",
+        "responsibilities": [
+            "Research and write in-depth blog posts, industry analyses, whitepapers, and case studies on data analytics, AI, and cybersecurity.",
+            "Craft crisp, persuasive copy for landing pages, social media campaigns, newsletters, and corporate presentation decks.",
+            "Collaborate with subject matter experts and leadership to translate technical achievements into compelling narratives.",
+            "Optimize digital content for search engines (SEO) using keywords, structured formatting, and clear calls-to-action."
+        ],
+        "requirements": [
+            "Bachelor’s or Master’s in English, Journalism, Mass Communication, or related discipline.",
+            "Outstanding written and verbal English communication skills with impeccable grammar and style.",
+            "Demonstrated experience writing about technology, data science, SaaS, or financial advisory.",
+            "Familiarity with SEO keyword research tools, content management systems, and social media trends."
+        ],
+        "is_active": 1,
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 6,
+        "title": "iOS & Android Developer",
+        "full_title": "Senior Mobile Application Developer (iOS & Android)",
+        "slug": "ios-app-developer",
+        "department": "Mobile Technology Division",
+        "tag": "Engineering / Mobile",
+        "location": "Lucknow & Mumbai (Hybrid)",
+        "type": "Full Time",
+        "experience": "3 - 6 Years",
+        "vacancy": "02 Openings",
+        "salary": "₹ 10.0 - 18.0 LPA / Competitive",
+        "overview": "Lead the development and scaling of our enterprise mobile ecosystem (including apps such as Credil, Daylogs, Training, and GeoTagging) serving thousands of field workers and institutional users across India.",
+        "responsibilities": [
+            "Design and engineer robust cross-platform or native mobile apps using Flutter, React Native, Swift (iOS), and Kotlin (Android).",
+            "Integrate background GPS geolocation, offline sync, push notifications, and hardware sensor telemetry with high reliability.",
+            "Ensure high code quality, automated unit testing, memory profiling, and smooth deployment to Google Play Store and Apple App Store.",
+            "Collaborate with backend engineers to define scalable GraphQL/REST endpoints and secure JWT authentication."
+        ],
+        "requirements": [
+            "B.Tech / MCA or equivalent computer engineering degree.",
+            "3+ years of hands-on mobile development experience with published apps in production.",
+            "Solid understanding of mobile architecture (BLoC, Provider, Redux, or MVVM), offline databases (SQLite/Hive), and REST APIs.",
+            "Experience with Google Play Console and Apple App Store submission protocols and performance optimization."
+        ],
+        "is_active": 1,
+        "created_at": "2026-11-27 14:04:05"
+    }
+]

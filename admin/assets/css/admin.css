@@ -1,0 +1,1047 @@
+/**
+ * Varion Consulting - Admin Dashboard Theme
+ * Modern, refined, responsive administrative interface with smooth micro-animations.
+ */
+
+:root {
+  --admin-primary: #0f2744;
+  --admin-accent: #f37021;
+  --admin-accent-hover: #d95e12;
+  --admin-sidebar-bg: #0b1a28;
+  --admin-sidebar-hover: #172b3c;
+  --admin-sidebar-active: #f37021;
+  --admin-bg: #f8fafc;
+  --admin-card-bg: #ffffff;
+  --admin-text-dark: #0f172a;
+  --admin-text-muted: #64748b;
+  --admin-border: #e2e8f0;
+  --admin-radius: 12px;
+  --admin-transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--admin-bg);
+  color: var(--admin-text-dark);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Page Entrance Animation */
+@keyframes adminPageEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.admin-content {
+  animation: adminPageEntrance 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  padding: 30px 32px;
+  flex: 1;
+}
+
+/* Sidebar Container */
+.admin-sidebar {
+  width: 260px;
+  background-color: var(--admin-sidebar-bg);
+  height: 100vh;
+  max-height: 100vh;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. Fixed Top Brand Header */
+.admin-sidebar-brand {
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.admin-sidebar-brand a {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 7px 14px;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: var(--admin-transition);
+  text-decoration: none;
+}
+
+.admin-sidebar-brand a:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.admin-sidebar-brand img {
+  height: 28px;
+  width: auto;
+  max-width: 145px;
+  object-fit: contain;
+  display: block;
+}
+
+/* 2. Scrollable Middle Menu Body */
+.admin-sidebar-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+/* Custom sleek scrollbar for middle menu body */
+.admin-sidebar-body::-webkit-scrollbar {
+  width: 5px;
+}
+.admin-sidebar-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+.admin-sidebar-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+}
+.admin-sidebar-body::-webkit-scrollbar-thumb:hover {
+  background: var(--admin-accent);
+}
+
+.admin-nav {
+  padding: 14px 14px 20px;
+  list-style: none;
+  margin: 0;
+}
+
+/* 3. Fixed Bottom Footer with Logout Button */
+.admin-sidebar-footer {
+  flex-shrink: 0;
+  padding: 14px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.admin-sidebar-logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: var(--admin-transition);
+}
+
+.admin-sidebar-logout-btn:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+  transform: translateY(-1px);
+}
+
+.admin-nav-header {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #64748b;
+  padding: 16px 14px 6px;
+  font-weight: 700;
+}
+
+.admin-nav-item {
+  margin-bottom: 4px;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-radius: 9px;
+  transition: var(--admin-transition);
+}
+
+.admin-nav-link i {
+  font-size: 16px;
+  width: 24px;
+  margin-right: 12px;
+  text-align: center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-nav-link:hover {
+  color: #ffffff;
+  background-color: var(--admin-sidebar-hover);
+  transform: translateX(3px);
+}
+
+.admin-nav-link:hover i {
+  transform: scale(1.15);
+}
+
+.admin-nav-link.active {
+  color: #ffffff;
+  background-color: var(--admin-accent);
+  box-shadow: 0 4px 14px rgba(243, 112, 33, 0.35);
+}
+
+.admin-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Main Content Area */
+.admin-main {
+  margin-left: 260px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Top Navbar */
+.admin-topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--admin-border);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.admin-topbar-title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--admin-primary);
+}
+
+.admin-user-menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Cards & Stats */
+.admin-card {
+  background: #ffffff;
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 6px 16px -2px rgba(16, 42, 67, 0.03);
+  margin-bottom: 24px;
+  overflow: hidden;
+  transition: var(--admin-transition);
+}
+
+.admin-card-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--admin-border);
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-card-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--admin-primary);
+}
+
+.admin-card-body {
+  padding: 26px 28px;
+}
+
+/* Stat Box */
+.stat-box {
+  background: #ffffff;
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: var(--admin-transition);
+}
+
+.stat-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -5px rgba(16, 42, 67, 0.12);
+  border-color: #cbd5e1;
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stat-box:hover .stat-icon {
+  transform: scale(1.08);
+}
+
+.stat-icon.primary { background: rgba(16, 42, 67, 0.08); color: var(--admin-primary); }
+.stat-icon.accent { background: rgba(243, 112, 33, 0.12); color: var(--admin-accent); }
+.stat-icon.success { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+.stat-icon.info { background: rgba(14, 165, 233, 0.12); color: #0ea5e9; }
+.stat-icon.purple { background: rgba(139, 92, 246, 0.12); color: #8b5cf6; }
+
+.stat-value {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--admin-primary);
+  line-height: 1.1;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 13.5px;
+  color: var(--admin-text-muted);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* Tables */
+.admin-table {
+  width: 100%;
+  margin: 0;
+}
+
+.admin-table th {
+  background-color: #f8fafc;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--admin-text-muted);
+  font-weight: 700;
+  border-bottom: 1px solid var(--admin-border);
+  padding: 14px 18px;
+}
+
+.admin-table td {
+  padding: 14px 18px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--admin-border);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+}
+
+.admin-table tr:hover td {
+  background-color: #f8fafc;
+}
+
+/* Action Buttons Alignment & Layout */
+.admin-table th:last-child,
+.admin-table td:last-child,
+.admin-table th.text-end,
+.admin-table td.text-end {
+  white-space: nowrap !important;
+  text-align: right;
+  width: 1%;
+}
+
+.action-btns,
+.admin-table td.text-end,
+.admin-table td:last-child {
+  white-space: nowrap !important;
+}
+
+.admin-table td .btn-sm:not(.btn-has-text):not(.btn-link) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  padding: 0 !important;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1;
+  vertical-align: middle;
+  margin: 0 2px !important;
+  transition: var(--admin-transition);
+}
+
+.admin-table td .btn-sm:not(.btn-has-text):not(.btn-link):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Action / Utility Buttons with Text inside Tables (e.g. Download CV, View Details) */
+.admin-table td .btn-has-text,
+.admin-table td .btn-sm.btn-has-text {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto !important;
+  height: auto !important;
+  min-height: 32px;
+  padding: 5px 14px !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 6px;
+  white-space: nowrap !important;
+  vertical-align: middle;
+  margin: 0 2px !important;
+  transition: var(--admin-transition);
+}
+
+.admin-table td .btn-has-text:hover,
+.admin-table td .btn-sm.btn-has-text:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Forms & Inputs */
+.form-label {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--admin-text-dark);
+  letter-spacing: -0.01em;
+  margin-bottom: 7px;
+}
+
+.form-control, .form-select {
+  border-radius: 9px;
+  border: 1.5px solid #cbd5e1;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: var(--admin-transition);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 0 3.5px rgba(243, 112, 33, 0.18);
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: #94a3b8;
+  font-size: 13.5px;
+}
+
+/* Buttons */
+.btn-admin-primary, .btn-primary-admin {
+  background-color: var(--admin-accent);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+  border-radius: 9px;
+  padding: 10px 20px;
+  transition: var(--admin-transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-admin-primary:hover, .btn-primary-admin:hover {
+  background-color: var(--admin-accent-hover);
+  color: #ffffff;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 14px rgba(243, 112, 33, 0.35);
+}
+
+.btn-outline-admin {
+  border: 1.5px solid var(--admin-border);
+  background: #ffffff;
+  color: var(--admin-text-dark);
+  font-weight: 600;
+  font-size: 13.5px;
+  border-radius: 9px;
+  padding: 9px 18px;
+  transition: var(--admin-transition);
+}
+
+.btn-outline-admin:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+/* Badges */
+.badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Nav Pills */
+.nav-pills .nav-link {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--admin-text-muted);
+  border-radius: 8px;
+  transition: var(--admin-transition);
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--admin-primary);
+  color: #ffffff;
+}
+
+/* SweetAlert2 Modal & Toast Custom Themes */
+.swal2-popup.varion-swal-modal {
+  border-radius: 16px !important;
+  padding: 28px !important;
+  font-family: inherit !important;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+}
+
+.swal2-title {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.02em !important;
+}
+
+.swal2-html-container {
+  font-size: 14px !important;
+  color: #475569 !important;
+  line-height: 1.6 !important;
+}
+
+/* SweetAlert2 Buttons & Action Spacing Fix (Only for confirmation modals, never toasts) */
+.swal2-popup.varion-swal-modal .swal2-actions,
+.swal2-actions-custom {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  margin-top: 24px !important;
+  width: 100% !important;
+}
+
+.swal2-popup.varion-swal-modal .swal2-actions button:not([style*="display: none"]):not([style*="display:none"]),
+.swal2-actions-custom button:not([style*="display: none"]):not([style*="display:none"]) {
+  margin: 0 !important;
+  min-width: 130px !important;
+  height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  transition: all 0.2s ease !important;
+}
+
+.swal2-popup.varion-swal-modal .swal2-actions button:hover,
+.swal2-actions-custom button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Explicitly hide any buttons in toast popups */
+.swal2-popup.varion-swal-toast .swal2-actions,
+.swal2-popup.varion-swal-toast .swal2-actions button,
+.swal2-actions button[style*="display: none"],
+.swal2-actions button[style*="display:none"] {
+  display: none !important;
+}
+
+.swal2-popup.varion-swal-toast {
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.18) !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 14px 18px !important;
+}
+
+.swal2-popup.varion-swal-toast .swal2-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+.swal2-popup.varion-swal-toast .swal2-html-container {
+  font-size: 13px !important;
+}
+
+.swal2-timer-progress-bar {
+  background: var(--admin-accent) !important;
+}
+
+/* Fallback SweetAlert Modal (when offline) */
+.fallback-swal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: adminPageEntrance 0.2s ease forwards;
+}
+
+.fallback-swal-card {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 440px;
+  padding: 28px;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.3);
+  text-align: center;
+}
+
+.fallback-swal-icon {
+  font-size: 44px;
+  margin-bottom: 14px;
+}
+
+.fallback-swal-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.fallback-swal-text {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 22px;
+}
+
+.fallback-swal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.fallback-swal-toast-wrap {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;
+  animation: adminPageEntrance 0.3s ease forwards;
+}
+
+.fallback-swal-toast {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px 20px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 360px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 991px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+  .admin-sidebar.show {
+    transform: translateX(0);
+  }
+  .admin-main {
+    margin-left: 0;
+  }
+  .admin-content {
+    padding: 20px 16px;
+  }
+  .admin-topbar {
+    padding: 14px 18px;
+  }
+}
+
+/* ============================================================
+   CKEditor 5 & Rich Editor Custom Admin Theme
+   ============================================================ */
+.ck-editor__editable_inline {
+  min-height: 300px !important;
+  max-height: 600px !important;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 14.5px !important;
+  line-height: 1.75 !important;
+  color: #1e293b !important;
+  padding: 18px 22px !important;
+  background-color: #ffffff !important;
+}
+
+.ck.ck-editor {
+  width: 100% !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.ck.ck-editor:focus-within {
+  border-color: var(--admin-accent) !important;
+  box-shadow: 0 0 0 3px rgba(243, 112, 33, 0.15) !important;
+}
+
+.ck.ck-toolbar {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  padding: 6px 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.ck.ck-dropdown .ck-dropdown__panel {
+  max-height: 380px !important;
+  overflow-y: auto !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.ck.ck-color-grid {
+  padding: 8px !important;
+}
+
+.ck.ck-color-grid__tile {
+  border-radius: 4px !important;
+  transition: transform 0.15s ease !important;
+}
+
+.ck.ck-color-grid__tile:hover {
+  transform: scale(1.15) !important;
+}
+
+.ck.ck-toolbar .ck-button {
+  border-radius: 6px !important;
+  margin: 2px !important;
+  transition: all 0.15s ease !important;
+  cursor: pointer !important;
+}
+
+.ck.ck-toolbar .ck-button:hover {
+  background: #e2e8f0 !important;
+}
+
+.ck.ck-toolbar .ck-button.ck-on {
+  background: rgba(243, 112, 33, 0.12) !important;
+  color: var(--admin-accent) !important;
+}
+
+/* Fallback Editor Toolbar (Offline / CDN Failover) */
+.fallback-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  padding: 8px 12px;
+}
+
+.fallback-editor-toolbar button {
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.fallback-editor-toolbar button:hover {
+  background: #f1f5f9;
+  border-color: var(--admin-accent);
+  color: var(--admin-accent);
+}
+
+.fallback-editor-toolbar + textarea.rich-editor {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+/* ============================================================
+   Summernote Lite Modern Admin Theme
+   ============================================================ */
+.note-editor.note-frame {
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  overflow: visible !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+  background: #ffffff !important;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  position: relative !important;
+}
+
+.note-editor.note-frame:focus-within {
+  border-color: var(--admin-accent) !important;
+  box-shadow: 0 0 0 3px rgba(243, 112, 33, 0.15) !important;
+}
+
+.note-toolbar {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 8px 10px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  border-top-left-radius: 9px !important;
+  border-top-right-radius: 9px !important;
+  position: relative !important;
+  z-index: 25 !important;
+}
+
+.note-btn {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  transition: all 0.15s ease !important;
+  cursor: pointer !important;
+}
+
+.note-btn:hover, .note-btn.active {
+  background: #f1f5f9 !important;
+  border-color: var(--admin-accent) !important;
+  color: var(--admin-accent) !important;
+}
+
+.note-editable {
+  min-height: 180px;
+  max-height: 600px;
+  font-size: 14.5px !important;
+  line-height: 1.75 !important;
+  color: #1e293b !important;
+  padding: 18px 20px !important;
+  background-color: #ffffff !important;
+  overflow-y: auto !important;
+}
+
+.note-statusbar {
+  border-bottom-left-radius: 9px !important;
+  border-bottom-right-radius: 9px !important;
+  background: #f8fafc !important;
+}
+
+/* Dropdown Menu Fix: scrollable, non-clipped, correct widths */
+.note-dropdown-menu {
+  min-width: 140px;
+  max-height: 260px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16) !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 6px !important;
+  background-color: #ffffff !important;
+  z-index: 1050 !important;
+}
+
+/* Style / Heading dropdown width for Header 1 - 6 */
+.note-style .note-dropdown-menu,
+.note-para .note-dropdown-menu {
+  min-width: 210px !important;
+}
+
+/* Font size dropdown compact width */
+.note-fontsize .note-dropdown-menu {
+  min-width: 90px !important;
+  max-width: 120px !important;
+}
+
+.note-fontsize .note-dropdown-menu .note-dropdown-item {
+  text-align: center !important;
+  padding: 5px 8px !important;
+}
+
+/* Scrollbar styling for dropdown */
+.note-dropdown-menu::-webkit-scrollbar {
+  width: 6px;
+}
+.note-dropdown-menu::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 4px;
+}
+.note-dropdown-menu::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.note-dropdown-menu::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Style Dropdown item text */
+.note-dropdown-menu .note-dropdown-item {
+  display: block !important;
+  width: 100% !important;
+  padding: 6px 12px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #1e293b !important;
+  white-space: nowrap !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.note-dropdown-menu .note-dropdown-item:hover {
+  background-color: #f1f5f9 !important;
+  color: #f26522 !important;
+}
+
+/* Prevent Header 1 - 6 from being huge and wrapping */
+.note-dropdown-menu .note-dropdown-item h1,
+.note-dropdown-menu h1 { font-size: 20px !important; margin: 0 !important; line-height: 1.3 !important; font-weight: 700 !important; white-space: nowrap !important; }
+.note-dropdown-menu .note-dropdown-item h2,
+.note-dropdown-menu h2 { font-size: 18px !important; margin: 0 !important; line-height: 1.3 !important; font-weight: 700 !important; white-space: nowrap !important; }
+.note-dropdown-menu .note-dropdown-item h3,
+.note-dropdown-menu h3 { font-size: 16px !important; margin: 0 !important; line-height: 1.3 !important; font-weight: 600 !important; white-space: nowrap !important; }
+.note-dropdown-menu .note-dropdown-item h4,
+.note-dropdown-menu h4 { font-size: 15px !important; margin: 0 !important; line-height: 1.3 !important; font-weight: 600 !important; white-space: nowrap !important; }
+.note-dropdown-menu .note-dropdown-item h5,
+.note-dropdown-menu h5 { font-size: 14px !important; margin: 0 !important; line-height: 1.3 !important; font-weight: 600 !important; white-space: nowrap !important; }
+.note-dropdown-menu .note-dropdown-item h6,
+.note-dropdown-menu h6 { font-size: 13px !important; margin: 0 !important; line-height: 1.3 !important; font-weight: 600 !important; white-space: nowrap !important; }
+.note-dropdown-menu .note-dropdown-item p,
+.note-dropdown-menu p { font-size: 14px !important; margin: 0 !important; line-height: 1.3 !important; white-space: nowrap !important; }
+.note-dropdown-menu .note-dropdown-item pre,
+.note-dropdown-menu pre { font-size: 13px !important; margin: 0 !important; padding: 2px 4px !important; white-space: nowrap !important; }
+.note-dropdown-menu .note-dropdown-item blockquote,
+.note-dropdown-menu blockquote { font-size: 14px !important; margin: 0 !important; padding-left: 8px !important; border-left: 3px solid #cbd5e1 !important; white-space: nowrap !important; }
+
+/* Color Palette dropdown override */
+.note-dropdown-menu.note-color-palette,
+.note-dropdown-menu .note-color-palette,
+.note-color-palette {
+  max-height: none !important;
+  overflow: visible !important;
+  min-width: 330px !important;
+  padding: 8px !important;
+}
+
+/* ========================================================
+   Admin Modals (Bootstrap 5 Stacking & Theme Enhancements)
+   ======================================================== */
+.modal {
+  z-index: 1060 !important;
+  text-align: left !important;
+}
+
+.modal-dialog {
+  z-index: 1065 !important;
+}
+
+.modal-backdrop {
+  z-index: 1050 !important;
+  background-color: rgba(15, 23, 42, 0.6) !important;
+  backdrop-filter: blur(2px);
+}
+
+.modal-content {
+  background-color: #ffffff !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35) !important;
+  text-align: left !important;
+  overflow: hidden;
+}
+
+.modal-header {
+  background-color: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 18px 24px !important;
+}
+
+.modal-body {
+  padding: 24px !important;
+  text-align: left !important;
+  background-color: #ffffff !important;
+  color: #1e293b;
+}
+
+.modal-footer {
+  background-color: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+  padding: 14px 24px !important;
+}
+
+.modal-cover-note-box {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 16px 20px !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  color: #334155 !important;
+  text-align: left !important;
+  white-space: pre-wrap !important;
+}

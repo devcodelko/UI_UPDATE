@@ -1,0 +1,54 @@
+[
+    {
+        "id": 1,
+        "name": "Chandan Rai",
+        "role": "Software Engineer",
+        "role_badge": "Software Engineer",
+        "skill_tag": "Software Engineer",
+        "photo": "assets/img/uploads/upload_1796023235_2b31c118.webp",
+        "bio": "Chandan Kumar Rai is a highly skilled web developer with expertise in PHP and Laravel. With 3 years of experience in software development, he has successfully delivered numerous projects, showcasing his proficiency in building robust and scalable web applications. Chandan's strong command over PHP and Laravel, coupled with his passion for creating exceptional user experiences, make him a valuable asset in the field of web development.",
+        "linkedin": "https://linkedin.com",
+        "email": "info@varionadvisors.com",
+        "is_active": 1,
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 2,
+        "name": "Asmita Chaudhary",
+        "role": "HR/Admin Executive",
+        "role_badge": "HR",
+        "skill_tag": "HR",
+        "photo": "assets/img/uploads/upload_1796023628_75f516ba.webp",
+        "bio": "Asmita Chaudhary is a skilled HR administrator with a strong background in human resources management. With her expertise in handling various HR functions, including recruitment, employee relations, and HR policies, she ensures a smooth and efficient HR operation. Asmita's attention to detail, effective communication, and problem-solving skills contribute to creating a positive work environment and supporting organizational growth.",
+        "linkedin": "https://linkedin.com",
+        "email": "info@varionadvisors.com",
+        "is_active": 1,
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 3,
+        "name": "Sameer Al-Mansoor",
+        "role": "Head of Cyber Security &amp; Risk Assessment",
+        "role_badge": "Cyber Risk",
+        "skill_tag": "Cyber Security",
+        "photo": "assets/img/team/member-7.jpg",
+        "bio": "Certified information auditor securing cloud workloads, enforcing zero-trust policies, and administering comprehensive penetration testing.",
+        "linkedin": "https://linkedin.com",
+        "email": "info@varionadvisors.com",
+        "is_active": 1,
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 4,
+        "name": "Tanvi Kulkarni",
+        "role": "Senior Director – Product &amp; Design Systems",
+        "role_badge": "Product UX",
+        "skill_tag": "UI/UX Systems",
+        "photo": "assets/img/team/member-8.jpg",
+        "bio": "Human-centric experience designer converting complex data feeds into accessible, elegant mobile applications and interactive dashboards.",
+        "linkedin": "https://linkedin.com",
+        "email": "info@varionadvisors.com",
+        "is_active": 1,
+        "created_at": "2026-11-27 14:04:05"
+    }
+]

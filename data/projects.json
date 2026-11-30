@@ -1,0 +1,297 @@
+[
+    {
+        "id": 1,
+        "title": "e-Office",
+        "category": "ENTERPRISE CRM & WORKFLOWS",
+        "color": "#0284c7",
+        "gradient": "linear-gradient(135deg, #38bdf8 0%, #2563eb 100%)",
+        "status": "Development",
+        "badge_class": "badge-dev",
+        "description": "A complete cloud-based enterprise CRM and office workflow management platform enabling seamless departmental coordination, file tracking, and digital records processing.",
+        "tags": [],
+        "checklist": [
+            "Digital file tracking & document movement",
+            "Automated task approval & dispatch routing",
+            "Role-based security & administrative audit trails"
+        ],
+        "screenshots": [
+            "assets/img/projects/varion/1187280518.jpg",
+            "assets/img/screenshots/4.png"
+        ],
+        "actions": [
+            {
+                "url": "https://development.varionadvisors.com/eoffice/",
+                "label": "Live Demo"
+            },
+            {
+                "url": "https://development.varionadvisors.com/eoffice/",
+                "label": "Explore Portal"
+            }
+        ],
+        "live_link": "https://development.varionadvisors.com/eoffice/",
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 2,
+        "title": "UP MSME Mart",
+        "category": "E-COMMERCE & STATEWIDE MARKETPLACE",
+        "color": "#059669",
+        "gradient": "linear-gradient(135deg, #34d399 0%, #059669 100%)",
+        "status": "Live",
+        "badge_class": "badge-live",
+        "description": "Statewide e-commerce platform and native Android application empowering micro, small, and medium enterprises across Uttar Pradesh to showcase, market, and sell local indigenous products.",
+        "tags": [],
+        "checklist": [
+            "Statewide artisan, trader & vendor onboarding",
+            "Integrated payment gateway & order management",
+            "Native Android mobile shopping application"
+        ],
+        "screenshots": [
+            "assets/img/projects/varion/665272385.png",
+            "assets/img/screenshots/1.png"
+        ],
+        "actions": [
+            {
+                "url": "https://play.google.com/store/apps/details?id=com.upicon.upmsmemart",
+                "label": "Google Play"
+            },
+            {
+                "url": "https://upmsmemart.com",
+                "label": "Visit MSME Mart"
+            }
+        ],
+        "live_link": "https://play.google.com/store/apps/details?id=com.upicon.upmsmemart",
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 3,
+        "title": "VCREDIL",
+        "category": "FINTECH & LOAN MANAGEMENT",
+        "color": "#d97706",
+        "gradient": "linear-gradient(135deg, #fbbf24 0%, #ea580c 100%)",
+        "status": "Live",
+        "badge_class": "badge-live",
+        "description": "Institutional financial analytics and credit facilitation portal providing secure workflows for loan eligibility assessments, borrower lifecycle tracking, and financial empowerment.",
+        "tags": [],
+        "checklist": [
+            "Institutional loan tracking & credit assessment",
+            "Real-time borrower status & sanction notifications",
+            "End-to-end encrypted financial data architecture"
+        ],
+        "screenshots": [
+            "assets/img/projects/varion/864588578.png",
+            "assets/img/screenshots/apps/credil-4.png"
+        ],
+        "actions": [
+            {
+                "url": "https://play.google.com/store/apps/details?id=com.upicon.credil",
+                "label": "Google Play"
+            },
+            {
+                "url": "https://vcredil.com",
+                "label": "Visit VCREDIL"
+            }
+        ],
+        "live_link": "https://play.google.com/store/apps/details?id=com.upicon.credil",
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 4,
+        "title": "UP Mission Shakti",
+        "category": "GOVERNANCE & SOCIAL EMPOWERMENT",
+        "color": "#c026d3",
+        "gradient": "linear-gradient(135deg, #f43f5e 0%, #a855f7 100%)",
+        "status": "Live",
+        "badge_class": "badge-live",
+        "description": "Flagship state initiative portal and mobile application for women empowerment, security awareness, and skill development monitoring across districts in Uttar Pradesh.",
+        "tags": [],
+        "checklist": [
+            "Field activity, awareness & campaign tracking",
+            "Direct grievance redressal & training reports",
+            "Multi-tier administrative dashboard & real-time analytics"
+        ],
+        "screenshots": [
+            "assets/img/projects/varion/858036034.png",
+            "assets/img/screenshots/apps/training-2.png"
+        ],
+        "actions": [
+            {
+                "url": "https://play.google.com/store/apps/details?id=com.upicon.training",
+                "label": "Google Play"
+            },
+            {
+                "url": "https://upmissionshakti.in",
+                "label": "Mission Shakti Web"
+            }
+        ],
+        "live_link": "https://play.google.com/store/apps/details?id=com.upicon.training",
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 5,
+        "title": "DayLogs",
+        "category": "WORKFORCE & PRODUCTIVITY SUITE",
+        "color": "#4f46e5",
+        "gradient": "linear-gradient(135deg, #818cf8 0%, #4338ca 100%)",
+        "status": "Live",
+        "badge_class": "badge-live",
+        "description": "Comprehensive organizational productivity, time tracking, and timesheet management ecosystem featuring GPS-enabled mobile attendance and automated task tracking.",
+        "tags": [],
+        "checklist": [
+            "Daily task, milestone & activity logging",
+            "GPS-validated mobile attendance check-ins",
+            "Team productivity analytics & reporting dashboard"
+        ],
+        "screenshots": [
+            "assets/img/projects/varion/1335393715.jpg",
+            "assets/img/screenshots/apps/daylogs-2.png"
+        ],
+        "actions": [
+            {
+                "url": "https://play.google.com/store/apps/details?id=com.upicon.daylogs",
+                "label": "Google Play"
+            },
+            {
+                "url": "https://daylogs.in",
+                "label": "Visit DayLogs"
+            }
+        ],
+        "live_link": "https://play.google.com/store/apps/details?id=com.upicon.daylogs",
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 6,
+        "title": "Geo Tagging Platform",
+        "category": "GIS & SPATIAL ASSET MAPPING",
+        "color": "#0891b2",
+        "gradient": "linear-gradient(135deg, #22d3ee 0%, #0284c7 100%)",
+        "status": "Live",
+        "badge_class": "badge-live",
+        "description": "Advanced GIS mapping and asset survey platform featuring real-time GPS boundary verification, site photographic evidence capture, and interactive spatial layers.",
+        "tags": [],
+        "checklist": [
+            "Real-time GPS field asset mapping & survey",
+            "Geo-referenced camera verification & timestamping",
+            "Interactive GIS web dashboard with spatial boundary layers"
+        ],
+        "screenshots": [
+            "assets/img/projects/varion/1767876262.jpg",
+            "assets/img/screenshots/apps/geotagging-2.png"
+        ],
+        "actions": [
+            {
+                "url": "https://play.google.com/store/apps/details?id=com.upicon.geotagging",
+                "label": "Google Play"
+            },
+            {
+                "url": "https://gis.upicondashboard.in/",
+                "label": "GIS Dashboard"
+            }
+        ],
+        "live_link": "https://play.google.com/store/apps/details?id=com.upicon.geotagging",
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 7,
+        "title": "Virtual Tour 360",
+        "category": "INTERACTIVE 360° WEB SOLUTIONS",
+        "color": "#7c3aed",
+        "gradient": "linear-gradient(135deg, #a78bfa 0%, #4f46e5 100%)",
+        "status": "Development",
+        "badge_class": "badge-dev",
+        "description": "Cutting-edge web-based 360-degree panorama walkthrough platform allowing users to explore infrastructure, educational campuses, and facilities with interactive hotspots.",
+        "tags": [],
+        "checklist": [
+            "Ultra HD 360-degree interactive panorama scenes",
+            "Clickable informational hotspots & media overlays",
+            "Zero-install browser & mobile VR headset ready"
+        ],
+        "screenshots": [
+            "assets/img/projects/varion/1468410987.jpg",
+            "assets/img/screenshots/1.png"
+        ],
+        "actions": [
+            {
+                "url": "https://development.varionadvisors.com/virtualtour/",
+                "label": "Launch 360° Tour"
+            }
+        ],
+        "live_link": "https://development.varionadvisors.com/virtualtour/",
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 8,
+        "title": "UFS Digital & UFS-DEFF",
+        "category": "DIGITAL EMPOWERMENT & EDUCATION",
+        "color": "#0284c7",
+        "gradient": "linear-gradient(135deg, #00c6ff 0%, #0072ff 100%)",
+        "status": "Live",
+        "badge_class": "badge-live",
+        "description": "Comprehensive educational and digital empowerment portals engineered to provide accessible training, social impact initiatives, and digital literacy resources.",
+        "tags": [],
+        "checklist": [
+            "Financial & digital literacy learning management",
+            "Secure partner & citizen portal architectures",
+            "High availability cloud hosting with responsive UI"
+        ],
+        "screenshots": [
+            "assets/img/projects/varion/451947317.jpg",
+            "assets/img/screenshots/2.png",
+            "assets/img/screenshots/apps/credil-4.png",
+            "assets/img/screenshots/apps/training-2.png",
+            "assets/img/screenshots/apps/daylogs-2.png",
+            "assets/img/screenshots/apps/geotagging-2.png",
+            "assets/img/screenshots/apps/credil-5.png",
+            "assets/img/screenshots/apps/training-3.png",
+            "assets/img/screenshots/apps/daylogs-3.png",
+            "assets/img/screenshots/apps/geotagging-4.png",
+            "assets/img/screenshots/apps/training-4.png",
+            "assets/img/screenshots/apps/daylogs-4.png",
+            "assets/img/screenshots/apps/geotagging-3.png",
+            "assets/img/screenshots/apps/credil-4.png",
+            "assets/img/screenshots/hand.png",
+            "assets/img/careers/map.png",
+            "assets/img/logo_varion.png"
+        ],
+        "actions": [
+            {
+                "url": "https://ufsdigital.com",
+                "label": "UFS Digital"
+            },
+            {
+                "url": "https://ufsdef.com",
+                "label": "UFS-DEFF"
+            }
+        ],
+        "live_link": "https://ufsdigital.com",
+        "created_at": "2026-11-27 14:04:05"
+    },
+    {
+        "id": 11,
+        "title": "QA Automated Project Portal",
+        "category": "FINTECH SUITE",
+        "color": "#10b981",
+        "gradient": "linear-gradient(135deg, #10b981, #059669)",
+        "status": "Live",
+        "badge_class": "badge-live",
+        "description": "High performance enterprise analytics portal.",
+        "tags": [],
+        "checklist": [
+            "Automated Testing",
+            "Continuous Delivery",
+            "Zero Downtime"
+        ],
+        "screenshots": [
+            "assets/img/projects/project_1.jpg"
+        ],
+        "actions": [
+            {
+                "url": "https://example.com",
+                "label": "Live Demo"
+            }
+        ],
+        "live_link": "https://example.com",
+        "created_at": "2026-11-27 15:19:49",
+        "desc": "High performance enterprise analytics portal."
+    }
+]

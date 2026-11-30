@@ -1320,27 +1320,78 @@ $( function() {
 
 
 // ========================= typed js text Animation Start (from D:/UPICON-PROJECT/var) ===================
-$(function () {
-    if ($(".typed-text").length && typeof Typed !== "undefined") {
-        $(".typed-text").each(function () {
-            var $this = $(this);
-            var customStrings = $this.data("strings");
-            var stringsArray = ["Next-Gen", "Intelligent", "Modern AI"];
-            if (customStrings && Array.isArray(customStrings)) {
-                stringsArray = customStrings;
-            }
-            new Typed(this, {
-                strings: stringsArray,
-                typeSpeed: 60,   // slower = smoother typing
-                backSpeed: 40,   // smooth deleting
-                backDelay: 1500, // pause before deleting
-                startDelay: 500, // delay before start
-                loop: true,
-                showCursor: true,
-                cursorChar: '|'
-            });
-        });
+window.heroTypedInstance = null;
+
+window.initOrUpdateHeroTyped = function (lang) {
+    var $el = $(".typed-text");
+    if (!$el.length || typeof Typed === "undefined") return;
+
+    if (!lang) {
+        try {
+            lang = localStorage.getItem('site_lang') || 'en';
+        } catch (e) {
+            lang = 'en';
+        }
     }
+    var isHindi = (lang === 'hi');
+
+    var enStrings = $el.data("strings");
+    if (!enStrings || !Array.isArray(enStrings)) {
+        enStrings = ["Next-Gen", "Intelligent", "Modern AI"];
+    }
+    var hiStrings = $el.data("strings-hi");
+    if (!hiStrings || !Array.isArray(hiStrings)) {
+        hiStrings = ["नेक्स्ट-जेन", "इंटेलिजेंट", "आधुनिक एआई"];
+    }
+
+    var targetStrings = isHindi ? hiStrings : enStrings;
+
+    // Update the word beside rotating text (e.g. IT -> आईटी)
+    var $itWord = $(".hero-it-word");
+    if ($itWord.length) {
+        var defaultEn = $itWord.data("word-en") || "IT";
+        var defaultHi = $itWord.data("word-hi") || "आईटी";
+        $itWord.text(" " + (isHindi ? defaultHi : defaultEn));
+    }
+
+    // Destroy existing instance cleanly
+    if (window.heroTypedInstance) {
+        try {
+            window.heroTypedInstance.destroy();
+        } catch (err) {}
+        window.heroTypedInstance = null;
+    }
+
+    // Remove any leftover cursors
+    $el.siblings(".typed-cursor").remove();
+    $el.parent().find(".typed-cursor").remove();
+    $el.text("");
+
+    // Initialize new Typed instance with smooth typing
+    try {
+        window.heroTypedInstance = new Typed($el[0], {
+            strings: targetStrings,
+            typeSpeed: 60,
+            backSpeed: 40,
+            backDelay: 1500,
+            startDelay: 200,
+            loop: true,
+            showCursor: true,
+            cursorChar: '|'
+        });
+    } catch (e) {}
+};
+
+$(function () {
+    var initialLang = 'en';
+    try {
+        initialLang = localStorage.getItem('site_lang') || 'en';
+    } catch (e) {}
+    var matchCookie = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+    if (matchCookie && matchCookie[1].indexOf('/hi') !== -1) {
+        initialLang = 'hi';
+    }
+    window.initOrUpdateHeroTyped(initialLang);
 });
 // ========================= typed js text Animation End ===================
 
@@ -1468,28 +1519,216 @@ $(function () {
 // ========================= End Clip Animation Image Scroll Reveal ===================
 
 // ========================= Language Toggle (Hindi / English) ===================
-window.toggleLanguage = function (lang) {
-  try {
-    localStorage.setItem('site_lang', lang);
-  } catch (e) {}
-
-  document.querySelectorAll('.lang-btn').forEach(function (btn) {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-  });
-};
-
 (function () {
-  try {
-    var savedLang = localStorage.getItem('site_lang') || 'en';
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () {
-        window.toggleLanguage(savedLang);
-      });
-    } else {
-      window.toggleLanguage(savedLang);
+  var navMap = {
+    hi: {
+      'Home': 'होम',
+      'About': 'हमारे बारे में',
+      'Service': 'सेवाएं',
+      'Services': 'सेवाएं',
+      'Projects': 'प्रोजेक्ट्स',
+      'Team': 'टीम',
+      'Blog': 'ब्लॉग',
+      'Careers': 'करियर',
+      'Contact Us': 'संपर्क करें',
+      'Contact': 'संपर्क करें',
+      'Quick Links': 'त्वरित लिंक',
+      'Privacy Policy': 'गोपनीयता नीति'
+    },
+    en: {
+      'होम': 'Home',
+      'हमारे बारे में': 'About',
+      'सेवाएं': 'Service',
+      'प्रोजेक्ट्स': 'Projects',
+      'टीम': 'Team',
+      'ब्लॉग': 'Blog',
+      'करियर': 'Careers',
+      'संपर्क करें': 'Contact Us',
+      'त्वरित लिंक': 'Quick Links',
+      'गोपनीयता नीति': 'Privacy Policy'
     }
+  };
+
+  function getGoogtransCookie() {
+    var match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : '';
+  }
+
+  function setGoogtransCookie(val) {
+    var host = window.location.hostname;
+    document.cookie = 'googtrans=' + val + '; path=/;';
+    if (host && host !== 'localhost' && host.indexOf('.') !== -1) {
+      document.cookie = 'googtrans=' + val + '; path=/; domain=' + host + ';';
+      var parts = host.split('.');
+      if (parts.length >= 2) {
+        var root = '.' + parts.slice(-2).join('.');
+        document.cookie = 'googtrans=' + val + '; path=/; domain=' + root + ';';
+      }
+    }
+  }
+
+  function clearGoogtransCookie() {
+    var past = 'expires=Thu, 01 Jan 1970 00:00:00 GMT;';
+    var host = window.location.hostname;
+    document.cookie = 'googtrans=; path=/; ' + past;
+    if (host && host !== 'localhost' && host.indexOf('.') !== -1) {
+      document.cookie = 'googtrans=; path=/; domain=' + host + '; ' + past;
+      var parts = host.split('.');
+      if (parts.length >= 2) {
+        var root = '.' + parts.slice(-2).join('.');
+        document.cookie = 'googtrans=; path=/; domain=' + root + '; ' + past;
+      }
+    }
+    setGoogtransCookie('/en/en');
+  }
+
+  function applyQuickNavTranslation(targetLang) {
+    var map = navMap[targetLang];
+    if (!map) return;
+    document.querySelectorAll('.navbar-nav .nav-link, .links-group a, .offcanvas-nav-header a').forEach(function (el) {
+      var txt = el.textContent.trim();
+      if (map[txt]) {
+        el.textContent = map[txt];
+      }
+    });
+  }
+
+  function triggerGoogleTranslateCombo(lang) {
+    var select = document.querySelector('.goog-te-combo');
+    if (select) {
+      var targetVal = (lang === 'hi') ? 'hi' : (select.querySelector('option[value="en"]') ? 'en' : '');
+      if (select.value !== targetVal) {
+        select.value = targetVal;
+        select.dispatchEvent(new Event('change'));
+      }
+      return true;
+    }
+    return false;
+  }
+
+  window.toggleLanguage = function (lang, isUserClick) {
+    if (lang !== 'hi') lang = 'en';
+
+    try {
+      localStorage.setItem('site_lang', lang);
+    } catch (e) {}
+
+    // Update active button classes
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+
+    // Instant local nav translation
+    applyQuickNavTranslation(lang);
+
+    // Update Hero typed animation strings and IT word in real time
+    if (window.initOrUpdateHeroTyped) {
+      window.initOrUpdateHeroTyped(lang);
+    }
+
+    if (lang === 'hi') {
+      setGoogtransCookie('/en/hi');
+      var triggered = triggerGoogleTranslateCombo('hi');
+      if (!triggered && isUserClick) {
+        var attempts = 0;
+        var timer = setInterval(function () {
+          attempts++;
+          if (triggerGoogleTranslateCombo('hi') || attempts > 10) {
+            clearInterval(timer);
+            if (!triggerGoogleTranslateCombo('hi')) {
+              window.location.reload();
+            }
+          }
+        }, 120);
+      }
+    } else {
+      clearGoogtransCookie();
+      triggerGoogleTranslateCombo('en');
+      if (isUserClick) {
+        setTimeout(function () {
+          window.location.reload();
+        }, 150);
+      }
+    }
+  };
+
+  // On initial DOM load: sync button state and active language
+  function initLanguageState() {
+    var savedLang = 'en';
+    try {
+      savedLang = localStorage.getItem('site_lang') || 'en';
+    } catch (e) {}
+
+    var cookieVal = getGoogtransCookie();
+    if (cookieVal && cookieVal.indexOf('/hi') !== -1) {
+      savedLang = 'hi';
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === savedLang);
+    });
+
+    if (savedLang === 'hi') {
+      applyQuickNavTranslation('hi');
+      setGoogtransCookie('/en/hi');
+      if (window.initOrUpdateHeroTyped) {
+        window.initOrUpdateHeroTyped('hi');
+      }
+      // If combo is already loaded, ensure it is set
+      var checkCombo = setInterval(function () {
+        if (triggerGoogleTranslateCombo('hi')) {
+          clearInterval(checkCombo);
+        }
+      }, 200);
+      setTimeout(function () { clearInterval(checkCombo); }, 4000);
+    }
+  }
+
+  // Active suppression of Google Translate top banner iframe
+  function killGoogleTranslateBanner() {
+    var frames = document.querySelectorAll(
+      'iframe.goog-te-banner-frame, iframe[class*="goog-te"], iframe[class*="VIpgJd"], iframe[id*=":1.container"], iframe[id*=":2.container"], iframe[id*=":3.container"], iframe[id*="goog"]'
+    );
+    for (var i = 0; i < frames.length; i++) {
+      frames[i].style.setProperty('display', 'none', 'important');
+      frames[i].style.setProperty('visibility', 'hidden', 'important');
+      frames[i].style.setProperty('height', '0px', 'important');
+      frames[i].style.setProperty('width', '0px', 'important');
+      frames[i].style.setProperty('opacity', '0', 'important');
+      frames[i].style.setProperty('pointer-events', 'none', 'important');
+    }
+
+    if (document.body && document.body.style.top && document.body.style.top !== '0px') {
+      document.body.style.setProperty('top', '0px', 'important');
+      document.body.style.setProperty('position', 'static', 'important');
+    }
+    if (document.documentElement && document.documentElement.style.top && document.documentElement.style.top !== '0px') {
+      document.documentElement.style.setProperty('top', '0px', 'important');
+    }
+  }
+
+  // Observe DOM mutations to immediately kill banner whenever Google tries to insert it
+  try {
+    var bannerKiller = new MutationObserver(function () {
+      killGoogleTranslateBanner();
+    });
+    bannerKiller.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['style', 'class']
+    });
   } catch (e) {}
+
+  setInterval(killGoogleTranslateBanner, 150);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLanguageState);
+  } else {
+    initLanguageState();
+  }
 })();
+
 
 // ========================= Varion Image Hover Auto-Init ===================
 (function () {
@@ -1534,7 +1773,7 @@ $(function() {
     // Ensure offcanvas header exists inside collapse
     if ($collapse.find('.offcanvas-nav-header').length === 0) {
         var headerHtml = '<div class="offcanvas-nav-header d-lg-none">' +
-            '<a href="index.html" class="offcanvas-logo">' +
+            '<a href="index.php" class="offcanvas-logo">' +
                 '<img src="assets/img/logo_varion.png" alt="Varion Consulting">' +
             '</a>' +
             '<button type="button" class="offcanvas-close-btn" aria-label="Close">' +
@@ -1623,6 +1862,127 @@ $(function() {
     $(window).on('resize', function() {
         if ($(window).width() >= 992 && $collapse.hasClass('show')) {
             closeOffcanvas();
+        }
+    });
+
+    // ==========================================
+    // Testimonials 5-Line Limit & Read More Modal Handler
+    // ==========================================
+    function checkTestimonialOverflow() {
+        $('.tc-testimonials-st17 .testi-card').each(function () {
+            var $card = $(this);
+            var $txt = $card.find('.main-txt');
+            var $btn = $card.find('.btn-read-more-testi');
+            if ($txt.length && $btn.length) {
+                var fullText = $btn.attr('data-content') || $txt.attr('data-full-text') || '';
+                var el = $txt[0];
+                if (el.scrollHeight > (el.clientHeight + 4) || fullText.length > 180) {
+                    $btn.removeClass('d-none');
+                } else {
+                    $btn.addClass('d-none');
+                }
+            }
+        });
+    }
+
+    checkTestimonialOverflow();
+    setTimeout(checkTestimonialOverflow, 300);
+    setTimeout(checkTestimonialOverflow, 1000);
+
+    $(window).on('resize', function () {
+        checkTestimonialOverflow();
+    });
+
+    $(document).on('click', '.btn-read-more-testi', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var name = $(this).attr('data-name') || '';
+        var role = $(this).attr('data-role') || '';
+        var avatar = $(this).attr('data-avatar') || 'assets/img/testi/1.jpg';
+        var content = $(this).attr('data-content') || '';
+        var rating = parseInt($(this).attr('data-rating') || '5', 10);
+
+        $('#modalTestiName').text(name);
+        $('#modalTestiRole').text(role);
+        $('#modalTestiAvatar').attr('src', avatar).attr('alt', name);
+        $('#modalTestiQuote').text('"' + content + '"');
+
+        var starsHtml = '';
+        for (var i = 0; i < rating; i++) {
+            starsHtml += '<i class="fas fa-star text-warning"></i> ';
+        }
+        $('#modalTestiStars').html(starsHtml);
+
+        var modalEl = document.getElementById('testimonialModal');
+        if (modalEl) {
+            var bsModal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+            bsModal.show();
+        }
+    });
+
+    // ==========================================
+    // Team Members 5-Line Limit & Read More Modal Handler
+    // ==========================================
+    function checkTeamBioOverflow() {
+        $('.team-card').each(function () {
+            var $card = $(this);
+            var $bio = $card.find('.team-member-bio');
+            var $wrap = $card.find('.team-read-more-wrap');
+            if ($bio.length && $wrap.length) {
+                var fullText = $wrap.find('.btn-read-more-team').attr('data-bio') || $bio.attr('data-full-text') || '';
+                var el = $bio[0];
+                if (el.scrollHeight > (el.clientHeight + 4) || fullText.length > 180) {
+                    $wrap.removeClass('d-none');
+                } else {
+                    $wrap.addClass('d-none');
+                }
+            }
+        });
+    }
+
+    checkTeamBioOverflow();
+    setTimeout(checkTeamBioOverflow, 300);
+    setTimeout(checkTeamBioOverflow, 1000);
+
+    $(window).on('resize', function () {
+        checkTeamBioOverflow();
+    });
+
+    $(document).on('click', '.btn-read-more-team', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var name = $(this).attr('data-name') || '';
+        var role = $(this).attr('data-role') || '';
+        var skill = $(this).attr('data-skill') || 'Advisory';
+        var photo = $(this).attr('data-photo') || 'assets/img/team/member-5.jpg';
+        var bio = $(this).attr('data-bio') || '';
+        var email = $(this).attr('data-email') || '';
+        var linkedin = $(this).attr('data-linkedin') || '';
+
+        $('#modalTeamName').text(name);
+        $('#modalTeamRole').text(role);
+        $('#modalTeamSkill').text(skill);
+        $('#modalTeamPhoto').attr('src', photo).attr('alt', name);
+        $('#modalTeamBio').text(bio);
+
+        if (linkedin && linkedin !== '#') {
+            $('#modalTeamLinkedin').attr('href', linkedin).show();
+        } else {
+            $('#modalTeamLinkedin').hide();
+        }
+
+        if (email) {
+            $('#modalTeamEmail').attr('href', 'mailto:' + email).show();
+        } else {
+            $('#modalTeamEmail').hide();
+        }
+
+        var modalEl = document.getElementById('teamMemberModal');
+        if (modalEl) {
+            var bsModal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+            bsModal.show();
         }
     });
 });

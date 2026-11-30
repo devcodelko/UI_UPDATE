@@ -1,0 +1,61 @@
+{
+    "hero": {
+        "typed_words": [
+            "Next-Gen",
+            "Intelligent",
+            "Modern AI"
+        ],
+        "title_word": "IT",
+        "bottom_title": "AI Solutions",
+        "desc": "We deliver advanced AI-powered IT solutions that help businesses automate processes, analyze data, and make smarter decisions.",
+        "btn_text": "Get Started",
+        "btn_link": "services.php",
+        "big_img": "assets/img/thumbs/new-banner-big-img.png"
+    },
+    "about_intro": {
+        "subtitle": "Unlocking the Power of",
+        "title": "Technology for Businesses",
+        "desc": "VAA innovative solutions unleash the potential of technology to drive your business forward, empowering you to achieve your goals with ease.\r\n<br><span style=\"font-size: 16px;\">There is nothing that can stop you from achieving what you want, except yourself. If you devote yourself to it you will achieve your goal.</span>",
+        "img1": "assets/img/ab1.jpg",
+        "img2": "assets/img/ab2.jpg",
+        "card1_tag": "Our goal",
+        "card1_title": "Smart solutions for complex problems",
+        "card1_desc": "Simplifying challenges through innovative technology and intelligent solutions.",
+        "card2_tag": "Our vision",
+        "card2_title": "Innovation that drives progress",
+        "card2_desc": "Transforming ideas into impactful solutions for a smarter future."
+    },
+    "services_intro": {
+        "subtitle": "Transform your business with VAA",
+        "title": "Results-driven technology services",
+        "desc": "VAA cutting-edge technology services are designed to help your business achieve its goals by delivering innovative solutions that are tailored to your unique needs and drive measurable results."
+    },
+    "why_choose": {
+        "subtitle": "Experience you can trust",
+        "title": "VAA provide the best solutions for your business needs!",
+        "desc": "VAA team of experts leverages the latest technologies to design and implement custom solutions tailored to each client's unique needs. We offer a range of services that empower businesses to stay ahead of the competition and drive success.",
+        "img": "assets/img/05.webp",
+        "checklist_col1": [
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Cloud Computing",
+            "Data Analytics",
+            "Blockchain"
+        ],
+        "checklist_col2": [
+            "App Development",
+            "Web Development",
+            "Cybersecurity",
+            "VR/AR",
+            "IoT"
+        ]
+    },
+    "testimonials_intro": {
+        "subtitle": "Our Testimonials",
+        "title": "What Clients Say?"
+    },
+    "blogs_intro": {
+        "subtitle": "News And Blogs",
+        "title": "Latest News & Trends"
+    }
+}

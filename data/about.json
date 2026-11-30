@@ -1,0 +1,61 @@
+{
+    "hero": {
+        "subtitle": "About Us",
+        "title": "Empowering Business Transformation Across The Globe"
+    },
+    "story": {
+        "title": "Navigating Complex Digital Horizons with Clarity",
+        "p1": "Founded by senior technology leaders and enterprise strategists, Varion Advisors has grown into a trusted consulting and engineering partner for forward-thinking organizations across India and globally."
+    },
+    "counters": [
+        {
+            "number": "5257",
+            "label": "Lines of code",
+            "icon": "fal fa-code"
+        },
+        {
+            "number": "865",
+            "label": "Project Delivered",
+            "icon": "fal fa-rocket"
+        },
+        {
+            "number": "127",
+            "label": "Satisfied clients",
+            "icon": "fal fa-users"
+        },
+        {
+            "number": "16",
+            "label": "Awards won",
+            "icon": "fal fa-trophy"
+        }
+    ],
+    "tags": [
+        "Data Source",
+        "Streamlined process",
+        "Data Consolidation",
+        "Realtime recommendation",
+        "Enterprise-wide visibility",
+        "Automation",
+        "Improved performance",
+        "Increased revenue",
+        "AI Generated",
+        "Ai Referral"
+    ],
+    "solutions": {
+        "image": "assets/img/solution-security-data.jpg",
+        "items": [
+            {
+                "title": "Data Bank and Management",
+                "desc": "To conserve data with a paramount level of integrity and protection, our framework provides a robust platform by administering a consolidated storage solution for vastly contrasting and varied data. A place where information can be stored and retrieved."
+            },
+            {
+                "title": "Cyber Security & IT Risk Assessment",
+                "desc": "With the growing importance of big data analytics and the profound usage of data intelligence by various businesses to leverage decision-making processes, it is of utmost relevance that data protection be carried out under an established cyber security ecosystem."
+            },
+            {
+                "title": "Software Development",
+                "desc": "At Varion Advisors Analytics (VAA), we strive to engineer cutting-edge enterprise platforms, data analytics solutions, and human-centric digital experiences that scale reliably."
+            }
+        ]
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "services": {
+        "subtitle": "Our Core Services",
+        "title": "Results-Driven Technology Services",
+        "desc": "VAA cutting-edge technology services are designed to help your business achieve its goals by delivering innovative solutions tailored to your unique needs."
+    },
+    "projects": {
+        "subtitle": "Project Portfolio",
+        "title": "Results-Driven Projects & Case Studies",
+        "desc": ""
+    },
+    "team": {
+        "subtitle": "Our Leadership & Experts",
+        "title": "Meet The Minds Driving Innovation",
+        "desc": ""
+    },
+    "blog": {
+        "subtitle": "Varion Blogs & Insights",
+        "title": "Explore Technology, AI & Business Insights",
+        "desc": ""
+    },
+    "careers": {
+        "subtitle": "Careers",
+        "title": "We're Looking For Talented People",
+        "desc": ""
+    },
+    "contact": {
+        "subtitle": "contact us",
+        "title": "Let’s Start Working Together. Get in Touch",
+        "desc": ""
+    },
+    "about": {
+        "subtitle": "About Us",
+        "title": "Empowering Business Transformation Across The Globe"
+    }
+}

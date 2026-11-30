@@ -1,69 +1,5 @@
 @charset "UTF-8";
 
-/* -----------------------------------------------------------
-TABLE OF CONTENTS:-                                                                                                      
---------------------------------------------------------------
-* variable
-	- text colors
-	- background colors
-	- border colors
-* global
-	- Typography
-	- To top style
-	- inner page style  
-	- font family
-* helper         
-	- font-weight       
-	- font-size 
-	- line-height
-	- text-transform  
-	- letter-spacing 
-	- Overlay Effect Bg image     
-	- margin-top
-	- margin-bottom 
-	- padding-top
-	- padding-bottom
-	- the spacing
-	- social-media-colors
-* buttons
-* section title
-* top navbar sections
-* navbar sections
-* header Sections
-* about Sections
-* services Sections
-* choose-us Sections
-* portfolio Sections
-* testimonials Sections
-* pricing Sections
-* team Sections
-* blog Sections
-* faq Sections
-* community Sections
-* screenshots Sections
-* features Sections
-* numbers Sections
-* clients Sections
-* chat-banner Sections
-* contact Sections
-* download Sections
-* footer Sections
-* portfolio_page style
-* single_project style
-* services_page style
-* about_page style
-* contact_page style
-* blog_page style
-* shop_page style
-* product_page style
-* Responsive
-
-------------------------------------------------------------*/
-
-/* ===============================================================
-			[ * variable Section ] 
-================================================================*/
-
 /* --------------- variable --------------- */
 :root {
   --color-main: #0066ff;
@@ -669,12 +605,6 @@ small.text {
 }
 
 
-/* ===============================================================
-			[ * buttons Section ] 
-================================================================*/
-
-/* --------------- helper classes --------------- */
-
 /* --------------- radius classes --------------- */
 .radius-5 {
   border-radius: 12px !important;
@@ -1183,17 +1113,6 @@ small.text {
   font-size: 15px;
 }
 
-
-/* --------------- section style-6 --------------- */
-
-/* --------------- section style-8 --------------- */
-
-/* --------------- section style-9 --------------- */
-
-/* --------------- section style-12 --------------- */
-
-/* --------------- section style-13 --------------- */
-
 /* --------------- section style-16 --------------- */
 .section-head.style-16 {
   position: relative;
@@ -1224,24 +1143,6 @@ small.text {
   text-transform: capitalize;
 }
 
-
-/* ===============================================================
-			[ * top navbar Section ] 
-================================================================*/
-
-/* --------------- top navbar styles --------------- */
-
-/* --------------- top navbar style-4 --------------- */
-
-/* --------------- top navbar style-5 --------------- */
-
-/* --------------- top navbar style-7 --------------- */
-
-/* --------------- top navbar style 9 --------------- */
-
-/* --------------- top navbar style 11 --------------- */
-
-/* --------------- top navbar style 9 --------------- */
 
 /* ===============================================================
 			[ * top side menu Section ] 
@@ -1346,11 +1247,6 @@ small.text {
   }
 }
 
-
-/* ===============================================================
-			[ * navbar Section ] 
-================================================================*/
-
 /* --------------- navbar styles --------------- */
 .navbar {
   z-index: 999;
@@ -1405,12 +1301,6 @@ small.text {
   background-color: #0002;
 }
 
-
-/* ===============================================================
-			[ * header Section ] 
-================================================================*/
-
-/* --------------- header styles --------------- */
 
 /* ------------ animation -------- */
 header.style-5 {
@@ -1521,13 +1411,6 @@ header.style-5 .main-img {
   z-index: -1;
 }
 
-
-/* ===============================================================
-			[ * about Section ] 
-================================================================*/
-
-/* --------------- about styles --------------- */
-
 /* --------------- about st17 --------------- */
 .tc-about-st17 {
   position: relative;
@@ -1552,12 +1435,38 @@ header.style-5 .main-img {
   margin-top: 40px;
 }
 
+.tc-about-st17 .ab-cards {
+  margin-top: 50px;
+}
+
+.tc-about-st17 .ab-cards .row {
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.tc-about-st17 .ab-cards .col-lg-6 {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
 .tc-about-st17 .ab-cards .item {
   position: relative;
   padding: 30px;
   border-radius: 20px;
   background-color: #F7F6F6;
-  margin-top: 50px;
+  margin-top: 0;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  flex: 1 1 auto !important;
+  box-sizing: border-box !important;
+}
+
+.tc-about-st17 .ab-cards .item .cont {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .tc-about-st17 .ab-cards .item .tag {
@@ -1606,10 +1515,6 @@ header.style-5 .main-img {
 }
 
 
-/* ===============================================================
-			[ * services Section ] 
-================================================================*/
-
 /* --------------- services styles --------------- */
 .tags.style-2 a {
   font-size: 11px;
@@ -1622,23 +1527,6 @@ header.style-5 .main-img {
 .swiper-slide-duplicate-prev .service-box {
   border: 0 !important;
 }
-
-
-/* ===============================================================
-			[ * choose-us Section ] 
-================================================================*/
-
-/* --------------- choose-usstyles --------------- */
-
-/* --------------- choose-us style-6 --------------- */
-
-/* --------------- choose-us style-7 --------------- */
-
-/* --------------- choose-us style-8 --------------- */
-
-/* --------------- choose-us style-9 --------------- */
-
-/* --------------- choose-us style-14 --------------- */
 
 /* --------------- choose st17 --------------- */
 .tc-choose-st17 {
@@ -1710,11 +1598,6 @@ header.style-5 .main-img {
   }
 }
 
-
-/* ===============================================================
-			[ * portfolio Section ] 
-================================================================*/
-
 /* --------------- portfolio styles --------------- */
 .projects.style-3 {
   background-color: #f0eff5;
@@ -1773,9 +1656,6 @@ header.style-5 .main-img {
   transform: translateY(0);
 }
 
-
-/* --------------- projects style-6 --------------- */
-
 /* --------------- projects style-7 --------------- */
 .projects.style-7 {
   background-color: #f0eff5;
@@ -1818,19 +1698,6 @@ header.style-5 .main-img {
   -o-object-position: bottom center;
   object-position: bottom center;
 }
-
-
-/* --------------- projects style-8 --------------- */
-
-/* --------------- projects style-12 --------------- */
-
-/* --------------- projects style-13 --------------- */
-
-/* --------------- portfolio st17 --------------- */
-
-/* ===============================================================
-			[ * testimonials Section ] 
-================================================================*/
 
 /* --------------- testimonials styles --------------- */
 .testi-card.style-5 {
@@ -1912,23 +1779,99 @@ header.style-5 .main-img {
   overflow: hidden;
 }
 
+.tc-testimonials-st17 .testi-slider .swiper-wrapper {
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.tc-testimonials-st17 .testi-slider .swiper-slide {
+  height: auto !important;
+  display: flex !important;
+}
+
 .tc-testimonials-st17 .testi-slider .swiper-slide-active .testi-card {
   background-color: #fff;
 }
 
 .tc-testimonials-st17 .testi-card {
   position: relative;
-  padding: 45px;
+  padding: 40px 35px 30px;
   border-radius: 12px;
   background-color: #fff7;
   -webkit-transition: all 0.3s ease;
   -o-transition: all 0.3s ease;
   transition: all 0.3s ease;
+  width: 100%;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box;
+}
+
+.tc-testimonials-st17 .testi-card .card-content-top {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.tc-testimonials-st17 .testi-card .main-txt {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.6;
+  min-height: calc(1.6em * 5);
+  max-height: calc(1.6em * 5);
+  font-size: 14px;
+  color: #666;
+  margin-top: 15px;
+  margin-bottom: 0 !important;
+  word-break: break-word;
+}
+
+.tc-testimonials-st17 .testi-card .read-more-wrap {
+  min-height: 26px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.tc-testimonials-st17 .testi-card .btn-read-more-testi {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #f26522;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.tc-testimonials-st17 .testi-card .btn-read-more-testi:hover {
+  color: #d85011;
+  text-decoration: underline;
+}
+
+.tc-testimonials-st17 .testi-card .btn-read-more-testi i {
+  font-size: 11px;
+  transition: transform 0.2s ease;
+}
+
+.tc-testimonials-st17 .testi-card .btn-read-more-testi:hover i {
+  transform: translateX(3px);
 }
 
 .tc-testimonials-st17 .testi-card .user-wrapper {
   position: relative;
-  padding-top: 30px;
+  padding-top: 25px;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -1936,6 +1879,7 @@ header.style-5 .main-img {
   -ms-flex-align: center;
   align-items: center;
   border-top: 1px solid #9995;
+  margin-top: auto;
 }
 
 .tc-testimonials-st17 .testi-card .user-wrapper .avatar {
@@ -2119,13 +2063,18 @@ header.style-5 .main-img {
 
 .about-testi-st17 .testi-card .main-txt {
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.65;
   color: #475569;
   font-style: italic;
-  margin: 0 0 25px 0;
-  -webkit-box-flex: 1;
-  -ms-flex-positive: 1;
-  flex-grow: 1;
+  margin: 0 0 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: calc(1.65em * 5);
+  max-height: calc(1.65em * 5);
+  word-break: break-word;
 }
 
 .about-testi-st17 .testi-card .user-wrapper {
@@ -2246,29 +2195,6 @@ header.style-5 .main-img {
   }
 }
 
-
-/* ===============================================================
-			[ * testimonials Section ] 
-================================================================*/
-
-/* --------------- pricing styles --------------- */
-
-/* ===============================================================
-			[ * team Section ] 
-================================================================*/
-
-/* --------------- team styles --------------- */
-
-/* --------------- team style-6 --------------- */
-
-/* --------------- team style-10 --------------- */
-
-/* --------------- team style-15 --------------- */
-
-/* ===============================================================
-			[ * blog Section ] 
-================================================================*/
-
 /* --------------- blog styles --------------- */
 .blog.style-3 {
   background-color: #f0eff5;
@@ -2377,16 +2303,28 @@ header.style-5 .main-img {
   padding: 120px 0;
 }
 
+.tc-blog-st17 .posts .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tc-blog-st17 .posts .col-lg-4 {
+  display: flex;
+}
+
 .tc-blog-st17 .post-card {
   position: relative;
-  padding: 15px;
-  border-radius: 10px;
+  padding: 16px;
+  border-radius: 12px;
   margin-top: 30px;
+  width: 100%;
   height: calc(100% - 30px);
   background: #FFFFFF;
   -webkit-box-shadow: 0px 20px 50px rgba(12, 62, 121, 0.05);
   box-shadow: 0px 20px 50px rgba(12, 62, 121, 0.05);
-  display: block;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: all 0.3s ease;
 }
 
 .tc-blog-st17 .post-card:hover {
@@ -2397,99 +2335,108 @@ header.style-5 .main-img {
 
 .tc-blog-st17 .post-card .img {
   position: relative;
+  width: 100%;
+  height: 230px !important;
+  min-height: 230px !important;
+  max-height: 230px !important;
   border-radius: 10px;
   overflow: hidden;
+  flex-shrink: 0;
+}
+
+.tc-blog-st17 .post-card .img img,
+.tc-blog-st17 .post-card .image-double-animation,
+.tc-blog-st17 .post-card .image-double-animation__element {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
 }
 
 .tc-blog-st17 .post-card .info {
   position: relative;
-  padding: 30px 0 80px;
+  padding: 20px 0 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
 }
 
 .tc-blog-st17 .post-card .info .date-wrapper {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  color: #464946;
+  align-items: center;
+  color: #64748b;
+  margin-bottom: 8px;
 }
 
 .tc-blog-st17 .post-card .info .date-wrapper .tag {
   position: relative;
-  font-size: 16px;
+  font-size: 13px;
   text-transform: uppercase;
-  -webkit-margin-end: 30px;
-  margin-inline-end: 30px;
+  font-weight: 700;
+  color: var(--color-orange4);
+  letter-spacing: 0.5px;
+  -webkit-margin-end: 20px;
+  margin-inline-end: 20px;
 }
 
 .tc-blog-st17 .post-card .info .date-wrapper .date {
   position: relative;
-  font-size: 16px;
-  -webkit-padding-start: 20px;
-  padding-inline-start: 20px;
+  font-size: 13px;
+  color: #64748b;
+  -webkit-padding-start: 16px;
+  padding-inline-start: 16px;
 }
 
 .tc-blog-st17 .post-card .info .date-wrapper .date::before {
   position: absolute;
   content: "";
   left: 0;
-  top: calc(50% - 3px);
-  width: 6px;
-  height: 6px;
+  top: calc(50% - 2.5px);
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background-color: #000;
+  background-color: #cbd5e1;
 }
 
 .tc-blog-st17 .post-card .info .title {
   position: relative;
-  font-weight: bold;
-  font-size: 24px;
-  margin-top: 15px;
-  width: 80%;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #1e293b;
+  margin-top: 6px;
+  margin-bottom: 0;
+  width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 56px;
 }
 
 .tc-blog-st17 .post-card .tags {
-  position: absolute;
-  left: 15px;
-  bottom: 15px;
+  position: static !important;
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .tc-blog-st17 .post-card .tags .tag {
-  font-size: 14px;
+  font-size: 12px;
   text-transform: capitalize;
-  font-weight: bold;
-  padding: 5px 15px;
-  background-color: #EC632611;
-  border-radius: 5px;
-  -webkit-margin-end: 5px;
-  margin-inline-end: 5px;
+  font-weight: 600;
+  padding: 4px 12px;
+  background-color: rgba(236, 99, 38, 0.08);
+  color: var(--color-orange4);
+  border-radius: 6px;
+  margin: 0;
 }
 
-
-/* ===============================================================
-			[ * faq Section ] 
-================================================================*/
-
-/* --------------- faq styles --------------- */
-
-/* --------------- faq style 10 --------------- */
-
-/* --------------- faq style 15 --------------- */
-
-/* --------------- faq style 16 --------------- */
-
-/* ===============================================================
-			[ * community Section ] 
-================================================================*/
-
-/* --------------- community style-4 --------------- */
-
-/* --------------- community style-5 --------------- */
-
-/* --------------- community style-12 --------------- */
-
-/* ===============================================================
-			[ * faq screenshots ] 
-================================================================*/
 
 /* --------------- screenshots style-4 --------------- */
 .screenshots.style-4 {
@@ -2547,8 +2494,6 @@ header.style-5 .main-img {
 }
 
 
-/* --------------- screenshots style-11 --------------- */
-
 /* --------------- screenshots style-14 --------------- */
 @-webkit-keyframes right_left {
 
@@ -2591,7 +2536,6 @@ header.style-5 .main-img {
 			[ * features Section ] 
 ================================================================*/
 
-/* --------------- features style-4 --------------- */
 .features.style-4 {
   background-color: #f0eff5;
   position: relative;
@@ -2609,30 +2553,12 @@ header.style-5 .main-img {
   z-index: 5;
 }
 
-
-/* --------------- features style-5 --------------- */
-
-/* --------------- features style-7 --------------- */
 .features.style-7 {
   position: relative;
   background-color: #f0eff5;
   overflow: hidden;
 }
 
-
-/* --------------- features style-10 --------------- */
-
-/* --------------- features style-11 --------------- */
-
-/* --------------- features style-9 --------------- */
-
-/* --------------- features style-12 --------------- */
-
-/* --------------- features style-14 --------------- */
-
-/* --------------- features style-15 --------------- */
-
-/* --------------- features style-16 --------------- */
 .features.style-16 {
   position: relative;
   padding: 100px 0;
@@ -2642,63 +2568,74 @@ header.style-5 .main-img {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  gap: 20px;
-  padding-top: 40px;
+  gap: 16px;
+  padding-top: 35px;
+  align-items: flex-end;
+  min-height: 235px;
 }
 
+/* Outer card container has NO background, NO border, pure transparent */
 .features.style-16 .v-progress-wrapper .v-progress-card {
   position: relative;
-  height: 220px;
   -webkit-box-flex: 1;
   -ms-flex-positive: 1;
   flex-grow: 1;
-  max-width: 110px;
+  min-width: 105px;
+  max-width: 130px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  height: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  align-items: flex-end;
 }
 
+/* The colored rising pillar is the ONLY background - staggered heights */
 .features.style-16 .v-progress-wrapper .v-progress-card .v-progress-bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
   width: 100%;
-  height: 0;
-  background-color: #0000000a;
-  border-radius: 22px 22px 0 0;
+  border-radius: 22px;
+  padding: 16px 12px;
+  position: relative;
   overflow: hidden;
-  -webkit-transition: height 1.3s cubic-bezier(0.16, 1, 0.3, 1);
-  -o-transition: height 1.3s cubic-bezier(0.16, 1, 0.3, 1);
-  transition: height 1.3s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: height;
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.features.style-16 .v-progress-wrapper .v-progress-card:hover .v-progress-bar {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Staggered Heights & Colors matching original design - Single background only */
 .features.style-16 .v-progress-wrapper .v-progress-card:nth-of-type(1) .v-progress-bar {
   background-color: #EC63261f;
+  height: 88%;
 }
 
 .features.style-16 .v-progress-wrapper .v-progress-card:nth-of-type(2) .v-progress-bar {
-  background-color: #0000000d;
+  background-color: #0284c71f;
+  height: 70%;
 }
 
 .features.style-16 .v-progress-wrapper .v-progress-card:nth-of-type(3) .v-progress-bar {
   background-color: #5842BC1f;
+  height: 98%;
 }
 
 .features.style-16 .v-progress-wrapper .v-progress-card:nth-of-type(4) .v-progress-bar {
-  background-color: #0000000d;
+  background-color: #D977061f;
+  height: 58%;
 }
 
 .features.style-16 .v-progress-wrapper .v-progress-card .float-txt {
-  position: absolute;
-  top: 16px;
-  left: 12px;
-  right: 12px;
+  position: static;
   font-size: 15px;
   color: #666;
-  opacity: 0;
-  -webkit-transform: translateY(12px);
-  -ms-transform: translateY(12px);
-  transform: translateY(12px);
-  -webkit-transition: opacity 0.8s ease, -webkit-transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .features.style-16 .v-progress-wrapper .v-progress-card .card-icon {
@@ -2714,7 +2651,7 @@ header.style-5 .main-img {
   -webkit-box-pack: center;
   -ms-flex-pack: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 15px;
   margin-bottom: 8px;
 }
 
@@ -2739,7 +2676,7 @@ header.style-5 .main-img {
 }
 
 .features.style-16 .v-progress-wrapper .v-progress-card .float-txt .num {
-  color: #111;
+  color: #0f172a;
   display: block;
   font-size: 20px;
   font-weight: 700;
@@ -2750,7 +2687,7 @@ header.style-5 .main-img {
 .features.style-16 .v-progress-wrapper .v-progress-card .float-txt .txt {
   font-size: 13px;
   line-height: 1.3;
-  color: #64748b;
+  color: #475569;
   display: block;
   font-weight: 500;
 }
@@ -2869,10 +2806,6 @@ header.style-5 .main-img {
 }
 
 
-/* ===============================================================
-			[ * numbers Section ] 
-================================================================*/
-
 /* --------------- numbers style-6 --------------- */
 .bg-white {
   background: #fff !important;
@@ -2896,38 +2829,6 @@ header.style-5 .main-img {
   font-size: 22px;
 }
 
-
-/* --------------- numbers style-8 --------------- */
-
-/* --------------- numbers style-14 --------------- */
-
-/* ===============================================================
-			[ * clients Section ] 
-================================================================*/
-
-/* --------------- clients style-4 --------------- */
-
-/* --------------- clients style 5 --------------- */
-
-/* --------------- clients style 9 --------------- */
-
-/* --------------- clients style 14 --------------- */
-
-/* --------------- clients style-16 --------------- */
-
-/* ===============================================================
-			[ * chat-banner Section ] 
-================================================================*/
-
-/* --------------- chat-banner styles --------------- */
-
-/* --------------- chat-banner styles --------------- */
-
-/* --------------- chat-banner styles --------------- */
-
-/* ===============================================================
-			[ * contact Section ] 
-================================================================*/
 
 /* --------------- contact style-1 --------------- */
 @-webkit-keyframes rotate-center {
@@ -3002,80 +2903,6 @@ header.style-5 .main-img {
 
 }
 
-
-/* --------------- contact style-13 --------------- */
-
-/* --------------- contact style-14 --------------- */
-
-/* ===============================================================
-			[ * download Section ] 
-================================================================*/
-
-/* --------------- download style-5 --------------- */
-
-/* ===============================================================
-			[ * searcing Section ] 
-================================================================*/
-
-/* --------------- search styles --------------- */
-
-/* ===============================================================
-			[ * solutions Section ] 
-================================================================*/
-
-/* --------------- solutions styles --------------- */
-
-/* --------------- solutions style 16 --------------- */
-
-/* ===============================================================
-			[ * sgin_up Section ] 
-================================================================*/
-
-/* --------------- sgin up styles --------------- */
-
-/* ===============================================================
-			[ * integration Section ] 
-================================================================*/
-
-/* --------------- integrations styles --------------- */
-
-/* ===============================================================
-			[ * process Section ] 
-================================================================*/
-
-/* --------------- proccess styles --------------- */
-
-/* --------------- proccess style 16 --------------- */
-
-/* --------------- process st17 --------------- */
-
-/* ===============================================================
-			[ * process Section ] 
-================================================================*/
-
-/* --------------- collections styles --------------- */
-
-/* ===============================================================
-			[ * market Section ] 
-================================================================*/
-
-/* ===============================================================
-			[ * timeline Section ] 
-================================================================*/
-
-/* --------------- timeline styles --------------- */
-
-/* ===============================================================
-			[ * newsletter Section ] 
-================================================================*/
-
-/* --------------- newsletter styles --------------- */
-
-/* ===============================================================
-			[ * footer Section ] 
-================================================================*/
-
-/* --------------- footer styles --------------- */
 
 /* --------------- instagram st17 --------------- */
 .tc-instagram-st17 {
@@ -3281,10 +3108,6 @@ header.style-5 .main-img {
 }
 
 
-/* ===============================================================
-			[ * inner_header Style ] 
-================================================================*/
-
 /* --------------- inner-header style-5 --------------- */
 .tc-innerHeader-st2 {
   position: relative;
@@ -3312,16 +3135,6 @@ header.style-5 .main-img {
   margin: 50px auto 0;
 }
 
-
-/* ===============================================================
-			[ * portfolio_page Style ] 
-================================================================*/
-
-/* --------------- portfolio-page style-1 --------------- */
-
-/* ===============================================================
-			[ * single_project Style ] 
-================================================================*/
 
 /* --------------- single-project style-5 --------------- */
 .single-project.style-5 .about-app.style-5 h1 {
@@ -3379,16 +3192,6 @@ header.style-5 .main-img {
   color: #fff;
 }
 
-
-/* ===============================================================
-			[ * services page Style ] 
-================================================================*/
-
-/* --------------- services page styles --------------- */
-
-/* ===============================================================
-			[ * services page Style ] 
-================================================================*/
 
 /* --------------- services page styles --------------- */
 .tc-solutions-st11 {
@@ -3469,15 +3272,8 @@ header.style-5 .main-img {
 }
 
 
-/* --------------- faq --------------- */
-
-/* ===============================================================
-			[ * contact page Style ] 
-================================================================*/
-
 /* --------------- contact page styles --------------- */
 
-/* --------------- contact form style13 --------------- */
 .tc-contact-st13 {
   position: relative;
   z-index: 20;
@@ -3945,53 +3741,68 @@ header.style-5 .main-img {
 }
 
 
-/* ===============================================================
-			[ * shop page Style ] 
-================================================================*/
-
-/* --------------- services page styles --------------- */
-
-/* ===============================================================
-			[ * shop product Style ] 
-================================================================*/
-
-/* --------------- services product styles --------------- */
-
-/* ===============================================================
-			[ * faq page Style ] 
-================================================================*/
-
 /* --------------- faq-page style-5 --------------- */
+.careers-page.style-5 .careers-positions .row {
+  display: flex !important;
+  align-items: stretch !important;
+}
 
-/* ===============================================================
-			[ * careers page Style ] 
-================================================================*/
+.careers-page.style-5 .careers-positions .col-lg-4 {
+  display: flex !important;
+  flex-direction: column !important;
+}
 
-/* --------------- faq-page style-5 --------------- */
 .careers-page.style-5 .careers-positions .position-card {
-  padding: 30px;
+  padding: 32px 30px 28px;
   border: 1px solid #9993;
-  border-radius: 5px;
+  border-radius: 12px;
   background-color: #fff;
-  display: block;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: 100% !important;
   position: relative;
+  box-sizing: border-box;
+}
+
+.careers-page.style-5 .careers-positions .position-card .card-top-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .careers-page.style-5 .careers-positions .position-card h5 {
   font-weight: bold;
   font-size: 20px;
   margin-bottom: 15px;
+  color: #1e293b;
+  line-height: 1.35;
 }
 
 .careers-page.style-5 .careers-positions .position-card p {
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 1.6;
   color: #666;
-  margin-bottom: 50px;
+  margin-bottom: 25px;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: calc(1.6em * 5);
+  max-height: calc(1.6em * 5);
+  word-break: break-word;
 }
 
 .careers-page.style-5 .careers-positions .position-card .time {
-  font-size: 16px;
-  color: #000;
+  font-size: 14.5px;
+  color: #334155;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .careers-page.style-5 .careers-positions .position-card .trend-mark {
@@ -4095,39 +3906,6 @@ header.style-5 .main-img {
 }
 
 
-/* ===============================================================
-			[ * about 2 page Style ] 
-================================================================*/
-
-/* --------------- about2 page style-5 --------------- */
-
-/* ===============================================================
-			[ * services details page Style ] 
-================================================================*/
-
-/* --------------- faq-page style-5 --------------- */
-
-/* ===============================================================
-			[ * services details page Style ] 
-================================================================*/
-
-/* --------------- faq-page style-5 --------------- */
-
-/* ===============================================================
-			[ * 404 page Style ] 
-================================================================*/
-
-/* --------------- faq-page style-5 --------------- */
-
-/* ===============================================================
-			[ * 404 page Style ] 
-================================================================*/
-
-/* --------------- faq-page style-5 --------------- */
-
-/* ===============================================================
-			[ * responsive style ] 
-================================================================*/
 
 /* -------------------- responsive style ------------------------- */
 @media screen and (max-width: 1100px) {
@@ -4729,62 +4507,70 @@ header.style-5 .main-img {
 
 
 /* ===============================================================
-   Services Slider Pagination Styling (High Contrast & Visible)
+   Services Slider Pagination Styling (Clean, Distinct & Modern)
 =============================================================== */
+.services_slider .swiper-pagination,
 .services_slider .pagination_circle {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  margin-top: 55px;
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  width: 100% !important;
+  margin-top: 45px !important;
+  margin-bottom: 10px !important;
+  display: -webkit-box !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+  -webkit-box-pack: center !important;
+  -ms-flex-pack: center !important;
+  justify-content: center !important;
+  -webkit-box-align: center !important;
+  -ms-flex-align: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+  z-index: 10 !important;
 }
 
+.services_slider .swiper-pagination .swiper-pagination-bullet,
 .services_slider .pagination_circle .swiper-pagination-bullet {
-  width: 10px;
-  height: 10px;
-  margin: 0 14px !important;
-  background-color: #0f172a !important;
-  opacity: 0.35 !important;
-  position: relative;
-  border-radius: 50%;
-  -webkit-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
-}
-
-.services_slider .pagination_circle .swiper-pagination-bullet:hover {
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 !important;
+  background-color: #cbd5e1 !important;
   opacity: 0.8 !important;
-  -webkit-transform: scale(1.2);
-  transform: scale(1.2);
+  border-radius: 50% !important;
+  -webkit-transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer !important;
+  border: none !important;
+  position: relative;
+  -webkit-transform: none !important;
+  transform: none !important;
 }
 
-.services_slider .pagination_circle .swiper-pagination-bullet::before {
-  position: absolute;
-  content: "";
-  left: -7px;
-  top: -7px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  -webkit-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.services_slider .pagination_circle .swiper-pagination-bullet.swiper-pagination-bullet-active {
-  background-color: #FF9921 !important;
+.services_slider .swiper-pagination .swiper-pagination-bullet:hover,
+.services_slider .pagination_circle .swiper-pagination-bullet:hover {
+  background-color: #f26522 !important;
   opacity: 1 !important;
-  -webkit-transform: scale(1.15);
-  transform: scale(1.15);
+  -webkit-transform: scale(1.25) !important;
+  transform: scale(1.25) !important;
 }
 
-.services_slider .pagination_circle .swiper-pagination-bullet.swiper-pagination-bullet-active::before {
-  border: 2px solid #FF9921 !important;
+.services_slider .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active,
+.services_slider .pagination_circle .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background-color: #f26522 !important;
+  width: 32px !important;
+  height: 10px !important;
+  border-radius: 12px !important;
+  opacity: 1 !important;
+  -webkit-transform: none !important;
+  transform: none !important;
+}
+
+.services_slider .swiper-pagination .swiper-pagination-bullet::before,
+.services_slider .pagination_circle .swiper-pagination-bullet::before {
+  display: none !important;
 }
 
 
@@ -4952,6 +4738,67 @@ header.style-5 .main-img {
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
 }
+
+/* --------------- Google Translate Clean UI Overrides --------------- */
+html, body {
+  top: 0px !important;
+  position: static !important;
+  margin-top: 0px !important;
+}
+
+iframe.goog-te-banner-frame,
+iframe.goog-te-banner-frame.skiptranslate,
+iframe[class*="goog-te-banner"],
+iframe[class*="VIpgJd"],
+iframe[id*=":1.container"],
+iframe[id*=":2.container"],
+iframe[id*=":3.container"],
+iframe[id*="goog-te"],
+.goog-te-banner-frame,
+.goog-te-banner,
+.skiptranslate iframe,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0px !important;
+  width: 0px !important;
+  max-height: 0px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  border: none !important;
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  z-index: -99999 !important;
+}
+
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+#google_translate_element {
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 
 
 /* ===============================================================
@@ -5517,7 +5364,7 @@ header.style-5 .main-img {
 .team-card-img-wrap {
   position: relative;
   overflow: hidden;
-  height: 330px;
+  height: 280px;
   background: #f1f5f9;
 }
 
@@ -5533,57 +5380,79 @@ header.style-5 .main-img {
 }
 
 .team-role-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  padding: 5px 12px;
-  border-radius: 50px;
-  z-index: 2;
+  display: none !important;
 }
 
 .team-card-body {
-  padding: 24px;
+  padding: 20px 22px 18px;
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
+  flex: 1 1 auto;
 }
 
 .team-member-name {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   color: #0f172a;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
   line-height: 1.3;
 }
 
 .team-member-title {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: #2563eb;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
+}
+
+.team-bio-wrapper {
+  margin-bottom: 8px;
 }
 
 .team-member-bio {
   font-size: 13.5px;
   color: #64748b;
-  line-height: 1.6;
-  margin-bottom: 20px;
-  flex-grow: 1;
+  line-height: 1.55;
+  margin-bottom: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+.team-read-more-wrap {
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+.btn-read-more-team {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #f26522;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.btn-read-more-team:hover {
+  color: #d84e0e;
+  text-decoration: underline;
 }
 
 .team-card-footer {
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid #f1f5f9;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-top: auto;
 }
 
 .team-social-links {
@@ -5708,6 +5577,48 @@ header.style-5 .main-img {
   color: #0f172a;
   margin-top: 40px;
   margin-bottom: 18px;
+}
+
+.article-body-text ul,
+.article-body-text ol {
+  padding-left: 24px;
+  margin-bottom: 24px;
+  color: #475569;
+}
+
+.article-body-text li {
+  margin-bottom: 10px;
+  line-height: 1.75;
+}
+
+.article-body-text blockquote {
+  border-left: 4px solid var(--color-orange4, #f37021);
+  padding: 14px 22px;
+  background: #f8fafc;
+  border-radius: 0 10px 10px 0;
+  margin: 28px 0;
+  font-style: italic;
+  font-size: 16px;
+  color: #334155;
+}
+
+.article-body-text table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 15px;
+}
+
+.article-body-text th,
+.article-body-text td {
+  border: 1px solid #e2e8f0;
+  padding: 12px 16px;
+}
+
+.article-body-text th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .sidebar-sticky-widget {
@@ -5894,6 +5805,48 @@ header.style-5 .main-img {
   color: #0f172a;
   margin-top: 40px;
   margin-bottom: 18px;
+}
+
+.article-body-text ul,
+.article-body-text ol {
+  padding-left: 24px;
+  margin-bottom: 24px;
+  color: #475569;
+}
+
+.article-body-text li {
+  margin-bottom: 10px;
+  line-height: 1.75;
+}
+
+.article-body-text blockquote {
+  border-left: 4px solid var(--color-orange4, #f37021);
+  padding: 14px 22px;
+  background: #f8fafc;
+  border-radius: 0 10px 10px 0;
+  margin: 28px 0;
+  font-style: italic;
+  font-size: 16px;
+  color: #334155;
+}
+
+.article-body-text table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 15px;
+}
+
+.article-body-text th,
+.article-body-text td {
+  border: 1px solid #e2e8f0;
+  padding: 12px 16px;
+}
+
+.article-body-text th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .sidebar-sticky-widget {
@@ -6608,4 +6561,88 @@ html::-webkit-scrollbar:horizontal {
     display: inline-flex !important;
     margin-bottom: 0 !important;
   }
+}
+
+/* ==========================================
+   Privacy Policy Page Styling
+========================================== */
+.privacy-policy-page {
+  background: transparent;
+}
+
+.privacy-content {
+  color: #334155;
+  font-size: 15.5px;
+  line-height: 1.85;
+}
+
+.privacy-content h1,
+.privacy-content h2,
+.privacy-content h3,
+.privacy-content h4,
+.privacy-content h5,
+.privacy-content h6 {
+  color: #0f172a;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
+}
+
+.privacy-content h4 {
+  font-size: 1.25rem;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.privacy-content p {
+  margin-bottom: 1.15rem;
+}
+
+.privacy-content ul {
+  list-style: disc !important;
+  list-style-type: disc !important;
+  padding-left: 2rem !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.privacy-content ol {
+  list-style: decimal !important;
+  list-style-type: decimal !important;
+  padding-left: 2rem !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.privacy-content ul li {
+  list-style: disc !important;
+  list-style-type: disc !important;
+  display: list-item !important;
+  margin-bottom: 0.65rem !important;
+  padding-left: 0.35rem !important;
+}
+
+.privacy-content ol li {
+  list-style: decimal !important;
+  list-style-type: decimal !important;
+  display: list-item !important;
+  margin-bottom: 0.65rem !important;
+  padding-left: 0.35rem !important;
+}
+
+.privacy-content a {
+  color: #f26522;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: all 0.2s ease;
+}
+
+.privacy-content a:hover {
+  color: #d84e0e;
+}
+
+.privacy-contact-card {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #f26522;
 }
