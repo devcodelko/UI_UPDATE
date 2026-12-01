@@ -64,7 +64,7 @@ $storyP1 = $about['story']['p1'] ?? "Transform your business with advanced techn
                                             <div class="card-icon">
                                                 <i class="<?= htmlspecialchars($c['icon'] ?? 'fal fa-code'); ?>"></i>
                                             </div>
-                                            <strong class="num counter" data-target="<?= htmlspecialchars($c['number'] ?? '0'); ?>"> <?= htmlspecialchars($c['number'] ?? '0'); ?> </strong>
+                                            <strong class="num v-counter" data-target="<?= htmlspecialchars($c['number'] ?? '0'); ?>"> <?= htmlspecialchars($c['number'] ?? '0'); ?> </strong>
                                             <span class="txt"> <?= htmlspecialchars($c['label'] ?? ''); ?> </span>
                                         </div>
                                     </div>
@@ -270,7 +270,7 @@ $extraScripts = <<<'SCRIPT'
             if (wrapper.classList.contains('is-inview')) return;
             wrapper.classList.add('is-inview');
 
-            var counters = wrapper.querySelectorAll('.counter');
+            var counters = wrapper.querySelectorAll('.v-counter');
             counters.forEach(function (counter) {
                 var target = parseInt(counter.getAttribute('data-target') || counter.innerText.trim(), 10);
                 if (isNaN(target)) return;

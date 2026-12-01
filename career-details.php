@@ -92,7 +92,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'resume_path' => $resumePath,
                     'date' => date('Y-m-d H:i')
                 ];
-                save_item('applications', $applicationRecord);
+                $savedApp = save_item('applications', $applicationRecord);
+                add_notification(
+                    'job',
+                    'New Job Application',
+                    $name . ' applied for ' . $appliedRole,
+                    'applications',
+                    ['ref_id' => $savedApp['id'] ?? null, 'sender_name' => $name, 'sender_email' => $email, 'role' => $appliedRole]
+                );
                 $appSuccess = true;
                 $name = $email = $phone = $coverNote = '';
             } else {

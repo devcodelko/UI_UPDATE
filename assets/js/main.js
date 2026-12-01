@@ -1705,6 +1705,29 @@ $(function () {
     if (document.documentElement && document.documentElement.style.top && document.documentElement.style.top !== '0px') {
       document.documentElement.style.setProperty('top', '0px', 'important');
     }
+
+    // Strip Google Translate hover/click blue highlight & original-text tooltips
+    var highlights = document.querySelectorAll('.goog-text-highlight, .VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q, font[class*="VIpgJd"]');
+    for (var j = 0; j < highlights.length; j++) {
+      var el = highlights[j];
+      if (el.className && typeof el.className === 'string') {
+        el.className = el.className.replace(/\b(goog-text-highlight|VIpgJd-[^\s]+)\b/g, '').trim();
+      }
+      if (el.style.backgroundColor !== 'transparent') {
+        el.style.setProperty('background-color', 'transparent', 'important');
+      }
+      if (el.style.boxShadow !== 'none') {
+        el.style.setProperty('box-shadow', 'none', 'important');
+      }
+    }
+
+    var tooltips = document.querySelectorAll('#goog-gt-tt, div[id^="goog-gt-"], .goog-te-balloon-frame, .VIpgJd-yAWNEb-hvhgNd, .VIpgJd-yAWNEb-L7lbkb');
+    for (var k = 0; k < tooltips.length; k++) {
+      if (tooltips[k].style.display !== 'none') {
+        tooltips[k].style.setProperty('display', 'none', 'important');
+        tooltips[k].style.setProperty('visibility', 'hidden', 'important');
+      }
+    }
   }
 
   // Observe DOM mutations to immediately kill banner whenever Google tries to insert it

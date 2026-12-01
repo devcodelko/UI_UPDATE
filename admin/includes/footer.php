@@ -391,7 +391,7 @@
         // 6. Global Live Image File Input Previewer
         // -------------------------------------------------------------
         $(document).on('change', 'input[type="file"][accept*="image"]', function () {
-            if (this.id === 'teamPhotoInput') return; // Handled specially with badge and revert in team.php
+            if (this.id === 'teamPhotoInput' || this.id === 'serviceImageInput' || this.multiple) return; // Handled specially with filename & dummy preview
             const file = this.files && this.files[0];
             if (!file || !file.type.match(/^image\//i)) return;
 
@@ -403,11 +403,139 @@
                 const reader = new FileReader();
                 reader.onload = function (e) {
                     $img.attr('src', e.target.result);
-                    $img.css({ 'display': 'inline-block', 'object-fit': 'cover' });
+                    $img.css({ 'display': 'inline-block' });
                 };
                 reader.readAsDataURL(file);
             }
+
+            // Update filename label (only filename, never path)
+            const $nameLabel = $container.find('[data-img-name], code').first();
+            if ($nameLabel.length) {
+                $nameLabel.text(file.name);
+            }
+            const $statusLabel = $container.find('[data-img-status]').first();
+            if ($statusLabel.length) {
+                $statusLabel.text('Selected Image:');
+            }
         });
+
+        // -------------------------------------------------------------
+        // 7. Admin Header Notification Bell Actions & Live Polling
+        // -------------------------------------------------------------
+        (function initAdminNotifications() {
+            const wrapper = document.getElementById('adminNotifWrapper');
+            if (!wrapper) return;
+
+            const csrf = wrapper.getAttribute('data-csrf') || '';
+            const bellBtn = document.getElementById('adminNotificationBell');
+            const badge = document.getElementById('adminNotifBadge');
+            const headerCount = document.getElementById('adminNotifHeaderCount');
+            const listBox = document.getElementById('adminNotifList');
+            const markAllBtn = document.getElementById('adminNotifMarkAllBtn');
+            const clearBtn = document.getElementById('adminNotifClearBtn');
+            let lastKnownId = wrapper.getAttribute('data-latest-id') || '';
+
+            function updateNotificationUI(data) {
+                if (!data || !data.success) return;
+                const unread = parseInt(data.unread_count || 0, 10);
+
+                if (badge) {
+                    if (unread > 0) {
+                        badge.textContent = unread > 99 ? '99+' : unread;
+                        badge.classList.remove('d-none');
+                    } else {
+                        badge.classList.add('d-none');
+                    }
+                }
+                if (bellBtn) {
+                    bellBtn.classList.toggle('has-unread', unread > 0);
+                }
+                if (headerCount) {
+                    if (unread > 0) {
+                        headerCount.textContent = unread + ' new';
+                        headerCount.classList.remove('d-none');
+                    } else {
+                        headerCount.classList.add('d-none');
+                    }
+                }
+                if (markAllBtn) {
+                    markAllBtn.classList.toggle('d-none', unread === 0);
+                }
+                if (typeof data.html === 'string' && listBox) {
+                    listBox.innerHTML = data.html;
+                    const hasItems = !!listBox.querySelector('.admin-notif-item');
+                    if (clearBtn) {
+                        clearBtn.classList.toggle('d-none', !hasItems);
+                    }
+                }
+            }
+
+            if (markAllBtn) {
+                markAllBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    fetch('notifications?action=mark_all_read&ajax=1&csrf_token=' + encodeURIComponent(csrf), {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' }
+                    })
+                    .then(r => r.json())
+                    .then(updateNotificationUI)
+                    .catch(() => {});
+                });
+            }
+
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    fetch('notifications?action=clear_all&ajax=1&csrf_token=' + encodeURIComponent(csrf), {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' }
+                    })
+                    .then(r => r.json())
+                    .then(updateNotificationUI)
+                    .catch(() => {});
+                });
+            }
+
+            // Poll silently every 15 seconds for live frontend submissions
+            setInterval(function () {
+                if (document.hidden) return;
+                fetch('notifications?action=fetch&ajax=1', {
+                    headers: { 'Accept': 'application/json' }
+                })
+                .then(r => {
+                    if (!r.ok || r.redirected) return null;
+                    return r.json();
+                })
+                .then(data => {
+                    if (!data || !data.success) return;
+                    if (data.latest_id && data.latest_id !== lastKnownId && !data.latest_is_read) {
+                        lastKnownId = data.latest_id;
+                        if (window.Swal) {
+                            Swal.fire({
+                                icon: 'info',
+                                title: data.latest_title || 'New Notification',
+                                text: data.latest_message || '',
+                                toast: true,
+                                position: 'top-end',
+                                showConfirmButton: false,
+                                showDenyButton: false,
+                                showCancelButton: false,
+                                timer: 4500,
+                                timerProgressBar: true,
+                                background: '#ffffff',
+                                customClass: { popup: 'varion-swal-toast' }
+                            });
+                        }
+                    } else if (data.latest_id) {
+                        lastKnownId = data.latest_id;
+                    }
+                    updateNotificationUI(data);
+                })
+                .catch(() => {});
+            }, 15000);
+        })();
 
         // Initialize on DOM ready and window load
         $(document).ready(function () {

@@ -9,6 +9,8 @@ if (!ob_get_level()) {
     ob_start();
 }
 
+@date_default_timezone_set('Asia/Kolkata');
+
 if (session_status() === PHP_SESSION_NONE) {
     @ini_set('session.cookie_httponly', 1);
     @ini_set('session.use_only_cookies', 1);
@@ -114,6 +116,15 @@ function get_data($collection) {
                     $stmt = $db->query("SELECT key_value FROM settings WHERE key_name = 'page_headers_data' LIMIT 1");
                     $val = $stmt->fetchColumn();
                     if ($val) {
+                        $dec = json_decode($val, true);
+                        if (is_array($dec)) return $dec;
+                    }
+                    break;
+
+                case 'notifications':
+                    $stmt = $db->query("SELECT key_value FROM settings WHERE key_name = 'notifications_data' LIMIT 1");
+                    $val = $stmt->fetchColumn();
+                    if ($val !== false && $val !== null) {
                         $dec = json_decode($val, true);
                         if (is_array($dec)) return $dec;
                     }
@@ -239,7 +250,7 @@ function save_data($collection, $data) {
                     $valStr = (is_array($v) || is_object($v)) ? json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : (string)$v;
                     $stmt->execute([':k' => $k, ':v' => $valStr]);
                 }
-            } elseif (($collection === 'home' || $collection === 'about' || $collection === 'projects_page' || $collection === 'privacy_policy' || $collection === 'page_headers') && is_array($data)) {
+            } elseif (($collection === 'home' || $collection === 'about' || $collection === 'projects_page' || $collection === 'privacy_policy' || $collection === 'page_headers' || $collection === 'notifications') && is_array($data)) {
                 $keyName = $collection . '_data';
                 $valStr = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
                 $stmt = $db->prepare("INSERT INTO settings (key_name, key_value) VALUES (:k, :v) ON DUPLICATE KEY UPDATE key_value = VALUES(key_value)");
@@ -703,4 +714,123 @@ function save_page_header($pageKey, $data) {
     }
     $headers[$pageKey] = array_merge($headers[$pageKey] ?? [], $data);
     return save_data('page_headers', $headers);
+}
+
+/**
+ * Admin Notification Helpers (Contact Inquiries, Newsletter Subscriptions, Job Applications)
+ */
+function add_notification($type, $title, $message, $link = 'index', $meta = []) {
+    $notifications = get_data('notifications');
+    if (!is_array($notifications)) {
+        $notifications = [];
+    }
+
+    try {
+        $rand = bin2hex(random_bytes(4));
+    } catch (Throwable $e) {
+        $rand = (string)mt_rand(10000, 99999);
+    }
+
+    $newItem = [
+        'id' => 'ntf_' . time() . '_' . $rand,
+        'type' => $type, // 'contact', 'newsletter', 'job'
+        'title' => $title,
+        'message' => $message,
+        'link' => $link,
+        'meta' => is_array($meta) ? $meta : [],
+        'is_read' => false,
+        'timestamp' => time(),
+        'created_at' => date('Y-m-d H:i:s')
+    ];
+
+    array_unshift($notifications, $newItem);
+    // Keep up to latest 50 notifications
+    if (count($notifications) > 50) {
+        $notifications = array_slice($notifications, 0, 50);
+    }
+
+    save_data('notifications', $notifications);
+    return $newItem;
+}
+
+function get_notifications($limit = 20) {
+    $notifications = get_data('notifications');
+    if (!is_array($notifications)) {
+        return [];
+    }
+    if ($limit > 0 && count($notifications) > $limit) {
+        return array_slice($notifications, 0, $limit);
+    }
+    return $notifications;
+}
+
+function get_unread_notifications_count() {
+    $notifications = get_data('notifications');
+    if (!is_array($notifications)) {
+        return 0;
+    }
+    $count = 0;
+    foreach ($notifications as $n) {
+        if (empty($n['is_read'])) {
+            $count++;
+        }
+    }
+    return $count;
+}
+
+function mark_notification_read($id) {
+    if (empty($id)) {
+        return false;
+    }
+    $notifications = get_data('notifications');
+    if (!is_array($notifications)) {
+        return false;
+    }
+    $updated = false;
+    foreach ($notifications as &$n) {
+        if (isset($n['id']) && (string)$n['id'] === (string)$id) {
+            $n['is_read'] = true;
+            $updated = true;
+            break;
+        }
+    }
+    unset($n);
+    if ($updated) {
+        return save_data('notifications', $notifications);
+    }
+    return false;
+}
+
+function mark_all_notifications_read() {
+    $notifications = get_data('notifications');
+    if (!is_array($notifications)) {
+        return true;
+    }
+    foreach ($notifications as &$n) {
+        $n['is_read'] = true;
+    }
+    unset($n);
+    return save_data('notifications', $notifications);
+}
+
+function clear_all_notifications() {
+    return save_data('notifications', []);
+}
+
+function format_notification_time($notif) {
+    $ts = !empty($notif['timestamp']) ? (int)$notif['timestamp'] : (!empty($notif['created_at']) ? strtotime($notif['created_at']) : time());
+    $diff = time() - $ts;
+    if ($diff < 60) {
+        return 'Just now';
+    } elseif ($diff < 3600) {
+        $m = floor($diff / 60);
+        return $m . 'm ago';
+    } elseif ($diff < 86400) {
+        $h = floor($diff / 3600);
+        return $h . 'h ago';
+    } elseif ($diff < 604800) {
+        $d = floor($diff / 86400);
+        return $d . 'd ago';
+    }
+    return date('d M, h:i A', $ts);
 }

@@ -52,7 +52,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'message' => $message,
             'date' => date('Y-m-d H:i')
         ];
-        save_item('messages', $newMsg);
+        $savedMsg = save_item('messages', $newMsg);
+        $isNewsletter = ($name === 'Newsletter Subscriber' || stripos($subject, 'Newsletter Subscription') !== false);
+        if ($isNewsletter) {
+            add_notification(
+                'newsletter',
+                'New Newsletter Subscriber',
+                $email . ' subscribed to newsletter updates.',
+                'messages',
+                ['ref_id' => $savedMsg['id'] ?? null, 'sender_email' => $email]
+            );
+        } else {
+            $previewSub = !empty($subject) ? $subject : $message;
+            $previewSub = function_exists('mb_strimwidth') ? mb_strimwidth($previewSub, 0, 48, '...') : (strlen($previewSub) > 48 ? substr($previewSub, 0, 45) . '...' : $previewSub);
+            add_notification(
+                'contact',
+                'New Contact Inquiry',
+                $name . ' — ' . $previewSub,
+                'messages',
+                ['ref_id' => $savedMsg['id'] ?? null, 'sender_name' => $name, 'sender_email' => $email]
+            );
+        }
         $formSuccess = true;
         // Reset form inputs on success
         $name = $email = $phone = $cleanPhone = $rawPhone = $subject = $message = '';
@@ -75,7 +95,7 @@ $regAddress = $settings['registered_address'] ?? "2101, Farukh Umer Bhai Marg, M
 ?>
 
 <!--  Start header  -->
-    <header class="tc-innerHeader-st2">
+    <section class="tc-innerHeader-st2">
         <div class="container">
             <div class="content col-lg-7 mx-auto">
                 <div class="section-head style-16 text-center">
@@ -88,7 +108,7 @@ $regAddress = $settings['registered_address'] ?? "2101, Farukh Umer Bhai Marg, M
             </div>
         </div>
         <img src="assets/img/ch_circs.png" alt="" class="bg">
-    </header>
+    </section>
     <!--  End header  -->
 
     <!--Contents-->

@@ -38,10 +38,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $validUser = !empty($adminData['username']) ? $adminData['username'] : 'admin';
         $hash = $adminData['password_hash'] ?? '';
 
-        // Check credentials (supports hashed password or initial default 'admin' / 'admin123')
+        // Check credentials strictly against stored hash (only allow initial default if no hash exists)
         $passwordMatches = false;
-        if (!empty($hash) && password_verify($password, $hash)) {
-            $passwordMatches = true;
+        if (!empty($hash)) {
+            $passwordMatches = password_verify($password, $hash);
         } elseif ($password === 'admin' || $password === 'admin123') {
             $passwordMatches = true;
         }

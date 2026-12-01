@@ -88,17 +88,29 @@ if (!isset($pageKeywords)) {
             z-index: -99999 !important;
         }
         #goog-gt-tt,
+        div[id^="goog-gt-"],
         .goog-te-balloon-frame,
         .goog-tooltip,
-        .goog-tooltip:hover {
+        .goog-tooltip:hover,
+        .VIpgJd-yAWNEb-hvhgNd,
+        .VIpgJd-yAWNEb-L7lbkb {
             display: none !important;
             visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
         }
-        .goog-text-highlight {
+        .goog-text-highlight,
+        font.goog-text-highlight,
+        .VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q,
+        [class*="VIpgJd-yAWNEb-VIpgJd-fmcmS"],
+        font[class*="VIpgJd"],
+        font[style*="vertical-align"] {
             background-color: transparent !important;
-            background: none !important;
+            background: transparent !important;
             box-shadow: none !important;
+            -webkit-box-shadow: none !important;
             border: none !important;
+            outline: none !important;
         }
         #google_translate_element {
             position: absolute !important;

@@ -162,7 +162,7 @@ $settings = get_data('settings');
                                     <td><?= htmlspecialchars($msg['subject'] ?? 'Website Inquiry'); ?></td>
                                     <td class="fs-12px text-muted"><?= htmlspecialchars($msg['date'] ?? 'Recent'); ?></td>
                                     <td class="text-end">
-                                        <a href="messages?id=<?= urlencode($msg['id'] ?? 1); ?>" class="btn btn-sm btn-outline-admin">View</a>
+                                        <a href="messages?id=<?= urlencode($msg['id'] ?? 1); ?>" class="btn btn-sm btn-outline-admin" title="View Message" aria-label="View Message"><i class="fas fa-eye"></i></a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

@@ -4,45 +4,44 @@ require_once __DIR__ . '/includes/auth.php';
 $settings = get_data('settings');
 $contactHeader = get_page_header('contact');
 
+// Helper to extract clean 10-digit Indian mobile number for input display
+$extract10Digits = function($val) {
+    $digits = preg_replace('/[^0-9]/', '', (string)$val);
+    if (strlen($digits) === 12 && str_starts_with($digits, '91')) {
+        $digits = substr($digits, 2);
+    } elseif (strlen($digits) === 11 && str_starts_with($digits, '0')) {
+        $digits = substr($digits, 1);
+    } elseif (strlen($digits) > 10) {
+        $digits = substr($digits, -10);
+    }
+    return $digits;
+};
+
+// Helper to normalize mobile numbers consistently (+91 XXXXX XXXXX) before saving
+$normalizePhone = function($val, $fallback) use ($extract10Digits) {
+    $val = trim((string)$val);
+    if (empty($val)) return $fallback;
+    $digits = $extract10Digits($val);
+    if (strlen($digits) === 10) {
+        return '+91 ' . substr($digits, 0, 5) . ' ' . substr($digits, 5);
+    }
+    return $fallback;
+};
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
 
     $settings['site_name'] = trim($_POST['site_name'] ?? '');
     $settings['site_tagline'] = trim($_POST['site_tagline'] ?? '');
     $settings['email'] = trim($_POST['email'] ?? '');
-    $postedPhone = trim($_POST['phone'] ?? '');
-    if (!empty($postedPhone) && !str_starts_with($postedPhone, '+91')) {
-        $cleanP = preg_replace('/[^0-9]/', '', $postedPhone);
-        if (strlen($cleanP) === 10) {
-            $postedPhone = '+91 ' . $cleanP;
-        }
-    }
-    $settings['phone'] = !empty($postedPhone) ? $postedPhone : '+91 92364 54882';
+
+    $settings['phone'] = $normalizePhone($_POST['phone'] ?? '', $settings['phone'] ?? '+91 92364 54882');
     $settings['phone_raw'] = '+' . preg_replace('/[^0-9]/', '', $settings['phone']);
 
-    // Helper to format/sanitize branch mobile numbers
-    $formatBranchPhone = function($val, $fallback) {
-        $val = trim($val ?? '');
-        if (empty($val)) return $fallback;
-        $digits = preg_replace('/[^0-9]/', '', $val);
-        if (strlen($digits) === 12 && substr($digits, 0, 2) === '91') {
-            $digits = substr($digits, 2);
-        } elseif (strlen($digits) === 11 && substr($digits, 0, 1) === '0') {
-            $digits = substr($digits, 1);
-        }
-        if (strlen($digits) === 10) {
-            return '+91 ' . substr($digits, 0, 5) . ' ' . substr($digits, 5);
-        }
-        if (!str_starts_with($val, '+91') && strlen($digits) >= 10) {
-            return '+91 ' . $val;
-        }
-        return $val;
-    };
-
-    $settings['phone_lucknow'] = $formatBranchPhone($_POST['phone_lucknow'] ?? '', $settings['phone']);
+    $settings['phone_lucknow'] = $normalizePhone($_POST['phone_lucknow'] ?? '', $settings['phone_lucknow'] ?? $settings['phone']);
     $settings['phone_lucknow_raw'] = '+' . preg_replace('/[^0-9]/', '', $settings['phone_lucknow']);
 
-    $settings['phone_mumbai'] = $formatBranchPhone($_POST['phone_mumbai'] ?? '', $settings['phone']);
+    $settings['phone_mumbai'] = $normalizePhone($_POST['phone_mumbai'] ?? '', $settings['phone_mumbai'] ?? $settings['phone']);
     $settings['phone_mumbai_raw'] = '+' . preg_replace('/[^0-9]/', '', $settings['phone_mumbai']);
     $settings['working_hours'] = trim($_POST['working_hours'] ?? '');
     $settings['closed_days'] = trim($_POST['closed_days'] ?? '');
@@ -123,7 +122,7 @@ require_once __DIR__ . '/includes/header.php';
                                     </svg>
                                     <span class="ms-1">+91</span>
                                 </span>
-                                <input type="text" name="phone" class="form-control border-start-0" value="<?= htmlspecialchars($settings['phone'] ?? '+91 92364 54882'); ?>" placeholder="+91 92364 54882" required>
+                                <input type="tel" name="phone" class="form-control border-start-0 phone-10digit-input" value="<?= htmlspecialchars($extract10Digits($settings['phone'] ?? '9236454882')); ?>" placeholder="9236454882" maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric" required>
                             </div>
                             <small class="text-muted fs-12px">General contact number used in site navbar and footer.</small>
                         </div>
@@ -137,14 +136,15 @@ require_once __DIR__ . '/includes/header.php';
                         </div>
                         <div class="col-12">
                             <label class="form-label">Site Logo</label>
-                            <div class="d-flex align-items-center gap-3">
-                                <?php if (!empty($settings['logo'])): ?>
-                                    <div class="p-2 border rounded bg-light">
-                                        <img src="../<?= htmlspecialchars($settings['logo']); ?>" alt="Current Logo" style="max-height: 40px;">
-                                    </div>
-                                <?php endif; ?>
-                                <input type="file" name="logo_upload" class="form-control" accept="image/*">
+                            <?php $hasLogo = !empty($settings['logo']); ?>
+                            <div class="d-flex align-items-center gap-3 mb-2 p-2 border rounded bg-light">
+                                <img src="<?= $hasLogo ? ('../' . htmlspecialchars($settings['logo'])) : admin_dummy_image_uri('image'); ?>" alt="Site Logo Preview" style="height: 44px; max-width: 140px; object-fit: contain; background: #fff; padding: 4px; border-radius: 6px; border: 1px solid #ddd;">
+                                <div>
+                                    <div class="fw-semibold fs-13px text-dark" data-img-status><?= $hasLogo ? 'Current Logo:' : 'No Logo Uploaded'; ?></div>
+                                    <small class="text-muted fw-medium" data-img-name><?= $hasLogo ? htmlspecialchars(basename($settings['logo'])) : 'Upload a logo below'; ?></small>
+                                </div>
                             </div>
+                            <input type="file" name="logo_upload" class="form-control" accept="image/*">
                             <small class="text-muted fs-12px">Upload PNG/SVG with transparent background.</small>
                         </div>
                     </div>
@@ -199,7 +199,7 @@ require_once __DIR__ . '/includes/header.php';
                                             </svg>
                                             <span class="ms-1">+91</span>
                                         </span>
-                                        <input type="text" name="phone_lucknow" class="form-control border-start-0" value="<?= htmlspecialchars($settings['phone_lucknow'] ?? '+91 92364 54882'); ?>" placeholder="+91 92364 54882" required>
+                                        <input type="tel" name="phone_lucknow" class="form-control border-start-0 phone-10digit-input" value="<?= htmlspecialchars($extract10Digits($settings['phone_lucknow'] ?? '9236454882')); ?>" placeholder="9236454882" maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric" required>
                                     </div>
                                     <small class="text-muted fs-12px">Shown on Contact Us page under Lucknow Office &amp; Contact Phone.</small>
                                 </div>
@@ -228,7 +228,7 @@ require_once __DIR__ . '/includes/header.php';
                                             </svg>
                                             <span class="ms-1">+91</span>
                                         </span>
-                                        <input type="text" name="phone_mumbai" class="form-control border-start-0" value="<?= htmlspecialchars($settings['phone_mumbai'] ?? '+91 92364 54882'); ?>" placeholder="+91 92364 54882" required>
+                                        <input type="tel" name="phone_mumbai" class="form-control border-start-0 phone-10digit-input" value="<?= htmlspecialchars($extract10Digits($settings['phone_mumbai'] ?? '9236454882')); ?>" placeholder="9236454882" maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric" required>
                                     </div>
                                     <small class="text-muted fs-12px">Shown on Contact Us page under Mumbai Office &amp; Contact Phone.</small>
                                 </div>
@@ -294,6 +294,22 @@ require_once __DIR__ . '/includes/header.php';
         </form>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.phone-10digit-input').forEach(function (input) {
+        input.addEventListener('input', function () {
+            var digits = this.value.replace(/\D/g, '');
+            if (digits.length === 12 && digits.startsWith('91')) {
+                digits = digits.substring(2);
+            } else if (digits.length === 11 && digits.startsWith('0')) {
+                digits = digits.substring(1);
+            }
+            this.value = digits.slice(0, 10);
+        });
+    });
+});
+</script>
 
 <?php
 require_once __DIR__ . '/includes/footer.php';

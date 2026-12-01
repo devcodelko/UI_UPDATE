@@ -89,12 +89,14 @@ $testimonials = get_data('testimonials');
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
                                 <label class="form-label">Client Avatar / Photo</label>
-                                <?php if (!empty($editItem['avatar'])): ?>
-                                    <div class="d-flex align-items-center gap-3 mb-2">
-                                        <img src="../<?= htmlspecialchars($editItem['avatar']); ?>" alt="" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
-                                        <small class="text-muted"><?= htmlspecialchars(basename($editItem['avatar'])); ?></small>
+                                <?php $hasAvatar = ($action === 'edit' && !empty($editItem['avatar'])); ?>
+                                <div class="d-flex align-items-center gap-3 mb-2 p-2 border rounded bg-light">
+                                    <img src="<?= $hasAvatar ? ('../' . htmlspecialchars($editItem['avatar'])) : admin_dummy_image_uri('avatar'); ?>" alt="Avatar Preview" style="width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid #e2e8f0; background: #fff;">
+                                    <div>
+                                        <div class="fw-semibold fs-13px text-dark" data-img-status><?= $hasAvatar ? 'Current Avatar:' : 'No Avatar Uploaded'; ?></div>
+                                        <small class="text-muted fw-medium" data-img-name><?= $hasAvatar ? htmlspecialchars(basename($editItem['avatar'])) : 'Upload an avatar below'; ?></small>
                                     </div>
-                                <?php endif; ?>
+                                </div>
                                 <input type="file" name="avatar" class="form-control" accept="image/*">
                             </div>
                             <div class="col-md-6">

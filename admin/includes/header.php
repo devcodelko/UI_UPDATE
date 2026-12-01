@@ -17,6 +17,10 @@ $applications = get_data('applications');
 
 $unreadMessagesCount = count($messages);
 $applicationsCount = count($applications);
+
+$adminNotifications = get_notifications(20);
+$unreadNotifCount = get_unread_notifications_count();
+$adminCsrfToken = csrf_token();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -185,6 +189,55 @@ $applicationsCount = count($applications);
             </div>
 
             <div class="admin-user-menu">
+                <!-- Notification Bell Dropdown -->
+                <div class="dropdown admin-notif-wrapper" id="adminNotifWrapper" data-csrf="<?= htmlspecialchars($adminCsrfToken); ?>" data-latest-id="<?= htmlspecialchars($adminNotifications[0]['id'] ?? ''); ?>">
+                    <button class="btn btn-sm btn-outline-admin admin-notif-bell-btn position-relative <?= $unreadNotifCount > 0 ? 'has-unread' : ''; ?>"
+                            type="button"
+                            id="adminNotificationBell"
+                            data-bs-toggle="dropdown"
+                            data-bs-auto-close="outside"
+                            aria-expanded="false"
+                            title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="admin-notif-badge <?= $unreadNotifCount > 0 ? '' : 'd-none'; ?>" id="adminNotifBadge">
+                            <?= $unreadNotifCount > 99 ? '99+' : $unreadNotifCount; ?>
+                        </span>
+                    </button>
+
+                    <div class="dropdown-menu dropdown-menu-end admin-notif-dropdown shadow-lg border-0 p-0" aria-labelledby="adminNotificationBell">
+                        <div class="admin-notif-header">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fw-bold text-dark fs-14px">Notifications</span>
+                                <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary fw-semibold fs-11px <?= $unreadNotifCount > 0 ? '' : 'd-none'; ?>" id="adminNotifHeaderCount">
+                                    <?= $unreadNotifCount; ?> new
+                                </span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fs-12px fw-semibold text-primary <?= $unreadNotifCount > 0 ? '' : 'd-none'; ?>" id="adminNotifMarkAllBtn" title="Mark all as read">
+                                    <i class="fas fa-check-double me-1"></i>Mark all read
+                                </button>
+                                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fs-12px text-muted <?= !empty($adminNotifications) ? '' : 'd-none'; ?>" id="adminNotifClearBtn" title="Clear all notifications">
+                                    Clear
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="admin-notif-list" id="adminNotifList">
+                            <?= render_admin_notification_items($adminNotifications, $adminCsrfToken); ?>
+                        </div>
+
+                        <div class="admin-notif-footer">
+                            <a href="messages" class="admin-notif-footer-link">
+                                <i class="fas fa-envelope me-1"></i> Inquiries
+                            </a>
+                            <span class="text-muted opacity-50">|</span>
+                            <a href="applications" class="admin-notif-footer-link">
+                                <i class="fas fa-briefcase me-1"></i> Job Applications
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <a href="../" target="_blank" class="btn btn-sm btn-outline-admin d-none d-md-inline-flex align-items-center gap-2">
                     <i class="fas fa-globe"></i>
                     <span>Visit Site</span>

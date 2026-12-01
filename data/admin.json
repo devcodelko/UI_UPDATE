@@ -1,6 +1,8 @@
 {
-  "username": "admin",
-  "email": "admin@varionadvisors.com",
-  "password_hash": "$2y$10$4n98vJ8pWfN3/b38r/Xb9OIwK0l7P9rJm9F.P4.o.kQ.Xq8vK8z6e",
-  "updated_at": "2026-11-27T06:14:17.684Z"
+    "id": 1,
+    "username": "admin",
+    "email": "admin@varionadvisors.com",
+    "password_hash": "$2y$10$APk7s9mYAJjrepH8TFFPR.XaWkppobl/Ya3DqDYV68OZy/m1fjbMW",
+    "created_at": "2026-11-27 14:04:05",
+    "updated_at": "2026-12-01T12:43:29+05:30"
 }

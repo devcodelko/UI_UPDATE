@@ -9,16 +9,6 @@ if ($id) {
     $editItem = get_item('services', $id);
 }
 
-// Standard Service Images
-$standardServiceImages = [
-    'assets/img/services/service-cloud.png' => 'Cloud & Data Bank',
-    'assets/img/services/service-blockchain.png' => 'Cybersecurity & Risk',
-    'assets/img/services/service-web.png' => 'Software & Web Dev',
-    'assets/img/services/service-ml.png' => 'Data Analytics & ML',
-    'assets/img/services/service-ai.png' => 'BI & AI Consulting',
-    'assets/img/services/service-marketing.png' => 'Digital Marketing'
-];
-
 // Handle Form Submission (Create / Update)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
@@ -54,8 +44,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $uploadedImage = upload_image('image');
     if ($uploadedImage) {
         $image = $uploadedImage;
-    } elseif (!empty($_POST['preset_image'])) {
-        $image = trim($_POST['preset_image']);
     } elseif (!empty($_POST['custom_image'])) {
         $image = trim($_POST['custom_image']);
     }
@@ -141,29 +129,23 @@ $servicesHeader = get_page_header('services');
 
                             <div class="col-12">
                                 <label class="form-label">Service Illustration / Graphic</label>
-                                <?php $currentImg = $editItem['image'] ?? 'assets/img/services/service-cloud.png'; ?>
+                                <?php
+                                $savedImg = ($action === 'edit' && !empty($editItem['image'])) ? $editItem['image'] : '';
+                                $previewSrc = !empty($savedImg) ? ('../' . htmlspecialchars($savedImg)) : admin_dummy_image_uri('image');
+                                ?>
                                 <div class="d-flex align-items-center gap-3 mb-2 p-2 border rounded bg-light">
-                                    <img src="../<?= htmlspecialchars($currentImg); ?>" alt="" style="width: 70px; height: 70px; object-fit: contain; background: #fff; padding: 4px; border-radius: 6px; border: 1px solid #ddd;">
+                                    <img id="serviceImgPreview" src="<?= $previewSrc; ?>" alt="Service Illustration Preview" style="width: 70px; height: 70px; object-fit: contain; background: #fff; padding: 4px; border-radius: 6px; border: 1px solid #ddd;">
                                     <div>
-                                        <div class="fw-semibold fs-13px">Current Illustration:</div>
-                                        <code class="fs-12px"><?= htmlspecialchars($currentImg); ?></code>
+                                        <div id="serviceImgLabel" class="fw-semibold fs-13px text-dark">
+                                            <?= !empty($savedImg) ? 'Current Image:' : 'No Image Uploaded'; ?>
+                                        </div>
+                                        <div id="serviceImgName" class="fs-12px text-muted fw-medium">
+                                            <?= !empty($savedImg) ? htmlspecialchars(basename($savedImg)) : 'Upload an image below'; ?>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="row g-2">
-                                    <div class="col-md-6">
-                                        <label class="form-label fs-12px text-muted">Choose from Standard Graphics:</label>
-                                        <select name="preset_image" class="form-select">
-                                            <option value="">-- Or Select Existing Preset Graphic --</option>
-                                            <?php foreach ($standardServiceImages as $path => $lbl): ?>
-                                                <option value="<?= $path; ?>" <?= ($currentImg === $path) ? 'selected' : ''; ?>><?= $lbl; ?> (<?= basename($path); ?>)</option>
-                                            <?php endforeach; ?>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label fs-12px text-muted">Upload Custom Image:</label>
-                                        <input type="file" name="image" class="form-control" accept="image/*">
-                                    </div>
-                                </div>
+                                <input type="file" name="image" id="serviceImageInput" class="form-control" accept="image/*">
+                                <div class="form-text">Upload PNG, JPG, WebP or SVG service illustration.</div>
                             </div>
 
                             <div class="col-12">
@@ -189,6 +171,38 @@ $servicesHeader = get_page_header('services');
             </div>
         </div>
     </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var fileInput = document.getElementById('serviceImageInput');
+        var previewImg = document.getElementById('serviceImgPreview');
+        var labelEl = document.getElementById('serviceImgLabel');
+        var nameEl = document.getElementById('serviceImgName');
+
+        var originalSrc = previewImg ? previewImg.getAttribute('src') : '';
+        var originalLabel = labelEl ? labelEl.textContent.trim() : '';
+        var originalName = nameEl ? nameEl.textContent.trim() : '';
+
+        if (fileInput && previewImg) {
+            fileInput.addEventListener('change', function () {
+                var file = this.files && this.files[0];
+                if (file && file.type.match(/^image\//i)) {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        previewImg.src = e.target.result;
+                        if (labelEl) labelEl.textContent = 'Selected Image:';
+                        if (nameEl) nameEl.textContent = file.name;
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    previewImg.src = originalSrc;
+                    if (labelEl) labelEl.textContent = originalLabel;
+                    if (nameEl) nameEl.textContent = originalName;
+                }
+            });
+        }
+    });
+    </script>
 
 <?php else: ?>
     <!-- Page Banner / Header Card -->

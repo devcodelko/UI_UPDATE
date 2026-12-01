@@ -22,8 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($newPass)) {
         $hash = $admin['password_hash'] ?? '';
         $currentValid = false;
-        if (!empty($hash) && password_verify($currentPass, $hash)) {
-            $currentValid = true;
+        if (!empty($hash)) {
+            $currentValid = password_verify($currentPass, $hash);
         } elseif ($currentPass === 'admin' || $currentPass === 'admin123') {
             $currentValid = true;
         }
@@ -70,17 +70,17 @@ require_once __DIR__ . '/includes/header.php';
                 <h3 class="admin-card-title"><i class="fas fa-user-shield text-primary me-2"></i> Admin Account Details</h3>
             </div>
             <div class="admin-card-body">
-                <form method="POST" action="profile">
+                <form method="POST" action="profile" autocomplete="off">
                     <input type="hidden" name="csrf_token" value="<?= csrf_token(); ?>">
 
                     <div class="row g-3 mb-4">
                         <div class="col-md-6">
                             <label class="form-label">Username</label>
-                            <input type="text" name="username" class="form-control" value="<?= htmlspecialchars($admin['username'] ?? 'admin'); ?>" required>
+                            <input type="text" name="username" class="form-control" value="<?= htmlspecialchars($admin['username'] ?? 'admin'); ?>" autocomplete="off" required>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Email Address</label>
-                            <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($admin['email'] ?? 'admin@varionadvisors.com'); ?>" required>
+                            <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($admin['email'] ?? 'admin@varionadvisors.com'); ?>" autocomplete="off" required>
                         </div>
                     </div>
 
@@ -90,17 +90,32 @@ require_once __DIR__ . '/includes/header.php';
 
                     <div class="mb-3">
                         <label class="form-label">Current Password</label>
-                        <input type="password" name="current_password" class="form-control" placeholder="Enter current password if changing">
+                        <div class="input-group">
+                            <input type="password" name="current_password" id="profileCurrentPass" class="form-control" placeholder="Enter current password if changing" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');">
+                            <button class="btn btn-outline-secondary toggle-profile-pass" type="button" data-target="#profileCurrentPass" title="Show / Hide Password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="row g-3 mb-4">
                         <div class="col-md-6">
                             <label class="form-label">New Password</label>
-                            <input type="password" name="new_password" class="form-control" placeholder="Enter new password">
+                            <div class="input-group">
+                                <input type="password" name="new_password" id="profileNewPass" class="form-control" placeholder="Enter new password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');">
+                                <button class="btn btn-outline-secondary toggle-profile-pass" type="button" data-target="#profileNewPass" title="Show / Hide Password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Confirm New Password</label>
-                            <input type="password" name="confirm_password" class="form-control" placeholder="Re-type new password">
+                            <div class="input-group">
+                                <input type="password" name="confirm_password" id="profileConfirmPass" class="form-control" placeholder="Re-type new password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');">
+                                <button class="btn btn-outline-secondary toggle-profile-pass" type="button" data-target="#profileConfirmPass" title="Show / Hide Password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -112,6 +127,25 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.toggle-profile-pass').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.querySelector(this.getAttribute('data-target'));
+            var icon = this.querySelector('i');
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (icon) { icon.classList.remove('fa-eye'); icon.classList.add('fa-eye-slash'); }
+            } else {
+                input.type = 'password';
+                if (icon) { icon.classList.remove('fa-eye-slash'); icon.classList.add('fa-eye'); }
+            }
+        });
+    });
+});
+</script>
 
 <?php
 require_once __DIR__ . '/includes/footer.php';

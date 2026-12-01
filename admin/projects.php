@@ -308,14 +308,26 @@ require_once __DIR__ . '/includes/header.php';
 
                         <div class="mb-4">
                             <label class="form-label">Screenshots / Logo Images (Select up to 2)</label>
-                            <?php if (!empty($editItem['screenshots'])): ?>
-                                <div class="d-flex gap-2 mb-2">
+                            <?php $hasProjectImgs = ($action === 'edit' && !empty($editItem['screenshots'])); ?>
+                            <div id="projectScreenshotsPreview" class="d-flex flex-wrap gap-3 mb-2 p-2 border rounded bg-light">
+                                <?php if ($hasProjectImgs): ?>
                                     <?php foreach ($editItem['screenshots'] as $sc): ?>
-                                        <img src="../<?= htmlspecialchars($sc); ?>" style="height: 60px; border-radius: 6px; border: 1px solid var(--border-color); object-fit: cover;">
+                                        <div class="d-flex align-items-center gap-2 bg-white border rounded p-2">
+                                            <img src="../<?= htmlspecialchars($sc); ?>" alt="Screenshot" style="width: 56px; height: 56px; border-radius: 6px; object-fit: cover;">
+                                            <small class="text-muted fw-medium"><?= htmlspecialchars(basename($sc)); ?></small>
+                                        </div>
                                     <?php endforeach; ?>
-                                </div>
-                            <?php endif; ?>
-                            <input type="file" name="screenshots[]" class="form-control" multiple accept="image/*">
+                                <?php else: ?>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="<?= admin_dummy_image_uri('image'); ?>" alt="Image Preview" style="width: 64px; height: 64px; object-fit: contain; background: #fff; padding: 4px; border-radius: 6px; border: 1px solid #ddd;">
+                                        <div>
+                                            <div class="fw-semibold fs-13px text-dark">No Images Uploaded</div>
+                                            <small class="text-muted fw-medium">Upload up to 2 images below</small>
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                            <input type="file" name="screenshots[]" id="projectScreenshotsInput" class="form-control" multiple accept="image/*">
                             <div class="form-text">First image is used as Logo/Card icon; second is rendered as Device Screen Mockup.</div>
                         </div>
 
@@ -330,6 +342,45 @@ require_once __DIR__ . '/includes/header.php';
             </div>
         </div>
     </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var input = document.getElementById('projectScreenshotsInput');
+        var box = document.getElementById('projectScreenshotsPreview');
+        if (!input || !box) return;
+
+        var originalHtml = box.innerHTML;
+        input.addEventListener('change', function () {
+            var files = Array.prototype.slice.call(this.files || []).filter(function (f) {
+                return f.type && f.type.match(/^image\//i);
+            });
+            if (files.length === 0) {
+                box.innerHTML = originalHtml;
+                return;
+            }
+            box.innerHTML = '';
+            files.slice(0, 2).forEach(function (file) {
+                var item = document.createElement('div');
+                item.className = 'd-flex align-items-center gap-2 bg-white border rounded p-2';
+                var img = document.createElement('img');
+                img.style.width = '56px';
+                img.style.height = '56px';
+                img.style.borderRadius = '6px';
+                img.style.objectFit = 'cover';
+                var label = document.createElement('small');
+                label.className = 'text-muted fw-medium';
+                label.textContent = file.name;
+                item.appendChild(img);
+                item.appendChild(label);
+                box.appendChild(item);
+
+                var reader = new FileReader();
+                reader.onload = function (e) { img.src = e.target.result; };
+                reader.readAsDataURL(file);
+            });
+        });
+    });
+    </script>
 
 <?php else: ?>
     <!-- Top Navigation Header -->

@@ -168,21 +168,21 @@ $teamHeader = get_page_header('team');
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Profile Photo</label>
-                            
+                            <?php $hasTeamPhoto = ($action === 'edit' && !empty($editItem['photo'])); ?>
                             <!-- Live Photo Preview Box -->
-                            <div class="d-flex align-items-center gap-3 mb-2 p-2 rounded-3 bg-light border" id="photoPreviewBox" style="<?= empty($editItem['photo']) ? 'display: none !important;' : ''; ?>">
+                            <div class="d-flex align-items-center gap-3 mb-2 p-2 rounded-3 bg-light border" id="photoPreviewBox">
                                 <div class="position-relative" style="width: 76px; height: 76px; flex-shrink: 0;">
-                                    <img id="teamPhotoPreview" src="<?= !empty($editItem['photo']) ? ('../' . htmlspecialchars($editItem['photo'])) : ''; ?>" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 2px solid #e2e8f0; background: #fff;">
+                                    <img id="teamPhotoPreview" src="<?= $hasTeamPhoto ? ('../' . htmlspecialchars($editItem['photo'])) : admin_dummy_image_uri('avatar'); ?>" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 2px solid #e2e8f0; background: #fff;">
                                     <span id="photoNewBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" style="font-size: 10px; display: none;">
                                         New
                                     </span>
                                 </div>
                                 <div class="flex-grow-1">
                                     <div id="photoStatusText" class="fw-semibold text-dark fs-14px">
-                                        <?= !empty($editItem['photo']) ? 'Current Photo' : 'Photo Preview'; ?>
+                                        <?= $hasTeamPhoto ? 'Current Photo:' : 'No Photo Uploaded'; ?>
                                     </div>
                                     <small id="photoInfoText" class="text-muted d-block text-break">
-                                        <?= !empty($editItem['photo']) ? htmlspecialchars(basename($editItem['photo'])) : ''; ?>
+                                        <?= $hasTeamPhoto ? htmlspecialchars(basename($editItem['photo'])) : 'Upload a photo below'; ?>
                                     </small>
                                     <button type="button" class="btn btn-sm btn-link text-danger p-0 mt-1" id="cancelPhotoBtn" style="display: none; text-decoration: none; font-size: 12px;">
                                         <i class="fas fa-times-circle me-1"></i> Cancel &amp; Revert to Previous Photo
@@ -262,11 +262,10 @@ $teamHeader = get_page_header('team');
                             newBadge.style.display = 'inline-block';
                         }
                         if (statusText) {
-                            statusText.innerHTML = '<span class="text-success"><i class="fas fa-check-circle me-1"></i> New Photo Selected (Preview)</span>';
+                            statusText.textContent = 'Selected Photo:';
                         }
                         if (infoText) {
-                            var sizeKb = (file.size / 1024).toFixed(1);
-                            infoText.textContent = file.name + ' (' + sizeKb + ' KB) - Ready to save';
+                            infoText.textContent = file.name;
                         }
                         if (cancelBtn) {
                             cancelBtn.style.display = 'inline-block';
@@ -279,17 +278,11 @@ $teamHeader = get_page_header('team');
             if (cancelBtn) {
                 cancelBtn.addEventListener('click', function() {
                     photoInput.value = '';
-                    if (hasOriginal) {
-                        previewImg.src = originalSrc;
-                        if (statusText) statusText.textContent = originalStatus;
-                        if (infoText) infoText.textContent = originalInfo;
-                        if (newBadge) newBadge.style.display = 'none';
-                        cancelBtn.style.display = 'none';
-                    } else {
-                        if (previewBox) previewBox.style.setProperty('display', 'none', 'important');
-                        previewImg.src = '';
-                        cancelBtn.style.display = 'none';
-                    }
+                    previewImg.src = originalSrc;
+                    if (statusText) statusText.textContent = originalStatus;
+                    if (infoText) infoText.textContent = originalInfo;
+                    if (newBadge) newBadge.style.display = 'none';
+                    cancelBtn.style.display = 'none';
                 });
             }
         }

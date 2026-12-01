@@ -175,12 +175,14 @@ if (!empty($search) || !empty($filterCategory)) {
 
                         <div class="mb-3">
                             <label class="form-label">Featured Image</label>
-                            <?php if (!empty($editItem['image'])): ?>
-                                <div class="d-flex align-items-center gap-3 mb-2">
-                                    <img src="../<?= htmlspecialchars($editItem['image']); ?>" alt="Current" style="height: 70px; border-radius: 6px; border: 1px solid var(--border-color);">
-                                    <small class="text-muted">Current: <?= htmlspecialchars(basename($editItem['image'])); ?></small>
+                            <?php $hasBlogImg = ($action === 'edit' && !empty($editItem['image'])); ?>
+                            <div class="d-flex align-items-center gap-3 mb-2 p-2 border rounded bg-light">
+                                <img src="<?= $hasBlogImg ? ('../' . htmlspecialchars($editItem['image'])) : admin_dummy_image_uri('image'); ?>" alt="Featured Image Preview" style="width: 70px; height: 70px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color); background: #fff;">
+                                <div>
+                                    <div class="fw-semibold fs-13px text-dark" data-img-status><?= $hasBlogImg ? 'Current Image:' : 'No Image Uploaded'; ?></div>
+                                    <small class="text-muted fw-medium" data-img-name><?= $hasBlogImg ? htmlspecialchars(basename($editItem['image'])) : 'Upload an image below'; ?></small>
                                 </div>
-                            <?php endif; ?>
+                            </div>
                             <input type="file" name="image" class="form-control" accept="image/*">
                             <div class="form-text">Choose from your local computer, or keep current image.</div>
                         </div>
