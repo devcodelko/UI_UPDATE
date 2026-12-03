@@ -29,7 +29,9 @@ $normalizePhone = function($val, $fallback) use ($extract10Digits) {
 };
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_permission('settings', 'edit');
     verify_csrf();
+    $oldSettings = $settings;
 
     $settings['site_name'] = trim($_POST['site_name'] ?? '');
     $settings['site_tagline'] = trim($_POST['site_tagline'] ?? '');
@@ -57,6 +59,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $settings['seo']['meta_desc'] = trim($_POST['meta_desc'] ?? '');
     $settings['seo']['meta_keywords'] = trim($_POST['meta_keywords'] ?? '');
 
+    save_page_seo('home', [
+        'page_name' => 'Home Page (index)',
+        'meta_title' => $settings['seo']['meta_title'],
+        'meta_desc' => $settings['seo']['meta_desc'],
+        'meta_keywords' => $settings['seo']['meta_keywords']
+    ]);
+
     // Logo upload
     $newLogo = upload_image('logo_upload');
     if ($newLogo) {
@@ -72,6 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ]);
 
     if (save_data('settings', $settings)) {
+        log_activity('UPDATE', 'settings', 'general_settings', 'Updated general settings, contact info & SEO defaults', $oldSettings, $settings);
         set_flash('success', 'General settings have been successfully updated!');
     } else {
         set_flash('danger', 'Failed to save settings. Please check directory permissions.');
@@ -80,6 +90,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: settings');
     exit;
 }
+
+require_permission('settings', 'view');
 
 $pageTitle = 'General Settings';
 $currentMenu = 'settings';
@@ -267,8 +279,11 @@ require_once __DIR__ . '/includes/header.php';
 
             <!-- Global SEO Settings -->
             <div class="admin-card mb-4">
-                <div class="admin-card-header">
-                    <h3 class="admin-card-title"><i class="fas fa-search text-info me-2"></i> Global SEO &amp; Meta Settings</h3>
+                <div class="admin-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <h3 class="admin-card-title mb-0"><i class="fas fa-search text-info me-2"></i> Home / Default SEO &amp; Meta Settings</h3>
+                    <a href="seo" class="btn btn-sm btn-outline-admin">
+                        <i class="fas fa-layer-group me-1"></i> Manage All Pages SEO
+                    </a>
                 </div>
                 <div class="admin-card-body">
                     <div class="mb-3">
@@ -286,11 +301,13 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
             </div>
 
+            <?php if (has_permission('settings', 'edit')): ?>
             <div class="d-flex justify-content-end mb-5">
                 <button type="submit" class="btn btn-primary-admin px-4 py-2 fs-15px">
                     <i class="fas fa-save me-2"></i> Save General Settings
                 </button>
             </div>
+            <?php endif; ?>
         </form>
     </div>
 </div>

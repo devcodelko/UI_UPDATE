@@ -5,9 +5,10 @@ require_once __DIR__ . '/includes/db.php';
 $settings = get_data('settings');
 $pageHeader = get_page_header('contact');
 
-$pageTitle = 'Contact Us | Varion Consulting - Connect With Our Experts';
-$pageDesc = 'Get in touch with Varion Consulting for expert technology consulting, enterprise solutions, and strategic advisory. Offices in Lucknow and Mumbai.';
-$pageKeywords = 'Contact Varion Consulting, Varion Advisors Office, Lucknow Office, Mumbai Office, IT Consultation, Enterprise Tech Support, Hire Varion Advisors';
+$seoMeta = get_page_seo('contact');
+$pageTitle = $seoMeta['meta_title'];
+$pageDesc = $seoMeta['meta_desc'];
+$pageKeywords = $seoMeta['meta_keywords'];
 
 $formSuccess = false;
 $formError = '';

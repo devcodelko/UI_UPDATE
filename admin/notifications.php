@@ -11,6 +11,9 @@ $allowedRedirects = ['index', 'messages', 'applications', 'careers', 'blog', 'se
 
 if ($action === 'read') {
     verify_csrf();
+    if (!is_super_admin() && !has_permission('applications', 'view') && !has_permission('messages', 'view') && !has_permission('seo', 'view')) {
+        require_permission('messages', 'view');
+    }
     $id = trim($_REQUEST['id'] ?? '');
     mark_notification_read($id);
 
@@ -35,6 +38,9 @@ if ($action === 'read') {
 
 if ($action === 'mark_all_read') {
     verify_csrf();
+    if (!is_super_admin() && !has_permission('applications', 'view') && !has_permission('messages', 'view')) {
+        require_permission('messages', 'edit');
+    }
     mark_all_notifications_read();
 
     if ($isAjax) {
@@ -53,6 +59,9 @@ if ($action === 'mark_all_read') {
 }
 
 if ($action === 'clear_all') {
+    if (!is_super_admin()) {
+        require_permission('messages', 'delete');
+    }
     verify_csrf();
     clear_all_notifications();
 
@@ -71,8 +80,13 @@ if ($action === 'clear_all') {
 }
 
 // Default: return live notifications state for polling
-$notifications = get_notifications(20);
-$unreadCount = get_unread_notifications_count();
+$notifications = filter_notifications_for_role(get_notifications(20));
+$unreadCount = 0;
+foreach ($notifications as $nItem) {
+    if (empty($nItem['is_read'])) {
+        $unreadCount++;
+    }
+}
 $latest = !empty($notifications) ? $notifications[0] : null;
 
 header('Content-Type: application/json');

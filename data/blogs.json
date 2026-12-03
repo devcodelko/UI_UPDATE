@@ -1,24 +1,5 @@
 [
     {
-        "id": 32,
-        "title": "QA Testing AI in 2026 - Updated Title",
-        "slug": "qa-testing-ai-1795772989",
-        "category": "Technology",
-        "category_label": "Technology",
-        "author": "QA Automation Engineer",
-        "date": "November 27, 2026",
-        "image": "assets/img/blog/b1.jpg",
-        "excerpt": "An automated test article exploring quality assurance.",
-        "content": "<p>Full content of the automated test article.</p>",
-        "tags": [
-            "QA",
-            "Testing",
-            "PHP"
-        ],
-        "created_at": "2026-11-27 15:19:49",
-        "category_slug": "technology"
-    },
-    {
         "id": 28,
         "title": "Data Warehouse VS Data Lake : Key Differences",
         "slug": "data-warehouse-vs-data-lake-key-differences",
@@ -34,7 +15,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 27,
@@ -52,7 +34,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 26,
@@ -70,7 +53,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 25,
@@ -88,7 +72,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 24,
@@ -106,7 +91,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 23,
@@ -124,7 +110,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 22,
@@ -142,7 +129,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 21,
@@ -160,7 +148,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 20,
@@ -178,7 +167,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 19,
@@ -196,7 +186,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 18,
@@ -214,7 +205,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 17,
@@ -232,7 +224,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 16,
@@ -250,7 +243,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 15,
@@ -268,7 +262,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 14,
@@ -286,7 +281,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 13,
@@ -304,7 +300,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 12,
@@ -322,7 +319,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 11,
@@ -340,7 +338,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 10,
@@ -358,7 +357,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 9,
@@ -376,7 +376,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 8,
@@ -394,7 +395,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 7,
@@ -412,7 +414,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 6,
@@ -430,7 +433,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 5,
@@ -448,7 +452,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 4,
@@ -466,7 +471,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 3,
@@ -484,7 +490,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 2,
@@ -502,7 +509,8 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     },
     {
         "id": 1,
@@ -520,6 +528,7 @@
             "Analysis",
             "Insights"
         ],
-        "created_at": "2026-11-27 14:04:05"
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
     }
 ]

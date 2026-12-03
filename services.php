@@ -2,12 +2,13 @@
 $currentPage = 'services';
 
 require_once __DIR__ . '/includes/db.php';
-$services = get_data('services');
+$services = filter_active_items(get_data('services'));
 $pageHeader = get_page_header('services');
 
-$pageTitle = 'Services | Varion Consulting - AI, Cloud, Cybersecurity & Software';
-$pageDesc = 'Explore Varion Consulting cutting-edge technology and digital transformation services.';
-$pageKeywords = 'Data Bank Management, Cybersecurity Risk Assessment, Custom Software Development, Data Analytics Engineering, Business Intelligence Consulting, Digital Marketing, Varion Consulting Services';
+$seoMeta = get_page_seo('services');
+$pageTitle = $seoMeta['meta_title'];
+$pageDesc = $seoMeta['meta_desc'];
+$pageKeywords = $seoMeta['meta_keywords'];
 
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';
@@ -46,8 +47,11 @@ $serviceImages = [
             <div class="container">
                 <div class="services-zigzag-list">
                     <?php if (empty($services)): ?>
-                        <div class="text-center py-5">
-                            <p class="text-muted">No services currently published.</p>
+                        <div class="text-center py-5 mx-auto" style="max-width: 540px;">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 72px; height: 72px; background: rgba(249, 115, 22, 0.1);">
+                                <i class="fal fa-cogs fa-2x color-orange4"></i>
+                            </div>
+                            <h3 class="fw-bold text-dark mb-0 fs-22px">No Services Currently Published</h3>
                         </div>
                     <?php else: ?>
                         <?php foreach ($services as $idx => $s): 

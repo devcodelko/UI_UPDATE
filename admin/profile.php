@@ -1,7 +1,15 @@
 <?php
 require_once __DIR__ . '/includes/auth.php';
 
-$admin = get_data('admin');
+$currentUid = (int)($_SESSION['admin_user_id'] ?? 0);
+$admin = $currentUid > 0 ? get_admin_user_by_id($currentUid) : null;
+if (!$admin && !empty($_SESSION['admin_user']) && is_string($_SESSION['admin_user'])) {
+    $admin = get_admin_user_by_username($_SESSION['admin_user']);
+}
+if (!$admin) {
+    header('Location: logout');
+    exit;
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
@@ -16,15 +24,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($newUsername) || empty($newEmail)) {
         $error = 'Username and Email cannot be empty.';
+    } elseif (!preg_match('/^[A-Za-z0-9_.\-]{3,50}$/', $newUsername)) {
+        $error = 'Username must be 3-50 characters using letters, numbers, dots, underscores, or hyphens.';
+    } else {
+        $existingByUsername = get_admin_user_by_username($newUsername);
+        if ($existingByUsername && (int)($existingByUsername['id'] ?? 0) !== (int)($admin['id'] ?? 0)) {
+            $error = 'That username is already taken by another user.';
+        }
     }
 
     // If changing password
-    if (!empty($newPass)) {
+    if (empty($error) && !empty($newPass)) {
         $hash = $admin['password_hash'] ?? '';
         $currentValid = false;
         if (!empty($hash)) {
             $currentValid = password_verify($currentPass, $hash);
-        } elseif ($currentPass === 'admin' || $currentPass === 'admin123') {
+        } elseif ((int)($admin['id'] ?? 1) === 1 && ($currentPass === 'admin' || $currentPass === 'admin123')) {
             $currentValid = true;
         }
 
@@ -40,13 +55,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($error)) {
+        $oldAdmin = $admin;
         $admin['username'] = $newUsername;
         $admin['email'] = $newEmail;
         $admin['updated_at'] = date('c');
 
-        save_data('admin', $admin);
+        if ((int)($admin['id'] ?? 1) === 1 && function_exists('save_admin_user')) {
+            save_admin_user($admin);
+            save_data('admin', $admin);
+        } else {
+            save_admin_user($admin);
+        }
+
         $_SESSION['admin_user'] = $newUsername;
         $_SESSION['admin_email'] = $newEmail;
+
+        log_activity(
+            'UPDATE',
+            'profile',
+            $admin['id'] ?? $currentUid,
+            "User '{$newUsername}' updated own profile" . (!empty($newPass) ? ' & password' : ''),
+            $oldAdmin,
+            $admin
+        );
 
         set_flash('success', 'Admin profile and credentials updated successfully!');
         header('Location: profile');

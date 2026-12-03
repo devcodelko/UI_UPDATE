@@ -18,8 +18,14 @@ $applications = get_data('applications');
 $unreadMessagesCount = count($messages);
 $applicationsCount = count($applications);
 
-$adminNotifications = get_notifications(20);
-$unreadNotifCount = get_unread_notifications_count();
+$adminNotifications = filter_notifications_for_role(get_notifications(20));
+$unreadNotifCount = 0;
+foreach ($adminNotifications as $an) {
+    if (empty($an['is_read'])) {
+        $unreadNotifCount++;
+    }
+}
+$unresolvedErrorsCount = get_unresolved_error_logs_count();
 $adminCsrfToken = csrf_token();
 ?>
 <!DOCTYPE html>
@@ -61,78 +67,125 @@ $adminCsrfToken = csrf_token();
 
         <!-- 2. Scrollable Middle Menu -->
         <div class="admin-sidebar-body">
+<?php
+$pageMgmtVisible = has_permission('home', 'view') || has_permission('about', 'view') || has_permission('services', 'view') || has_permission('projects', 'view') || has_permission('team', 'view') || has_permission('blog', 'view') || has_permission('careers', 'view') || has_permission('testimonials', 'view') || has_permission('privacy_policy', 'view');
+$submissionsVisible = has_permission('applications', 'view') || has_permission('messages', 'view');
+$adminSectionVisible = has_permission('users', 'view') || has_permission('activity_logs', 'view') || has_permission('error_logs', 'view');
+?>
             <ul class="admin-nav">
             <li class="admin-nav-header">Main</li>
+            <?php if (has_permission('dashboard', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="index" class="admin-nav-link <?= ($currentMenu === 'dashboard') ? 'active' : ''; ?>">
                     <i class="fas fa-chart-pie"></i>
                     <span>Dashboard</span>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php if (has_permission('settings', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="settings" class="admin-nav-link <?= ($currentMenu === 'settings') ? 'active' : ''; ?>">
                     <i class="fas fa-sliders-h"></i>
                     <span>General Settings</span>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php if (has_permission('seo', 'view')): ?>
+            <li class="admin-nav-item">
+                <a href="seo" class="admin-nav-link <?= ($currentMenu === 'seo') ? 'active' : ''; ?>">
+                    <i class="fas fa-search"></i>
+                    <span>SEO &amp; Meta Tags</span>
+                </a>
+            </li>
+            <?php endif; ?>
+            <?php if (has_permission('header_menu', 'view')): ?>
+            <li class="admin-nav-item">
+                <a href="menu-settings" class="admin-nav-link <?= ($currentMenu === 'menu-settings') ? 'active' : ''; ?>">
+                    <i class="fas fa-bars"></i>
+                    <span>Menu Setting</span>
+                </a>
+            </li>
+            <?php endif; ?>
 
+            <?php if ($pageMgmtVisible): ?>
             <li class="admin-nav-header">Page Management</li>
+            <?php if (has_permission('home', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="home" class="admin-nav-link <?= ($currentMenu === 'home') ? 'active' : ''; ?>">
                     <i class="fas fa-home"></i>
                     <span>Home Page</span>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php if (has_permission('about', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="about" class="admin-nav-link <?= ($currentMenu === 'about') ? 'active' : ''; ?>">
                     <i class="fas fa-info-circle"></i>
                     <span>About Us</span>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php if (has_permission('services', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="services" class="admin-nav-link <?= ($currentMenu === 'services') ? 'active' : ''; ?>">
                     <i class="fas fa-cogs"></i>
                     <span>Services</span>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php if (has_permission('projects', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="projects" class="admin-nav-link <?= ($currentMenu === 'projects') ? 'active' : ''; ?>">
                     <i class="fas fa-project-diagram"></i>
                     <span>Projects</span>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php if (has_permission('team', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="team" class="admin-nav-link <?= ($currentMenu === 'team') ? 'active' : ''; ?>">
                     <i class="fas fa-users"></i>
                     <span>Team Members</span>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php if (has_permission('blog', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="blog" class="admin-nav-link <?= ($currentMenu === 'blog') ? 'active' : ''; ?>">
                     <i class="fas fa-newspaper"></i>
                     <span>Blogs &amp; Insights</span>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php if (has_permission('careers', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="careers" class="admin-nav-link <?= ($currentMenu === 'careers') ? 'active' : ''; ?>">
                     <i class="fas fa-briefcase"></i>
                     <span>Careers &amp; Jobs</span>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php if (has_permission('testimonials', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="testimonials" class="admin-nav-link <?= ($currentMenu === 'testimonials') ? 'active' : ''; ?>">
                     <i class="fas fa-quote-left"></i>
                     <span>Testimonials</span>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php if (has_permission('privacy_policy', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="privacy-policy" class="admin-nav-link <?= ($currentMenu === 'privacy-policy') ? 'active' : ''; ?>">
                     <i class="fas fa-user-shield"></i>
                     <span>Privacy Policy</span>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php endif; ?>
 
+            <?php if ($submissionsVisible): ?>
             <li class="admin-nav-header">Submissions &amp; Inquiries</li>
+            <?php if (has_permission('applications', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="applications" class="admin-nav-link <?= ($currentMenu === 'applications') ? 'active' : ''; ?>">
                     <i class="fas fa-file-alt"></i>
@@ -142,6 +195,8 @@ $adminCsrfToken = csrf_token();
                     <?php endif; ?>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php if (has_permission('messages', 'view')): ?>
             <li class="admin-nav-item">
                 <a href="messages" class="admin-nav-link <?= ($currentMenu === 'messages') ? 'active' : ''; ?>">
                     <i class="fas fa-envelope"></i>
@@ -151,6 +206,39 @@ $adminCsrfToken = csrf_token();
                     <?php endif; ?>
                 </a>
             </li>
+            <?php endif; ?>
+            <?php endif; ?>
+
+            <?php if ($adminSectionVisible): ?>
+            <li class="admin-nav-header">Administration</li>
+            <?php if (has_permission('users', 'view')): ?>
+            <li class="admin-nav-item">
+                <a href="users" class="admin-nav-link <?= ($currentMenu === 'users') ? 'active' : ''; ?>">
+                    <i class="fas fa-users-cog"></i>
+                    <span>User Management</span>
+                </a>
+            </li>
+            <?php endif; ?>
+            <?php if (has_permission('activity_logs', 'view')): ?>
+            <li class="admin-nav-item">
+                <a href="activity-logs" class="admin-nav-link <?= ($currentMenu === 'activity_logs') ? 'active' : ''; ?>">
+                    <i class="fas fa-history"></i>
+                    <span>Activity Logs</span>
+                </a>
+            </li>
+            <?php endif; ?>
+            <?php if (has_permission('error_logs', 'view')): ?>
+            <li class="admin-nav-item">
+                <a href="error-logs" class="admin-nav-link <?= ($currentMenu === 'error-logs') ? 'active' : ''; ?>">
+                    <i class="fas fa-bug"></i>
+                    <span>Error Logs</span>
+                    <?php if ($unresolvedErrorsCount > 0): ?>
+                        <span class="admin-badge bg-danger"><?= $unresolvedErrorsCount; ?></span>
+                    <?php endif; ?>
+                </a>
+            </li>
+            <?php endif; ?>
+            <?php endif; ?>
 
             <li class="admin-nav-header">Account</li>
             <li class="admin-nav-item">
@@ -246,10 +334,19 @@ $adminCsrfToken = csrf_token();
                     <button class="btn btn-sm btn-outline-admin dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
                         <i class="fas fa-user-circle text-primary fs-5"></i>
                         <span><?= htmlspecialchars(is_array($_SESSION['admin_user'] ?? null) ? ($_SESSION['admin_user']['username'] ?? 'Admin') : ($_SESSION['admin_user'] ?? 'Admin')); ?></span>
+                        <span class="badge rounded-pill <?= get_role_badge_class(current_admin_role()); ?> fs-10px"><?= htmlspecialchars(get_role_label(current_admin_role())); ?></span>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
                         <li><a class="dropdown-item py-2" href="profile"><i class="fas fa-user-cog me-2 text-muted"></i> Profile &amp; Password</a></li>
-                        <li><a class="dropdown-item py-2" href="settings"><i class="fas fa-cog me-2 text-muted"></i> Site Settings</a></li>
+                        <?php if (has_permission('settings', 'view')): ?>
+                            <li><a class="dropdown-item py-2" href="settings"><i class="fas fa-cog me-2 text-muted"></i> Site Settings</a></li>
+                        <?php endif; ?>
+                        <?php if (has_permission('users', 'view')): ?>
+                            <li><a class="dropdown-item py-2" href="users"><i class="fas fa-users-cog me-2 text-muted"></i> User Management</a></li>
+                        <?php endif; ?>
+                        <?php if (has_permission('activity_logs', 'view')): ?>
+                            <li><a class="dropdown-item py-2" href="activity-logs"><i class="fas fa-history me-2 text-muted"></i> Activity Logs</a></li>
+                        <?php endif; ?>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item py-2 text-danger" href="logout"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
                     </ul>

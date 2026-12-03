@@ -42,5 +42,12 @@ if (file_exists(__DIR__ . '/admin' . $uri . '.php')) {
     exit;
 }
 
+// Dynamic Custom Pages fallback
+if (preg_match('/^\/([A-Za-z0-9\-_]+)\/?$/', $uri, $m)) {
+    $_GET['slug'] = $m[1];
+    require __DIR__ . '/page.php';
+    exit;
+}
+
 // Default fallback
 return false;

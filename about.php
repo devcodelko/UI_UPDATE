@@ -3,12 +3,13 @@ $currentPage = 'about';
 
 require_once __DIR__ . '/includes/db.php';
 $about = get_data('about');
-$testimonials = get_data('testimonials');
-$services = get_data('services');
+$testimonials = filter_active_items(get_data('testimonials'));
+$services = filter_active_items(get_data('services'));
 
-$pageTitle = 'About Us | Varion Consulting - Empowering Business Transformation';
-$pageDesc = 'Learn about Varion Consulting - empowering business transformation through AI, advanced data analytics, and cloud engineering.';
-$pageKeywords = 'About Varion Consulting, Varion Advisors, Management Consulting, Technology Advisory, IT Strategy, Digital Innovation, Enterprise Architecture';
+$seoMeta = get_page_seo('about');
+$pageTitle = $seoMeta['meta_title'];
+$pageDesc = $seoMeta['meta_desc'];
+$pageKeywords = $seoMeta['meta_keywords'];
 
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';

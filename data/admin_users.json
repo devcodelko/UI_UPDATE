@@ -1,0 +1,131 @@
+[
+    {
+        "id": 1,
+        "username": "admin",
+        "email": "admin@varionadvisors.com",
+        "full_name": "Super Admin",
+        "password_hash": "$2y$10$APk7s9mYAJjrepH8TFFPR.XaWkppobl/Ya3DqDYV68OZy/m1fjbMW",
+        "role": "super_admin",
+        "is_active": 1,
+        "permissions": null,
+        "last_login_at": "2026-12-03 10:15:42",
+        "created_at": "2026-11-27 14:04:05",
+        "updated_at": "2026-12-03 10:15:42"
+    },
+    {
+        "id": 14,
+        "username": "hrr",
+        "email": "hr@gmail.com",
+        "full_name": "HR",
+        "password_hash": "$2y$10$M1zg4GpUR6urlbDOP3z32e.2oJBZOE1yQl7Ipl.q5LkzUVBDBEma.",
+        "role": "hr",
+        "is_active": 1,
+        "permissions": {
+            "dashboard": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "settings": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "seo": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "home": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "about": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "services": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "projects": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "team": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "blog": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "careers": {
+                "view": 1,
+                "create": 1,
+                "edit": 1,
+                "delete": 1
+            },
+            "testimonials": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "privacy_policy": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "applications": {
+                "view": 1,
+                "create": 1,
+                "edit": 1,
+                "delete": 1
+            },
+            "messages": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "users": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "activity_logs": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            },
+            "error_logs": {
+                "view": 0,
+                "create": 0,
+                "edit": 0,
+                "delete": 0
+            }
+        },
+        "last_login_at": "2026-12-03 10:14:59",
+        "created_at": "2026-12-02 11:37:50",
+        "updated_at": "2026-12-03 10:14:59"
+    }
+]

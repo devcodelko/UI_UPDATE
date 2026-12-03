@@ -547,8 +547,344 @@
             initRichEditors();
         });
         setTimeout(initRichEditors, 400);
+
+        // Shared Quick View Modal Controller
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('.admin-quick-view-btn');
+            if (!btn) return;
+            var modalEl = document.getElementById('adminQuickViewModal');
+            if (!modalEl || typeof bootstrap === 'undefined') return;
+            var data = {};
+            try {
+                data = JSON.parse(btn.getAttribute('data-view') || '{}');
+            } catch (err) {
+                return;
+            }
+
+            document.getElementById('qvModalTitle').textContent = data.title || 'Details';
+            var subEl = document.getElementById('qvModalSubtitle');
+            if (data.subtitle) {
+                subEl.textContent = data.subtitle;
+                subEl.classList.remove('d-none');
+            } else {
+                subEl.textContent = '';
+                subEl.classList.add('d-none');
+            }
+
+            var badgeEl = document.getElementById('qvModalBadge');
+            if (data.badge) {
+                badgeEl.textContent = data.badge;
+                badgeEl.className = 'badge ms-2 ' + (data.badgeCls || 'bg-secondary');
+                badgeEl.classList.remove('d-none');
+            } else {
+                badgeEl.classList.add('d-none');
+            }
+
+            var imgWrap = document.getElementById('qvImageWrap');
+            var imgEl = document.getElementById('qvImage');
+            if (data.image) {
+                imgEl.src = data.image;
+                imgEl.style.borderRadius = data.imageRound ? '50%' : '10px';
+                imgWrap.classList.remove('d-none');
+            } else {
+                imgWrap.classList.add('d-none');
+            }
+
+            var fieldsGrid = document.getElementById('qvFieldsGrid');
+            fieldsGrid.innerHTML = '';
+            if (Array.isArray(data.fields) && data.fields.length > 0) {
+                fieldsGrid.classList.remove('d-none');
+                data.fields.forEach(function (f) {
+                    if (!f || !f.label) return;
+                    var col = document.createElement('div');
+                    col.className = 'col-md-6';
+                    var box = document.createElement('div');
+                    box.className = 'p-2 px-3 rounded border bg-light h-100';
+                    var lbl = document.createElement('div');
+                    lbl.className = 'text-muted fs-11px text-uppercase fw-semibold';
+                    lbl.textContent = f.label;
+                    var val = document.createElement('div');
+                    val.className = 'text-dark fw-medium fs-13px text-break mt-1';
+                    val.textContent = (f.value !== undefined && f.value !== null && String(f.value).trim() !== '') ? String(f.value) : '—';
+                    box.appendChild(lbl);
+                    box.appendChild(val);
+                    col.appendChild(box);
+                    fieldsGrid.appendChild(col);
+                });
+            } else {
+                fieldsGrid.classList.add('d-none');
+            }
+
+            var secWrap = document.getElementById('qvSections');
+            secWrap.innerHTML = '';
+            if (Array.isArray(data.sections)) {
+                data.sections.forEach(function (sec) {
+                    if (!sec) return;
+                    var hasText = sec.text && String(sec.text).trim() !== '';
+                    var hasList = Array.isArray(sec.list) && sec.list.length > 0;
+                    var hasTags = Array.isArray(sec.tags) && sec.tags.length > 0;
+                    if (!hasText && !hasList && !hasTags) return;
+
+                    var block = document.createElement('div');
+                    block.className = 'mb-3';
+                    var h6 = document.createElement('h6');
+                    h6.className = 'fw-bold text-dark fs-13px mb-2';
+                    h6.textContent = sec.title || '';
+                    block.appendChild(h6);
+
+                    if (hasText) {
+                        var p = document.createElement('div');
+                        p.className = 'p-3 rounded border bg-white text-dark fs-13px lh-base';
+                        p.style.whiteSpace = 'pre-line';
+                        p.textContent = sec.text;
+                        block.appendChild(p);
+                    } else if (hasList) {
+                        var ul = document.createElement('ul');
+                        ul.className = 'list-group list-group-flush border rounded overflow-hidden';
+                        sec.list.forEach(function (item) {
+                            var li = document.createElement('li');
+                            li.className = 'list-group-item fs-13px py-2';
+                            li.textContent = String(item);
+                            ul.appendChild(li);
+                        });
+                        block.appendChild(ul);
+                    } else if (hasTags) {
+                        var tagBox = document.createElement('div');
+                        tagBox.className = 'd-flex flex-wrap gap-2';
+                        sec.tags.forEach(function (t) {
+                            var sp = document.createElement('span');
+                            sp.className = 'badge bg-light text-dark border px-3 py-2 fw-medium fs-12px';
+                            sp.textContent = String(t);
+                            tagBox.appendChild(sp);
+                        });
+                        block.appendChild(tagBox);
+                    }
+                    secWrap.appendChild(block);
+                });
+            }
+
+            var pubLink = document.getElementById('qvPublicLink');
+            if (data.publicUrl) {
+                pubLink.href = data.publicUrl;
+                pubLink.classList.remove('d-none');
+            } else {
+                pubLink.classList.add('d-none');
+            }
+
+            var editLink = document.getElementById('qvEditLink');
+            if (data.editUrl) {
+                editLink.href = data.editUrl;
+                editLink.classList.remove('d-none');
+            } else {
+                editLink.classList.add('d-none');
+            }
+
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        });
+
+        // Shared Client-Side Table Column Sorter (for tables with data-sortable-table)
+        document.querySelectorAll('table[data-sortable-table]').forEach(function (table) {
+            var tbody = table.querySelector('tbody');
+            var headers = table.querySelectorAll('th.sortable-th');
+            if (!tbody || headers.length === 0) return;
+
+            headers.forEach(function (th) {
+                th.addEventListener('click', function () {
+                    var rows = Array.from(tbody.querySelectorAll('tr:not(.empty-row)'));
+                    if (rows.length <= 1) return;
+
+                    var colIdx = parseInt(this.getAttribute('data-sort-col'), 10);
+                    var sortType = this.getAttribute('data-sort-type') || 'text';
+                    var currentDir = this.getAttribute('data-sort-dir') || '';
+                    var nextDir = (currentDir === 'asc') ? 'desc' : 'asc';
+
+                    headers.forEach(function (h) {
+                        h.removeAttribute('data-sort-dir');
+                        var ic = h.querySelector('.sort-icon');
+                        if (ic) {
+                            ic.className = 'fas fa-sort ms-1 sort-icon text-muted opacity-50';
+                        }
+                    });
+
+                    this.setAttribute('data-sort-dir', nextDir);
+                    var activeIcon = this.querySelector('.sort-icon');
+                    if (activeIcon) {
+                        activeIcon.className = 'fas fa-sort-' + (nextDir === 'asc' ? 'up' : 'down') + ' ms-1 sort-icon text-primary';
+                    }
+
+                    rows.sort(function (a, b) {
+                        var cellA = a.children[colIdx];
+                        var cellB = b.children[colIdx];
+                        var rawA = cellA ? (cellA.getAttribute('data-sort') ?? cellA.textContent.trim()) : '';
+                        var rawB = cellB ? (cellB.getAttribute('data-sort') ?? cellB.textContent.trim()) : '';
+
+                        var cmp = 0;
+                        if (sortType === 'number') {
+                            cmp = (parseFloat(rawA) || 0) - (parseFloat(rawB) || 0);
+                        } else {
+                            cmp = String(rawA).localeCompare(String(rawB), undefined, { sensitivity: 'base' });
+                        }
+                        return nextDir === 'asc' ? cmp : -cmp;
+                    });
+
+                    rows.forEach(function (row) {
+                        tbody.appendChild(row);
+                    });
+                });
+            });
+        });
+
+        // In-Place AJAX Active/Inactive Table Toggle (Zero Page Reload / Zero Scroll Jump)
+        document.addEventListener('click', function (e) {
+            var toggleBtn = e.target.closest('a.admin-status-toggle');
+            if (!toggleBtn) return;
+            e.preventDefault();
+            if (toggleBtn.dataset.busy === '1') return;
+
+            toggleBtn.dataset.busy = '1';
+            toggleBtn.style.opacity = '0.65';
+            toggleBtn.style.pointerEvents = 'none';
+
+            fetch(toggleBtn.href, {
+                method: 'GET',
+                credentials: 'same-origin',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                }
+            })
+            .then(function (resp) {
+                return resp.json().then(function (data) {
+                    return { ok: resp.ok, data: data };
+                });
+            })
+            .then(function (res) {
+                var data = res.data || {};
+                if (!res.ok || !data.ok) {
+                    throw new Error(data.error || 'Unable to update status.');
+                }
+
+                var active = parseInt(data.is_active, 10) === 1;
+                var activeLabel = data.label || (active ? (toggleBtn.getAttribute('data-active-label') || 'Active') : (toggleBtn.getAttribute('data-inactive-label') || 'Inactive'));
+                toggleBtn.classList.toggle('is-active', active);
+                toggleBtn.classList.toggle('is-inactive', !active);
+                toggleBtn.setAttribute('aria-checked', active ? 'true' : 'false');
+                toggleBtn.setAttribute('aria-label', activeLabel);
+                toggleBtn.setAttribute('title', active ? (activeLabel + ' — Click to Turn Off') : (activeLabel + ' — Click to Turn On'));
+
+                var lbl = toggleBtn.querySelector('.admin-status-label');
+                if (lbl) {
+                    lbl.textContent = activeLabel;
+                }
+
+                var td = toggleBtn.closest('td');
+                if (td && td.hasAttribute('data-sort')) {
+                    td.setAttribute('data-sort', active ? '1' : '0');
+                }
+
+                // Keep row Quick View button badge synchronized
+                var tr = toggleBtn.closest('tr');
+                if (tr) {
+                    var pageBadge = tr.querySelector('.custom-page-status-badge');
+                    if (pageBadge) {
+                        pageBadge.textContent = active ? 'Published' : 'Draft';
+                        pageBadge.className = 'badge custom-page-status-badge ' + (active ? 'bg-success bg-opacity-10 text-success border border-success border-opacity-25' : 'bg-warning bg-opacity-10 text-dark border border-warning border-opacity-50');
+                    }
+                    var qvBtn = tr.querySelector('.admin-quick-view-btn');
+                    if (qvBtn && qvBtn.getAttribute('data-view')) {
+                        try {
+                            var payload = JSON.parse(qvBtn.getAttribute('data-view'));
+                            payload.badge = activeLabel;
+                            payload.badgeCls = active ? 'bg-success' : 'bg-secondary';
+                            qvBtn.setAttribute('data-view', JSON.stringify(payload));
+                        } catch (err) {}
+                    }
+                }
+
+                if (window.Swal && data.message) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: data.message,
+                        toast: true,
+                        position: 'top-end',
+                        showConfirmButton: false,
+                        timer: 2000,
+                        timerProgressBar: true,
+                        background: '#ffffff',
+                        customClass: { popup: 'varion-swal-toast' }
+                    });
+                }
+            })
+            .catch(function (err) {
+                if (window.Swal) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: err.message || 'Status update failed',
+                        toast: true,
+                        position: 'top-end',
+                        showConfirmButton: false,
+                        timer: 3000
+                    });
+                }
+            })
+            .finally(function () {
+                delete toggleBtn.dataset.busy;
+                toggleBtn.style.opacity = '';
+                toggleBtn.style.pointerEvents = '';
+            });
+        });
     })();
     </script>
+
+    <style>
+        table[data-sortable-table] th.sortable-th {
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            transition: background-color 0.15s ease;
+        }
+        table[data-sortable-table] th.sortable-th:hover {
+            background-color: #f1f5f9;
+        }
+    </style>
+
+    <!-- Shared Quick View Modal -->
+    <div class="modal fade" id="adminQuickViewModal" tabindex="-1" aria-labelledby="qvModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px; overflow: hidden;">
+                <div class="modal-header bg-light py-3 px-4 border-bottom">
+                    <div class="d-flex align-items-center gap-3">
+                        <div id="qvImageWrap" class="d-none flex-shrink-0">
+                            <img id="qvImage" src="" alt="Preview" style="width: 52px; height: 52px; object-fit: cover; border: 1px solid #e2e8f0; background: #fff;">
+                        </div>
+                        <div>
+                            <div class="d-flex align-items-center flex-wrap">
+                                <h5 class="modal-title fw-bold text-dark mb-0 fs-16px" id="qvModalTitle">Details</h5>
+                                <span class="badge ms-2 d-none" id="qvModalBadge"></span>
+                            </div>
+                            <div class="text-muted fs-12px mt-1 d-none" id="qvModalSubtitle"></div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3 mb-3 d-none" id="qvFieldsGrid"></div>
+                    <div id="qvSections"></div>
+                </div>
+                <div class="modal-footer bg-light px-4 py-3 border-top d-flex justify-content-between">
+                    <a href="../" target="_blank" class="btn btn-sm btn-outline-secondary d-none" id="qvPublicLink">
+                        <i class="fas fa-external-link-alt me-1"></i> Open Public Page
+                    </a>
+                    <div class="d-flex gap-2 ms-auto">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                        <a href="#" class="btn btn-primary-admin d-none" id="qvEditLink">
+                            <i class="fas fa-edit me-1"></i> Edit
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>

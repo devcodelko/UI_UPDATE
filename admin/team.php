@@ -3,6 +3,17 @@ require_once __DIR__ . '/includes/auth.php';
 
 $action = $_GET['action'] ?? 'list';
 $id = $_GET['id'] ?? null;
+
+if ($action === 'create') {
+    require_permission('team', 'create');
+} elseif ($action === 'edit' || $action === 'toggle') {
+    require_permission('team', 'edit');
+} elseif ($action === 'delete') {
+    require_permission('team', 'delete');
+} else {
+    require_permission('team', 'view');
+}
+
 $editItem = null;
 
 if ($id) {
@@ -14,13 +25,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     verify_csrf();
 
     if (isset($_POST['action_type']) && $_POST['action_type'] === 'save_header') {
+        require_permission('team', 'edit');
+        $oldHeader = get_page_header('team');
         $subtitle = trim($_POST['header_subtitle'] ?? 'Our Leadership & Experts');
         $title = trim($_POST['header_title'] ?? 'Meet The Minds Driving Innovation');
+        $newHeader = ['subtitle' => $subtitle, 'title' => $title];
 
-        save_page_header('team', [
-            'subtitle' => $subtitle,
-            'title' => $title
-        ]);
+        save_page_header('team', $newHeader);
+        log_activity('UPDATE', 'team', 'header', 'Updated Team page header banner', $oldHeader, $newHeader);
 
         set_flash('success', 'Team page banner header successfully updated!');
         header('Location: team');
@@ -28,6 +40,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 
     $memberId = !empty($_POST['id']) ? (int)$_POST['id'] : null;
+    if ($memberId) {
+        require_permission('team', 'edit');
+        $oldMember = get_item('team', $memberId);
+    } else {
+        require_permission('team', 'create');
+        $oldMember = null;
+    }
     $name = trim($_POST['name'] ?? '');
     $role = trim($_POST['role'] ?? '');
     $skillTag = trim($_POST['skill_tag'] ?? 'Advisory');
@@ -56,7 +75,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         'is_active' => $isActive
     ];
 
-    save_item('team', $teamData);
+    $savedMember = save_item('team', $teamData);
+    $savedId = $savedMember['id'] ?? $memberId;
+    if ($memberId) {
+        log_activity('UPDATE', 'team', $savedId, "Updated team member '{$name}'", $oldMember, $savedMember);
+    } else {
+        log_activity('CREATE', 'team', $savedId, "Added team member '{$name}'", null, $savedMember);
+    }
     set_flash('success', 'Team member successfully saved!');
     header('Location: team');
     exit;
@@ -64,23 +89,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
 // Handle Status Toggle (1-click from table)
 if ($action === 'toggle' && $id) {
-    verify_csrf();
-    $item = get_item('team', $id);
-    if ($item) {
-        $currentStatus = (!isset($item['is_active']) || (int)$item['is_active'] === 1) ? 1 : 0;
-        $item['is_active'] = $currentStatus === 1 ? 0 : 1;
-        save_item('team', $item);
-        $statusMsg = $item['is_active'] ? 'Team member activated (Visible on Frontend)' : 'Team member deactivated (Hidden from Frontend)';
-        set_flash('success', $statusMsg);
-    }
-    header('Location: team');
-    exit;
+    handle_admin_toggle_request('team', 'team', $id, 'team', 'name', 'Team member');
 }
 
 // Handle Delete
 if ($action === 'delete' && $id) {
+    require_permission('team', 'delete');
     verify_csrf();
+    $oldMember = get_item('team', $id);
     delete_item('team', $id);
+    log_activity('DELETE', 'team', $id, "Deleted team member '" . ($oldMember['name'] ?? "#{$id}") . "'", $oldMember, null);
     set_flash('success', 'Team member deleted successfully.');
     header('Location: team');
     exit;
@@ -290,6 +308,7 @@ $teamHeader = get_page_header('team');
     </script>
 
 <?php else: ?>
+    <?php if (has_permission('team', 'edit')): ?>
     <!-- Page Banner / Header Card -->
     <div class="admin-card mb-4">
         <div class="admin-card-header">
@@ -315,6 +334,7 @@ $teamHeader = get_page_header('team');
             </form>
         </div>
     </div>
+    <?php endif; ?>
 
     <!-- Listing View -->
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -322,9 +342,11 @@ $teamHeader = get_page_header('team');
             <h2 class="h4 fw-bold mb-1">Team Members</h2>
             <p class="text-muted mb-0">Manage leadership, executive advisors, and department heads displayed on the website.</p>
         </div>
+        <?php if (has_permission('team', 'create')): ?>
         <a href="team?action=create" class="btn btn-admin-primary">
             <i class="fas fa-plus me-1"></i> Add New Member
         </a>
+        <?php endif; ?>
     </div>
 
     <div class="admin-card">
@@ -369,23 +391,33 @@ $teamHeader = get_page_header('team');
                                 </td>
                                 <td>
                                     <?php $isActive = (!isset($m['is_active']) || (int)$m['is_active'] === 1); ?>
-                                    <a href="team?action=toggle&id=<?= $m['id']; ?>&csrf=<?= csrf_token(); ?>" class="text-decoration-none d-inline-flex align-items-center gap-2" title="Click to <?= $isActive ? 'Turn Off (Hide from Frontend)' : 'Turn On (Show on Frontend)'; ?>">
-                                        <div class="form-check form-switch mb-0" style="pointer-events: none;">
-                                            <input class="form-check-input" type="checkbox" role="switch" <?= $isActive ? 'checked' : ''; ?> style="cursor: pointer;">
-                                        </div>
-                                        <span class="badge <?= $isActive ? 'bg-success' : 'bg-secondary'; ?>">
-                                            <?= $isActive ? 'Active' : 'Inactive'; ?>
-                                        </span>
-                                    </a>
+                                    <?= render_admin_status_toggle('team', $m['id'], $isActive, has_permission('team', 'edit')); ?>
                                 </td>
                                 <td class="text-end">
                                     <div class="action-btns">
+                                        <?= render_admin_view_btn([
+                                            'title'      => $m['name'] ?? '',
+                                            'subtitle'   => $m['role'] ?? '',
+                                            'badge'      => $isActive ? 'Active' : 'Inactive',
+                                            'badgeCls'   => $isActive ? 'bg-success' : 'bg-secondary',
+                                            'image'      => '../' . (!empty($m['photo']) ? $m['photo'] : 'assets/img/team/member-5.jpg'),
+                                            'imageRound' => true,
+                                            'fields'     => [
+                                                ['label' => 'Domain / Skill Tag', 'value' => $m['skill_tag'] ?? 'Advisory'],
+                                                ['label' => 'Email', 'value' => !empty($m['email']) ? $m['email'] : '—'],
+                                                ['label' => 'LinkedIn', 'value' => !empty($m['linkedin']) ? $m['linkedin'] : '—']
+                                            ],
+                                            'sections'   => [
+                                                ['title' => 'Bio / Professional Summary', 'text' => $m['bio'] ?? '']
+                                            ],
+                                            'editUrl'    => has_permission('team', 'edit') ? 'team?action=edit&id=' . urlencode((string)$m['id']) : '',
+                                            'publicUrl'  => '../team'
+                                        ]); ?>
+                                        <?php if (has_permission('team', 'edit')): ?>
                                         <a href="team?action=edit&id=<?= $m['id']; ?>" class="btn btn-sm btn-outline-admin" title="Edit">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        <a href="team?action=delete&id=<?= $m['id']; ?>&csrf=<?= csrf_token(); ?>" class="btn btn-sm btn-outline-danger" title="Delete">
-                                            <i class="fas fa-trash-alt"></i>
-                                        </a>
+                                        <?php endif; ?>
                                     </div>
                                 </td>
                             </tr>

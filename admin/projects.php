@@ -4,6 +4,17 @@ require_once __DIR__ . '/includes/auth.php';
 $action = $_GET['action'] ?? 'list';
 $tab = $_GET['tab'] ?? 'cards';
 $id = $_GET['id'] ?? null;
+
+if ($action === 'create') {
+    require_permission('projects', 'create');
+} elseif ($action === 'edit' || $action === 'toggle' || $action === 'restore_default_screenshots') {
+    require_permission('projects', 'edit');
+} elseif ($action === 'delete' || $action === 'delete_screenshot') {
+    require_permission('projects', 'delete');
+} else {
+    require_permission('projects', 'view');
+}
+
 $editItem = null;
 
 if ($id) {
@@ -51,6 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 0. Handle Project Page Banner Header Save from Cards Tab
     if ($formType === 'save_header') {
+        require_permission('projects', 'edit');
+        $oldPage = $projectPage;
         $projectPage['hero']['subtitle'] = trim($_POST['hero_subtitle'] ?? 'Project Portfolio');
         $projectPage['hero']['title'] = trim($_POST['hero_title'] ?? 'Results-Driven Projects & Case Studies');
 
@@ -59,6 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'title' => $projectPage['hero']['title']
         ]);
         save_data('projects_page', $projectPage);
+        log_activity('UPDATE', 'projects', 'header', 'Updated Projects page header banner', $oldPage['hero'] ?? null, $projectPage['hero']);
 
         set_flash('success', 'Projects page banner header successfully updated!');
         header('Location: projects?tab=cards');
@@ -67,6 +81,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 1. Handle Project Page Settings & Showcase Gallery Update
     if ($formType === 'page_settings') {
+        require_permission('projects', 'edit');
+        $oldPage = $projectPage;
         $projectPage['hero']['subtitle'] = trim($_POST['hero_subtitle'] ?? 'Project Portfolio');
         $projectPage['hero']['title'] = trim($_POST['hero_title'] ?? 'Results-Driven Projects & Case Studies');
 
@@ -96,6 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         save_data('projects_page', $projectPage);
+        log_activity('UPDATE', 'projects', 'page_settings', 'Updated Projects page review & screenshots', $oldPage, $projectPage);
         set_flash('success', 'Project page content & screenshots gallery updated successfully!');
         header('Location: projects?tab=page_settings');
         exit;
@@ -103,6 +120,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 2. Handle Project Card Save (Create / Edit)
     $projectId = !empty($_POST['id']) ? (int)$_POST['id'] : null;
+    if ($projectId) {
+        require_permission('projects', 'edit');
+        $oldProj = get_item('projects', $projectId);
+    } else {
+        require_permission('projects', 'create');
+        $oldProj = null;
+    }
     $title = trim($_POST['title'] ?? '');
     $category = trim($_POST['category'] ?? 'ENTERPRISE SOLUTION');
     $desc = trim($_POST['description'] ?? '');
@@ -165,10 +189,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'checklist' => $checklist,
         'actions' => $actions,
         'screenshots' => $screenshots,
-        'live_link' => $liveLink
+        'live_link' => $liveLink,
+        'is_active' => $oldProj ? (int)($oldProj['is_active'] ?? 1) : 1
     ];
 
-    save_item('projects', $projectData);
+    $savedProj = save_item('projects', $projectData);
+    $savedId = $savedProj['id'] ?? $projectId;
+    if ($projectId) {
+        log_activity('UPDATE', 'projects', $savedId, "Updated project card '{$title}'", $oldProj, $savedProj);
+    } else {
+        log_activity('CREATE', 'projects', $savedId, "Created project card '{$title}'", null, $savedProj);
+    }
     set_flash('success', 'Project card successfully saved!');
     header('Location: projects?tab=cards');
     exit;
@@ -178,11 +209,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Handle Delete Screenshot from 3D Gallery
 // -------------------------------------------------------------
 if ($action === 'delete_screenshot') {
+    require_permission('projects', 'delete');
     verify_csrf();
     $scIdx = isset($_GET['idx']) ? (int)$_GET['idx'] : -1;
     if ($scIdx >= 0 && isset($projectPage['screenshots'][$scIdx])) {
+        $removedImg = $projectPage['screenshots'][$scIdx];
         array_splice($projectPage['screenshots'], $scIdx, 1);
         save_data('projects_page', $projectPage);
+        log_activity('DELETE', 'projects', "screenshot_{$scIdx}", "Removed project showcase screenshot", ['screenshot' => $removedImg], null);
         set_flash('success', 'Showcase screenshot removed successfully.');
     }
     header('Location: projects?tab=page_settings');
@@ -193,7 +227,9 @@ if ($action === 'delete_screenshot') {
 // Handle Restore Default Screenshots
 // -------------------------------------------------------------
 if ($action === 'restore_default_screenshots') {
+    require_permission('projects', 'edit');
     verify_csrf();
+    $oldScreens = $projectPage['screenshots'] ?? [];
     $projectPage['screenshots'] = [
         'assets/img/screenshots/apps/credil-4.png',
         'assets/img/screenshots/apps/training-2.png',
@@ -209,17 +245,28 @@ if ($action === 'restore_default_screenshots') {
         'assets/img/screenshots/apps/credil-4.png'
     ];
     save_data('projects_page', $projectPage);
+    log_activity('UPDATE', 'projects', 'screenshots_reset', 'Restored default project showcase screenshots', $oldScreens, $projectPage['screenshots']);
     set_flash('success', 'Default showcase screenshots restored.');
     header('Location: projects?tab=page_settings');
     exit;
 }
 
 // -------------------------------------------------------------
+// Handle Project Card Active/Inactive Toggle
+// -------------------------------------------------------------
+if ($action === 'toggle' && $id) {
+    handle_admin_toggle_request('projects', 'projects', $id, 'projects?tab=cards', 'title', 'Project card');
+}
+
+// -------------------------------------------------------------
 // Handle Project Card Delete
 // -------------------------------------------------------------
 if ($action === 'delete' && $id) {
+    require_permission('projects', 'delete');
     verify_csrf();
+    $oldProj = get_item('projects', $id);
     delete_item('projects', $id);
+    log_activity('DELETE', 'projects', $id, "Deleted project card '" . ($oldProj['title'] ?? "#{$id}") . "'", $oldProj, null);
     set_flash('success', 'Project card deleted.');
     header('Location: projects?tab=cards');
     exit;
@@ -390,7 +437,7 @@ require_once __DIR__ . '/includes/header.php';
             <p class="text-muted mb-0">Manage all flagship applications, client testimonial review, and 3D showcase screenshots.</p>
         </div>
         <div class="d-flex gap-2">
-            <?php if ($tab === 'cards'): ?>
+            <?php if ($tab === 'cards' && has_permission('projects', 'create')): ?>
                 <a href="projects?action=create" class="btn btn-admin-primary">
                     <i class="fas fa-plus me-1"></i> Add New Project Card
                 </a>
@@ -473,11 +520,13 @@ require_once __DIR__ . '/includes/header.php';
                                 <div class="form-text">Upload vertical mobile / web application screenshots (PNG, JPG, WEBP). They will be added to the 3D phone mockup slider.</div>
                             </div>
 
+                            <?php if (has_permission('projects', 'edit')): ?>
                             <div class="d-flex justify-content-end">
                                 <button type="submit" class="btn btn-admin-primary px-4">
                                     <i class="fas fa-save me-1"></i> Save Changes
                                 </button>
                             </div>
+                            <?php endif; ?>
                         </form>
                     </div>
                 </div>
@@ -490,9 +539,11 @@ require_once __DIR__ . '/includes/header.php';
                         <h3 class="admin-card-title mb-0">
                             <i class="fas fa-mobile-alt text-primary me-2"></i> 3D Slider Slides (<?= count($projectPage['screenshots'] ?? []); ?>)
                         </h3>
+                        <?php if (has_permission('projects', 'edit')): ?>
                         <a href="projects?action=restore_default_screenshots&csrf=<?= csrf_token(); ?>" class="btn btn-sm btn-outline-secondary">
                             <i class="fas fa-undo me-1"></i> Reset
                         </a>
+                        <?php endif; ?>
                     </div>
                     <div class="admin-card-body p-3">
                         <p class="text-muted small mb-3">These screenshots slide through the 3D phone mockup frame at the bottom of the projects page.</p>
@@ -510,9 +561,11 @@ require_once __DIR__ . '/includes/header.php';
                                             <img src="../<?= htmlspecialchars($scImg); ?>" alt="Screenshot <?= $idx + 1; ?>" style="height: 110px; width: 100%; object-fit: cover; border-radius: 4px;">
                                             <div class="d-flex justify-content-between align-items-center mt-1 px-1">
                                                 <small class="text-muted fs-11px">#<?= $idx + 1; ?></small>
+                                                <?php if (has_permission('projects', 'delete')): ?>
                                                 <a href="projects?action=delete_screenshot&idx=<?= $idx; ?>&csrf=<?= csrf_token(); ?>" class="text-danger" title="Remove Slide">
                                                     <i class="fas fa-trash-alt fs-12px"></i>
                                                 </a>
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                     </div>
@@ -525,6 +578,7 @@ require_once __DIR__ . '/includes/header.php';
         </div>
 
     <?php else: ?>
+        <?php if (has_permission('projects', 'edit')): ?>
         <!-- Page Banner / Header Card -->
         <div class="admin-card mb-4">
             <div class="admin-card-header">
@@ -550,6 +604,7 @@ require_once __DIR__ . '/includes/header.php';
                 </form>
             </div>
         </div>
+        <?php endif; ?>
 
         <!-- Tab 1: Stacking Project Cards Table -->
         <div class="admin-card">
@@ -562,16 +617,19 @@ require_once __DIR__ . '/includes/header.php';
                             <th>Category</th>
                             <th>Status</th>
                             <th>Color Theme</th>
-                            <th style="width: 130px;" class="text-end">Manage</th>
+                            <th>Visibility</th>
+                            <th style="width: 100px;" class="text-end">Manage</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php if (empty($projects)): ?>
                             <tr>
-                                <td colspan="6" class="text-center py-4 text-muted">No projects found. Click "Add New Project" to add one.</td>
+                                <td colspan="7" class="text-center py-4 text-muted">No projects found. Click "Add New Project" to add one.</td>
                             </tr>
                         <?php else: ?>
-                            <?php foreach ($projects as $p): ?>
+                            <?php foreach ($projects as $p):
+                                $isActive = (!isset($p['is_active']) || (int)$p['is_active'] === 1);
+                            ?>
                                 <tr>
                                     <td><?= $p['id']; ?></td>
                                     <td>
@@ -594,14 +652,34 @@ require_once __DIR__ . '/includes/header.php';
                                             <small><?= htmlspecialchars($p['color'] ?? '#0284c7'); ?></small>
                                         </div>
                                     </td>
+                                    <td>
+                                        <?= render_admin_status_toggle('projects', $p['id'], $isActive, has_permission('projects', 'edit')); ?>
+                                    </td>
                                     <td class="text-end">
                                         <div class="action-btns">
+                                            <?= render_admin_view_btn([
+                                                'title'    => $p['title'] ?? '',
+                                                'subtitle' => $p['category'] ?? '',
+                                                'badge'    => $isActive ? 'Active' : 'Inactive',
+                                                'badgeCls' => $isActive ? 'bg-success' : 'bg-secondary',
+                                                'fields'   => [
+                                                    ['label' => 'Delivery Status', 'value' => $p['status'] ?? 'Live'],
+                                                    ['label' => 'Color Theme', 'value' => $p['color'] ?? '#0284c7'],
+                                                    ['label' => 'Live URL', 'value' => !empty($p['live_link']) ? $p['live_link'] : '—']
+                                                ],
+                                                'sections' => [
+                                                    ['title' => 'Description', 'text' => $p['desc'] ?? ($p['description'] ?? '')],
+                                                    ['title' => 'Highlights / Checklist', 'list' => $p['checklist'] ?? []],
+                                                    ['title' => 'Tags', 'tags' => $p['tags'] ?? []]
+                                                ],
+                                                'editUrl'   => has_permission('projects', 'edit') ? 'projects?action=edit&id=' . urlencode((string)$p['id']) : '',
+                                                'publicUrl' => '../project'
+                                            ]); ?>
+                                            <?php if (has_permission('projects', 'edit')): ?>
                                             <a href="projects?action=edit&id=<?= $p['id']; ?>" class="btn btn-sm btn-outline-admin" title="Edit">
                                                 <i class="fas fa-edit"></i>
                                             </a>
-                                            <a href="projects?action=delete&id=<?= $p['id']; ?>&csrf=<?= csrf_token(); ?>" class="btn btn-sm btn-outline-danger" title="Delete">
-                                                <i class="fas fa-trash-alt"></i>
-                                            </a>
+                                            <?php endif; ?>
                                         </div>
                                     </td>
                                 </tr>

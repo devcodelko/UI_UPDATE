@@ -5,9 +5,10 @@ require_once __DIR__ . '/includes/db.php';
 $teamMembers = get_data('team');
 $pageHeader = get_page_header('team');
 
-$pageTitle = 'Our Team - Varion Advisors Analytics';
-$pageDesc = 'Meet the leadership, data scientists, cloud architects, and governance advisors behind Varion Advisors Analytics.';
-$pageKeywords = 'Varion Advisors Analytics, Leadership, Executive Team, Data Scientists, Engineers';
+$seoMeta = get_page_seo('team');
+$pageTitle = $seoMeta['meta_title'];
+$pageDesc = $seoMeta['meta_desc'];
+$pageKeywords = $seoMeta['meta_keywords'];
 
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';
@@ -40,7 +41,7 @@ require_once __DIR__ . '/includes/navbar.php';
         <section class="team-section">
             <div class="container">
 
-                <div class="row g-4 mb-80">
+                <div class="row g-4 mb-80 justify-content-center">
                     <?php 
                     $activeTeamMembers = array_values(array_filter($teamMembers, function($m) {
                         return !isset($m['is_active']) || (int)$m['is_active'] === 1;

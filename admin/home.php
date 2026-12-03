@@ -4,7 +4,9 @@ require_once __DIR__ . '/includes/auth.php';
 $home = get_data('home');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_permission('home', 'edit');
     verify_csrf();
+    $oldHome = $home;
 
     // 1. Hero Banner Section
     $typedWordsInput = trim($_POST['hero_typed_words'] ?? '');
@@ -75,10 +77,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $home['blogs_intro']['title'] = trim($_POST['blogs_title'] ?? 'Latest News & Trends');
 
     save_data('home', $home);
+    log_activity('UPDATE', 'home', 'home_data', 'Updated Home page sections', $oldHome, $home);
     set_flash('success', 'Home page sections successfully updated and synced with database!');
     header('Location: home');
     exit;
 }
+
+require_permission('home', 'view');
 
 $pageTitle = 'Home Page Management';
 $currentMenu = 'home';
@@ -339,11 +344,13 @@ $col2Str = implode("\n", (array)($home['why_choose']['checklist_col2'] ?? []));
                 </div>
             </div>
 
+            <?php if (has_permission('home', 'edit')): ?>
             <div class="d-flex justify-content-end mb-5">
                 <button type="submit" class="btn btn-primary-admin px-4 py-2 fs-15px">
                     <i class="fas fa-save me-2"></i> Save All Home Page Sections
                 </button>
             </div>
+            <?php endif; ?>
         </form>
     </div>
 </div>

@@ -3,6 +3,17 @@ require_once __DIR__ . '/includes/auth.php';
 
 $action = $_GET['action'] ?? 'list';
 $id = $_GET['id'] ?? null;
+
+if ($action === 'create') {
+    require_permission('careers', 'create');
+} elseif ($action === 'edit' || $action === 'toggle') {
+    require_permission('careers', 'edit');
+} elseif ($action === 'delete') {
+    require_permission('careers', 'delete');
+} else {
+    require_permission('careers', 'view');
+}
+
 $editItem = null;
 
 if ($id) {
@@ -14,13 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
 
     if (isset($_POST['action_type']) && $_POST['action_type'] === 'save_header') {
+        require_permission('careers', 'edit');
+        $oldHeader = get_page_header('careers');
         $subtitle = trim($_POST['header_subtitle'] ?? 'Careers');
         $title = trim($_POST['header_title'] ?? "We're Looking For Talented People");
+        $newHeader = ['subtitle' => $subtitle, 'title' => $title];
 
-        save_page_header('careers', [
-            'subtitle' => $subtitle,
-            'title' => $title
-        ]);
+        save_page_header('careers', $newHeader);
+        log_activity('UPDATE', 'careers', 'header', 'Updated Careers page header banner', $oldHeader, $newHeader);
 
         set_flash('success', 'Careers page banner header successfully updated!');
         header('Location: careers');
@@ -28,6 +40,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $careerId = !empty($_POST['id']) ? (int)$_POST['id'] : null;
+    if ($careerId) {
+        require_permission('careers', 'edit');
+        $oldItem = get_item('careers', $careerId);
+    } else {
+        require_permission('careers', 'create');
+        $oldItem = null;
+    }
     $title = trim($_POST['title'] ?? '');
     $fullTitle = trim($_POST['full_title'] ?? $title);
     $slug = trim($_POST['slug'] ?? '');
@@ -82,7 +101,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'is_active' => $isActive
     ];
 
-    save_item('careers', $careerData);
+    $savedCareer = save_item('careers', $careerData);
+    $savedId = $savedCareer['id'] ?? $careerId;
+    if ($careerId) {
+        log_activity('UPDATE', 'careers', $savedId, "Updated job opening '{$title}'", $oldItem, $savedCareer);
+    } else {
+        log_activity('CREATE', 'careers', $savedId, "Created job opening '{$title}'", null, $savedCareer);
+    }
     set_flash('success', 'Job opening successfully saved!');
     header('Location: careers');
     exit;
@@ -90,23 +115,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Handle Status Toggle
 if ($action === 'toggle' && $id) {
-    verify_csrf();
-    $item = get_item('careers', $id);
-    if ($item) {
-        $currentStatus = (!isset($item['is_active']) || (int)$item['is_active'] === 1) ? 1 : 0;
-        $item['is_active'] = $currentStatus === 1 ? 0 : 1;
-        save_item('careers', $item);
-        $statusMsg = $item['is_active'] ? 'Job activated (Visible on Frontend)' : 'Job deactivated (Hidden from Frontend)';
-        set_flash('success', $statusMsg);
-    }
-    header('Location: careers');
-    exit;
+    handle_admin_toggle_request('careers', 'careers', $id, 'careers', 'title', 'Job opening');
 }
 
 // Handle Delete
 if ($action === 'delete' && $id) {
+    require_permission('careers', 'delete');
     verify_csrf();
+    $oldItem = get_item('careers', $id);
     delete_item('careers', $id);
+    log_activity('DELETE', 'careers', $id, "Deleted job opening '" . ($oldItem['title'] ?? "#{$id}") . "'", $oldItem, null);
     set_flash('success', 'Job opening deleted successfully.');
     header('Location: careers');
     exit;
@@ -262,6 +280,7 @@ $careersHeader = get_page_header('careers');
     </script>
 
 <?php else: ?>
+    <?php if (has_permission('careers', 'edit')): ?>
     <!-- Page Banner / Header Card -->
     <div class="admin-card mb-4">
         <div class="admin-card-header">
@@ -287,6 +306,7 @@ $careersHeader = get_page_header('careers');
             </form>
         </div>
     </div>
+    <?php endif; ?>
 
     <!-- Listing View -->
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -294,9 +314,11 @@ $careersHeader = get_page_header('careers');
             <h2 class="h4 fw-bold mb-1">Careers &amp; Job Postings</h2>
             <p class="text-muted mb-0">Manage all open career vacancies, toggle frontend visibility, and manage details.</p>
         </div>
+        <?php if (has_permission('careers', 'create')): ?>
         <a href="careers?action=create" class="btn btn-admin-primary">
             <i class="fas fa-plus me-1"></i> Post New Job
         </a>
+        <?php endif; ?>
     </div>
 
     <div class="admin-card">
@@ -324,7 +346,6 @@ $careersHeader = get_page_header('careers');
                             <tr>
                                 <td>
                                     <div class="fw-bold text-dark"><?= htmlspecialchars($c['title'] ?? ''); ?></div>
-                                    <small class="text-muted">Slug: <?= htmlspecialchars($c['slug'] ?? ''); ?></small>
                                 </td>
                                 <td>
                                     <span class="badge bg-light text-dark border"><?= htmlspecialchars($c['department'] ?? 'General'); ?></span>
@@ -335,26 +356,37 @@ $careersHeader = get_page_header('careers');
                                 <td><strong class="color-orange4 fs-13px"><?= htmlspecialchars($c['salary'] ?? 'Competitive'); ?></strong></td>
                                 <td>
                                     <?php $isActive = (!isset($c['is_active']) || (int)$c['is_active'] === 1); ?>
-                                    <a href="careers?action=toggle&id=<?= $c['id']; ?>&csrf=<?= csrf_token(); ?>" class="text-decoration-none d-inline-flex align-items-center gap-2" title="Click to <?= $isActive ? 'Turn Off (Hide from Frontend)' : 'Turn On (Show on Frontend)'; ?>">
-                                        <div class="form-check form-switch mb-0" style="pointer-events: none;">
-                                            <input class="form-check-input" type="checkbox" role="switch" <?= $isActive ? 'checked' : ''; ?> style="cursor: pointer;">
-                                        </div>
-                                        <span class="badge <?= $isActive ? 'bg-success' : 'bg-secondary'; ?>">
-                                            <?= $isActive ? 'Active' : 'Inactive'; ?>
-                                        </span>
-                                    </a>
+                                    <?= render_admin_status_toggle('careers', $c['id'], $isActive, has_permission('careers', 'edit')); ?>
                                 </td>
                                 <td class="text-end">
                                     <div class="action-btns">
-                                        <a href="../career-details.php?role=<?= urlencode($c['slug']); ?>" target="_blank" class="btn btn-sm btn-outline-info" title="View Job Page">
+                                        <?= render_admin_view_btn([
+                                            'title'    => $c['title'] ?? '',
+                                            'subtitle' => ($c['department'] ?? 'General') . ' • ' . ($c['location'] ?? '—'),
+                                            'badge'    => $isActive ? 'Active' : 'Inactive',
+                                            'badgeCls' => $isActive ? 'bg-success' : 'bg-secondary',
+                                            'fields'   => [
+                                                ['label' => 'Employment Type', 'value' => $c['type'] ?? 'Full Time'],
+                                                ['label' => 'Experience', 'value' => $c['experience'] ?? '—'],
+                                                ['label' => 'Offered CTC', 'value' => $c['salary'] ?? 'Competitive'],
+                                                ['label' => 'Vacancies', 'value' => $c['vacancy'] ?? '01']
+                                            ],
+                                            'sections' => [
+                                                ['title' => 'Role Overview', 'text' => $c['overview'] ?? ''],
+                                                ['title' => 'Responsibilities', 'list' => $c['responsibilities'] ?? []],
+                                                ['title' => 'Requirements', 'list' => $c['requirements'] ?? []]
+                                            ],
+                                            'editUrl'   => has_permission('careers', 'edit') ? 'careers?action=edit&id=' . urlencode((string)$c['id']) : '',
+                                            'publicUrl' => '../career-details.php?role=' . urlencode((string)($c['slug'] ?? ''))
+                                        ]); ?>
+                                        <a href="../career-details.php?role=<?= urlencode($c['slug']); ?>" target="_blank" class="btn btn-sm btn-outline-secondary" title="Open Job Page">
                                             <i class="fas fa-external-link-alt"></i>
                                         </a>
+                                        <?php if (has_permission('careers', 'edit')): ?>
                                         <a href="careers?action=edit&id=<?= $c['id']; ?>" class="btn btn-sm btn-outline-admin" title="Edit">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        <a href="careers?action=delete&id=<?= $c['id']; ?>&csrf=<?= csrf_token(); ?>" class="btn btn-sm btn-outline-danger" title="Delete">
-                                            <i class="fas fa-trash-alt"></i>
-                                        </a>
+                                        <?php endif; ?>
                                     </div>
                                 </td>
                             </tr>

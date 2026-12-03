@@ -2,13 +2,16 @@
 $currentPage = 'blog-details';
 
 require_once __DIR__ . '/includes/db.php';
-$blogs = get_data('blogs');
+$blogs = filter_active_items(get_data('blogs'));
 
 $slug = $_GET['slug'] ?? ($_GET['id'] ?? '');
 $currentBlog = null;
 
 if (!empty($slug)) {
     $currentBlog = get_item('blogs', $slug);
+    if ($currentBlog && isset($currentBlog['is_active']) && (int)$currentBlog['is_active'] === 0) {
+        $currentBlog = null;
+    }
 }
 
 // Fallback to first article if not found or specified
@@ -16,9 +19,17 @@ if (!$currentBlog && !empty($blogs)) {
     $currentBlog = $blogs[0];
 }
 
-$pageTitle = ($currentBlog['title'] ?? 'Insight Article') . ' - Varion Advisors Analytics';
-$pageDesc = $currentBlog['excerpt'] ?? 'In-depth analysis and technical perspective from Varion Advisors Analytics.';
-$pageKeywords = 'Varion Advisors Analytics Blog, ' . ($currentBlog['category'] ?? '') . ', ' . ($currentBlog['title'] ?? '');
+$blogTagsStr = !empty($currentBlog['tags']) && is_array($currentBlog['tags']) ? implode(', ', $currentBlog['tags']) : '';
+$seoMeta = get_page_seo('blog-details', [
+    '{title}' => $currentBlog['title'] ?? 'Insight Article',
+    '{excerpt}' => !empty($currentBlog['excerpt']) ? $currentBlog['excerpt'] : 'In-depth analysis and technical perspective from Varion Advisors Analytics.',
+    '{category}' => $currentBlog['category_label'] ?? ($currentBlog['category'] ?? ''),
+    '{tags}' => $blogTagsStr,
+    '{author}' => $currentBlog['author'] ?? 'Varion Advisors'
+]);
+$pageTitle = $seoMeta['meta_title'];
+$pageDesc = $seoMeta['meta_desc'];
+$pageKeywords = $seoMeta['meta_keywords'];
 
 // Calculate Prev & Next Posts
 $currentIdx = 0;

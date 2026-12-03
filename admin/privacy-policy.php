@@ -4,13 +4,16 @@ require_once __DIR__ . '/includes/auth.php';
 $policy = get_data('privacy_policy');
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    require_permission('privacy_policy', 'edit');
     verify_csrf();
+    $oldPolicy = $policy;
 
     $policy['title'] = trim($_POST['title'] ?? 'Privacy Policy');
     $policy['subtitle'] = trim($_POST['subtitle'] ?? 'Legal & Compliance');
     $policy['last_updated'] = trim($_POST['last_updated'] ?? 'Jan 1, 2023');
     $policy['meta_title'] = trim($_POST['meta_title'] ?? 'Privacy Policy | Varion Advisors Analytics');
     $policy['meta_description'] = trim($_POST['meta_description'] ?? '');
+    $policy['meta_keywords'] = trim($_POST['meta_keywords'] ?? 'Privacy Policy, Varion Advisors Analytics, Data Privacy, User Terms, Data Security, IT Consulting Privacy');
 
     $policy['company_name'] = trim($_POST['company_name'] ?? 'Varion Advisors Analytics Pvt Ltd');
     $policy['contact_address'] = trim($_POST['contact_address'] ?? '7th Floor, Summit Building, Vibhuti Khand, Gomti Nagar, Lucknow-226010');
@@ -20,10 +23,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $policy['content'] = $_POST['content'] ?? '';
 
     save_data('privacy_policy', $policy);
+    save_page_seo('privacy-policy', [
+        'page_name' => 'Privacy Policy (privacy-policy)',
+        'meta_title' => $policy['meta_title'],
+        'meta_desc' => $policy['meta_description'],
+        'meta_keywords' => $policy['meta_keywords']
+    ]);
+    log_activity('UPDATE', 'privacy_policy', 'privacy_policy_data', 'Updated Privacy Policy page content & metadata', $oldPolicy, $policy);
     set_flash('success', 'Privacy Policy content successfully updated!');
     header('Location: privacy-policy');
     exit;
 }
+
+require_permission('privacy_policy', 'view');
 
 $pageTitle = 'Privacy Policy Management';
 $currentMenu = 'privacy-policy';
@@ -73,6 +85,10 @@ require_once __DIR__ . '/includes/header.php';
                         <div class="col-md-6">
                             <label class="form-label">Meta Search Description</label>
                             <input type="text" name="meta_description" class="form-control" value="<?= htmlspecialchars($policy['meta_description'] ?? ''); ?>" placeholder="Brief summary for search engines...">
+                        </div>
+                        <div class="col-12 mt-2">
+                            <label class="form-label">Meta Keywords</label>
+                            <input type="text" name="meta_keywords" class="form-control" value="<?= htmlspecialchars($policy['meta_keywords'] ?? 'Privacy Policy, Varion Advisors Analytics, Data Privacy, User Terms, Data Security, IT Consulting Privacy'); ?>" placeholder="Comma-separated SEO keywords...">
                         </div>
                     </div>
                 </div>
@@ -125,12 +141,14 @@ require_once __DIR__ . '/includes/header.php';
             </div>
 
             <!-- Submit Button Bar -->
+            <?php if (has_permission('privacy_policy', 'edit')): ?>
             <div class="d-flex justify-content-end gap-2 pb-5">
                 <a href="index" class="btn btn-outline-admin">Cancel</a>
                 <button type="submit" class="btn btn-admin-primary px-4">
                     <i class="fas fa-save me-1"></i> Save Privacy Policy
                 </button>
             </div>
+            <?php endif; ?>
         </form>
     </div>
 </div>

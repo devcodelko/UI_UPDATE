@@ -16,4 +16,10 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}\.php -f
     RewriteRule ^(.*?)/?$ $1.php [L,QSA]
+
+    # 4. Dynamic Custom Pages fallback (if not matching existing file, dir, or .php file)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.php !-f
+    RewriteRule ^([A-Za-z0-9\-_]+)/?$ page.php?slug=$1 [L,QSA]
 </IfModule>

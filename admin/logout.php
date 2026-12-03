@@ -8,6 +8,17 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once dirname(__DIR__) . '/includes/db.php';
 
+if (!empty($_SESSION['admin_logged_in'])) {
+    log_activity(
+        'LOGOUT',
+        'auth',
+        $_SESSION['admin_user_id'] ?? null,
+        "User '" . ($_SESSION['admin_user'] ?? 'admin') . "' logged out of Admin Panel",
+        null,
+        ['username' => $_SESSION['admin_user'] ?? 'admin', 'role' => $_SESSION['admin_role'] ?? 'super_admin']
+    );
+}
+
 $_SESSION = [];
 if (ini_get("session.use_cookies")) {
     $params = session_get_cookie_params();

@@ -38,15 +38,15 @@
         "about_intro": {
             "subtitle": "Unlocking the Power of",
             "title": "Technology for Businesses",
-            "desc": "VAA innovative solutions unleash the potential of technology to drive your business forward, empowering you to achieve your goals with ease.",
+            "desc": "VAA innovative solutions unleash the potential of technology to drive your business forward, empowering you to achieve your goals with ease.\r\n<br><span style=\"font-size: 16px;\">There is nothing that can stop you from achieving what you want, except yourself. If you devote yourself to it you will achieve your goal.</span>",
             "img1": "assets/img/ab1.jpg",
             "img2": "assets/img/ab2.jpg",
-            "card1_tag": "Ai Solution",
-            "card1_title": "Design Tools",
-            "card1_desc": "Creating title for an AI-powered.",
-            "card2_tag": "Ai Solution",
-            "card2_title": "Consulting",
-            "card2_desc": "Creating title for an AI-powered."
+            "card1_tag": "Our goal",
+            "card1_title": "Smart solutions for complex problems",
+            "card1_desc": "Simplifying challenges through innovative technology and intelligent solutions.",
+            "card2_tag": "Our vision",
+            "card2_title": "Innovation that drives progress",
+            "card2_desc": "Transforming ideas into impactful solutions for a smarter future."
         },
         "services_intro": {
             "subtitle": "Transform your business with VAA",
@@ -85,35 +85,63 @@
     "about_data": {
         "hero": {
             "subtitle": "About Us",
-            "title": "Empowering Business Transformation Across The Globe",
-            "desc": "Varion Consulting was established with a singular objective: to deliver clear, transformative consulting and deep technical execution that helps modern enterprises thrive."
+            "title": "Empowering Business Transformation Across The Globe"
         },
         "story": {
-            "badge": "Our Story",
             "title": "Navigating Complex Digital Horizons with Clarity",
-            "p1": "Founded by senior technology leaders and enterprise strategists, Varion Advisors has grown into a trusted consulting and engineering partner for forward-thinking organizations across India and globally.",
-            "p2": "We specialize in unravelling legacy bottlenecks, designing modern cloud infrastructures, and weaponizing data analytics to drive measurable business transformation."
+            "p1": "Founded by senior technology leaders and enterprise strategists, Varion Advisors has grown into a trusted consulting and engineering partner for forward-thinking organizations across India and globally."
         },
-        "mission_vision": {
-            "mission_title": "Our Mission",
-            "mission_desc": "To deliver clear, robust, and future-ready technology solutions that solve real-world problems and create lasting enterprise value.",
-            "vision_title": "Our Vision",
-            "vision_desc": "To be the premier digital consulting powerhouse recognized for integrity, architectural excellence, and transformative client impact."
-        },
-        "pillars": [
+        "counters": [
             {
-                "title": "Customer-Centric",
-                "desc": "Your strategic priorities are our direct implementation compass."
+                "number": "5257",
+                "label": "Lines of code",
+                "icon": "fal fa-code"
             },
             {
-                "title": "Deep Domain Mastery",
-                "desc": "Seasoned architects and analysts with decades of hands-on expertise."
+                "number": "865",
+                "label": "Project Delivered",
+                "icon": "fal fa-rocket"
             },
             {
-                "title": "Transparent Governance",
-                "desc": "No black boxes. Clear reporting, milestone tracking, and measurable KPIs."
+                "number": "127",
+                "label": "Satisfied clients",
+                "icon": "fal fa-users"
+            },
+            {
+                "number": "16",
+                "label": "Awards won",
+                "icon": "fal fa-trophy"
             }
-        ]
+        ],
+        "tags": [
+            "Data Source",
+            "Streamlined process",
+            "Data Consolidation",
+            "Realtime recommendation",
+            "Enterprise-wide visibility",
+            "Automation",
+            "Improved performance",
+            "Increased revenue",
+            "AI Generated",
+            "Ai Referral"
+        ],
+        "solutions": {
+            "image": "assets/img/solution-security-data.jpg",
+            "items": [
+                {
+                    "title": "Data Bank and Management",
+                    "desc": "To conserve data with a paramount level of integrity and protection, our framework provides a robust platform by administering a consolidated storage solution for vastly contrasting and varied data. A place where information can be stored and retrieved."
+                },
+                {
+                    "title": "Cyber Security & IT Risk Assessment",
+                    "desc": "With the growing importance of big data analytics and the profound usage of data intelligence by various businesses to leverage decision-making processes, it is of utmost relevance that data protection be carried out under an established cyber security ecosystem."
+                },
+                {
+                    "title": "Software Development",
+                    "desc": "At Varion Advisors Analytics (VAA), we strive to engineer cutting-edge enterprise platforms, data analytics solutions, and human-centric digital experiences that scale reliably."
+                }
+            ]
+        }
     },
     "projects_page_data": {
         "hero": {
@@ -144,5 +172,54 @@
     "phone_lucknow": "+91 92364 54882",
     "phone_lucknow_raw": "+919236454882",
     "phone_mumbai": "+91 92364 54882",
-    "phone_mumbai_raw": "+919236454882"
+    "phone_mumbai_raw": "+919236454882",
+    "privacy_policy_data": {
+        "title": "Privacy Policy",
+        "subtitle": "Legal & Compliance",
+        "last_updated": "Jan 1, 2023",
+        "meta_title": "Privacy Policy | Varion Advisors Analytics",
+        "meta_description": "At Varion Advisors Analytics Pvt Ltd, we are committed to protecting the privacy and confidentiality of the personal information of our website visitors and users.",
+        "company_name": "Varion Advisors Analytics Pvt Ltd",
+        "contact_address": "7th Floor, Summit Building, Vibhuti Khand, Gomti Nagar, Lucknow-226010",
+        "contact_email": "info@varionadvisors.com",
+        "contact_phone": "+91 92364 54882",
+        "content": "<p>At <strong>Varion Advisors Analytics Pvt Ltd</strong>, we are committed to protecting the privacy and confidentiality of the personal information of our website visitors and users. This Privacy Policy outlines how we collect, use, and protect your personal information when you visit our website or use our services. By accessing our website or using our services, you agree to the terms and conditions of this Privacy Policy.</p>\n\n<h4>1. Information We Collect</h4>\n<p><strong>1.1 Personal Information:</strong><br>We may collect personally identifiable information (such as your name, email address, contact number) only if you voluntarily provide it to us through our website or other communication channels.</p>\n<p><strong>1.2 Usage Data:</strong><br>We may also collect non-personal information automatically when you interact with our website, such as your IP address, browser type, operating system, and other technical details. This information is collected to improve our website's functionality and optimize the user experience.</p>\n\n<h4>2. Use of Information</h4>\n<p><strong>2.1 Personal Information:</strong> We may use the personal information you provide to us for the following purposes:</p>\n<ul>\n<li>Responding to your inquiries and providing customer support.</li>\n<li>Sending you important notices, updates, and promotional materials.</li>\n<li>Conducting surveys, research, and analysis to improve our services.</li>\n<li>Personalizing your experience and providing tailored content.</li>\n<li>Administering and managing our website, including troubleshooting and data analysis.</li>\n</ul>\n<p><strong>2.2 Usage Data:</strong> We may use the non-personal information we collect for various purposes, including but not limited to:</p>\n<ul>\n<li>Analyzing trends and user behavior to improve our website and services.</li>\n<li>Monitoring and protecting the security and integrity of our website.</li>\n<li>Aggregating and anonymizing data for statistical and research purposes.</li>\n</ul>\n\n<h4>3. Data Sharing and Disclosure</h4>\n<p><strong>3.1 Service Providers:</strong><br>We may share your personal information with trusted third-party service providers who assist us in operating our website and delivering our services. These service providers are bound by confidentiality obligations and are not permitted to use your personal information for any other purpose.</p>\n<p><strong>3.2 Legal Compliance:</strong><br>We may disclose your personal information if required to do so by law or in response to valid legal requests, such as subpoenas, court orders, or government regulations.</p>\n<p><strong>3.3 Business Transfers:</strong><br>In the event of a merger, acquisition, or sale of all or a portion of our assets, your personal information may be transferred as part of the transaction. We will notify you via email or a prominent notice on our website of any such change in ownership or control of your personal information.</p>\n\n<h4>4. Data Security</h4>\n<p>We take reasonable measures to protect your personal information from unauthorized access, disclosure, alteration, and destruction. However, please note that no method of transmission over the internet or electronic storage is 100% secure. Therefore, we cannot guarantee absolute security of your personal information.</p>\n\n<h4>5. Third-Party Links</h4>\n<p>Our website may contain links to third-party websites or services. This Privacy Policy does not apply to those third-party websites or services, and we are not responsible for their privacy practices. We encourage you to review the privacy policies of those third parties before providing any personal information.</p>\n\n<h4>6. Changes to this Privacy Policy</h4>\n<p>We reserve the right to update or modify this Privacy Policy at any time. Any changes will be effective immediately upon posting the revised Privacy Policy on our website. We encourage you to review this Privacy Policy periodically to stay informed about how we collect, use, and protect your personal information.</p>\n\n<h4>7. Contact Us</h4>\n<p>If you have any questions, concerns, or requests regarding this Privacy Policy or our privacy practices, please contact us at:</p>\n<div class=\"privacy-contact-card p-4 rounded-3 mt-3 bg-light border\">\n<p class=\"mb-2\"><strong class=\"text-dark\">Company:</strong> Varion Advisors Analytics Pvt Ltd</p>\n<p class=\"mb-2\"><strong class=\"text-dark\">Address:</strong> 7th Floor, Summit Building, Vibhuti Khand, Gomti Nagar, Lucknow-226010</p>\n<p class=\"mb-0\"><strong class=\"text-dark\">Email:</strong> <a href=\"mailto:info@varionadvisors.com\" class=\"color-orange4 fw-bold\">info@varionadvisors.com</a></p>\n</div>"
+    },
+    "page_headers_data": {
+        "services": {
+            "subtitle": "Our Core Services",
+            "title": "Results-Driven Technology Services",
+            "desc": "VAA cutting-edge technology services are designed to help your business achieve its goals by delivering innovative solutions tailored to your unique needs."
+        },
+        "projects": {
+            "subtitle": "Project Portfolio",
+            "title": "Results-Driven Projects & Case Studies",
+            "desc": ""
+        },
+        "team": {
+            "subtitle": "Our Leadership & Experts",
+            "title": "Meet The Minds Driving Innovation",
+            "desc": ""
+        },
+        "blog": {
+            "subtitle": "Varion Blogs & Insights",
+            "title": "Explore Technology, AI & Business Insights",
+            "desc": ""
+        },
+        "careers": {
+            "subtitle": "Careers",
+            "title": "We're Looking For Talented People",
+            "desc": ""
+        },
+        "contact": {
+            "subtitle": "contact us",
+            "title": "Let’s Start Working Together. Get in Touch",
+            "desc": ""
+        },
+        "about": {
+            "subtitle": "About Us",
+            "title": "Empowering Business Transformation Across The Globe"
+        }
+    },
+    "notifications_data": []
 }

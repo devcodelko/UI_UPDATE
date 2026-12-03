@@ -4,7 +4,9 @@ require_once __DIR__ . '/includes/auth.php';
 $about = get_data('about');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_permission('about', 'edit');
     verify_csrf();
+    $oldAbout = $about;
 
     // 1. Banner
     $about['hero']['subtitle'] = trim($_POST['hero_subtitle'] ?? 'About Us');
@@ -68,10 +70,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     unset($about['pillars']);
 
     save_data('about', $about);
+    log_activity('UPDATE', 'about', 'about_data', 'Updated About Us page sections', $oldAbout, $about);
     set_flash('success', 'About Us page content successfully updated!');
     header('Location: about');
     exit;
 }
+
+require_permission('about', 'view');
 
 $pageTitle = 'About Us Page Management';
 $currentMenu = 'about';
@@ -244,11 +249,13 @@ $solItems = !empty($about['solutions']['items']) ? $about['solutions']['items'] 
                 </div>
             </div>
 
+            <?php if (has_permission('about', 'edit')): ?>
             <div class="d-flex justify-content-end mb-5">
                 <button type="submit" class="btn btn-primary-admin px-4 py-2 fs-15px">
                     <i class="fas fa-save me-2"></i> Save About Us Page
                 </button>
             </div>
+            <?php endif; ?>
         </form>
     </div>
 </div>

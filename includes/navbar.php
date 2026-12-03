@@ -38,30 +38,33 @@ $siteEmail = $settings['email'] ?? 'info@varionadvisors.com';
                     </button>
                 </div>
                 <ul class="navbar-nav m-auto mb-2 mb-lg-0">
+                    <?php
+                    $dynamicHeaderMenu = function_exists('get_header_menu_items') ? get_header_menu_items(true) : [];
+                    foreach ($dynamicHeaderMenu as $menuItem):
+                        $mType = $menuItem['link_type'] ?? 'custom';
+                        $mPageKey = $menuItem['page_key'] ?? '';
+                        $mUrl = $menuItem['url'] ?? './';
+                        $mLabel = $menuItem['label'] ?? '';
+                        $isMenuCurrent = false;
+                        if ($mType === 'system') {
+                            if ($mPageKey === 'home') {
+                                $isMenuCurrent = ($currentPage === 'home');
+                            } elseif ($mPageKey === 'blog') {
+                                $isMenuCurrent = ($currentPage === 'blog' || $currentPage === 'blog-details');
+                            } elseif ($mPageKey === 'careers') {
+                                $isMenuCurrent = ($currentPage === 'careers' || $currentPage === 'career-details');
+                            } else {
+                                $isMenuCurrent = ($currentPage === $mPageKey);
+                            }
+                        } elseif ($mType === 'page') {
+                            $isMenuCurrent = ($currentPage === 'custom-' . $mUrl);
+                        }
+                        $targetAttr = !empty($menuItem['open_new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '';
+                    ?>
                     <li class="nav-item">
-                        <a class="nav-link <?= ($currentPage === 'home') ? 'active' : ''; ?>" href="./">Home</a>
+                        <a class="nav-link <?= $isMenuCurrent ? 'active' : ''; ?>" href="<?= htmlspecialchars($mUrl); ?>"<?= $targetAttr; ?>><?= htmlspecialchars($mLabel); ?></a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= ($currentPage === 'about') ? 'active' : ''; ?>" href="about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= ($currentPage === 'services') ? 'active' : ''; ?>" href="services">Service</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= ($currentPage === 'projects') ? 'active' : ''; ?>" href="project">Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= ($currentPage === 'team') ? 'active' : ''; ?>" href="team">Team</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= ($currentPage === 'blog' || $currentPage === 'blog-details') ? 'active' : ''; ?>" href="blog">Blog</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= ($currentPage === 'careers' || $currentPage === 'career-details') ? 'active' : ''; ?>" href="careers">Careers</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= ($currentPage === 'contact') ? 'active' : ''; ?>" href="contact">Contact Us</a>
-                    </li>
+                    <?php endforeach; ?>
                 </ul>
                 <div class="nav-side">
                     <?php

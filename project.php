@@ -2,7 +2,7 @@
 $currentPage = 'projects';
 
 require_once __DIR__ . '/includes/db.php';
-$projects = get_data('projects');
+$projects = filter_active_items(get_data('projects'));
 $projectPage = get_data('projects_page');
 
 // Fallback defaults if not set
@@ -44,9 +44,10 @@ $authorRole = $projectPage['review']['author_role'] ?? 'Technology Lead';
 $showShare = !empty($projectPage['review']['show_share']);
 $screenshots = !empty($projectPage['screenshots']) ? $projectPage['screenshots'] : [];
 
-$pageTitle = 'Varion Consulting | Projects';
-$pageDesc = 'Explore Varion Advisors Analytics showcase projects, enterprise platforms, and digital solutions.';
-$pageKeywords = 'Varion Advisors Analytics, Projects, Web Applications, Mobile Applications, Portfolio, CRM Solutions';
+$seoMeta = get_page_seo('projects');
+$pageTitle = $seoMeta['meta_title'];
+$pageDesc = $seoMeta['meta_desc'];
+$pageKeywords = $seoMeta['meta_keywords'];
 
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';

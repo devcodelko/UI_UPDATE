@@ -3,13 +3,14 @@ $currentPage = 'home';
 
 require_once __DIR__ . '/includes/db.php';
 $home = get_data('home');
-$services = get_data('services');
-$testimonials = get_data('testimonials');
-$blogs = get_data('blogs');
+$services = filter_active_items(get_data('services'));
+$testimonials = filter_active_items(get_data('testimonials'));
+$blogs = filter_active_items(get_data('blogs'));
 
-$pageTitle = 'Varion Consulting | Clarity • Alignment • Transformation | AI & Digital Solutions';
-$pageDesc = 'Varion Consulting drives enterprise growth through cutting-edge AI, machine learning, cloud infrastructure, cybersecurity, and strategic digital transformation solutions.';
-$pageKeywords = 'Varion Consulting, Varion Advisors, Artificial Intelligence, Machine Learning, Cloud Computing, Cyber Security, Software Development, Data Analytics, Digital Transformation, IT Consulting India';
+$seoMeta = get_page_seo('home');
+$pageTitle = $seoMeta['meta_title'];
+$pageDesc = $seoMeta['meta_desc'];
+$pageKeywords = $seoMeta['meta_keywords'];
 
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';

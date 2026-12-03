@@ -4,10 +4,19 @@ require_once __DIR__ . '/includes/auth.php';
 $action = $_GET['action'] ?? 'list';
 $id = $_GET['id'] ?? null;
 
+if ($action === 'delete') {
+    require_permission('messages', 'delete');
+} else {
+    require_permission('messages', 'view');
+}
+
 // Handle Delete
 if ($action === 'delete' && $id) {
+    require_permission('messages', 'delete');
     verify_csrf();
+    $oldMsg = get_item('messages', $id);
     delete_item('messages', $id);
+    log_activity('DELETE', 'messages', $id, "Deleted contact inquiry from '" . ($oldMsg['name'] ?? "#{$id}") . "'", $oldMsg, null);
     set_flash('success', 'Contact message has been removed.');
     header('Location: messages');
     exit;
@@ -33,20 +42,30 @@ $messages = get_data('messages');
 
 <div class="admin-card">
     <div class="table-responsive">
-        <table class="table admin-table align-middle">
+        <table class="table admin-table align-middle" id="messagesAdminTable" data-sortable-table="1">
             <thead>
                 <tr>
-                    <th style="width: 130px;">Date &amp; Time</th>
-                    <th style="min-width: 220px;">Sender</th>
-                    <th style="min-width: 200px;">Contact Info</th>
-                    <th style="width: 170px;">Subject</th>
-                    <th style="min-width: 250px;">Message Excerpt</th>
+                    <th style="width: 145px;" class="sortable-th" data-sort-col="0" data-sort-type="number" data-sort-dir="desc">
+                        Date &amp; Time <i class="fas fa-sort-down ms-1 sort-icon text-primary"></i>
+                    </th>
+                    <th style="min-width: 220px;" class="sortable-th" data-sort-col="1" data-sort-type="text">
+                        Sender <i class="fas fa-sort ms-1 sort-icon text-muted opacity-50"></i>
+                    </th>
+                    <th style="min-width: 200px;" class="sortable-th" data-sort-col="2" data-sort-type="text">
+                        Contact Info <i class="fas fa-sort ms-1 sort-icon text-muted opacity-50"></i>
+                    </th>
+                    <th style="width: 170px;" class="sortable-th" data-sort-col="3" data-sort-type="text">
+                        Subject <i class="fas fa-sort ms-1 sort-icon text-muted opacity-50"></i>
+                    </th>
+                    <th style="min-width: 250px;" class="sortable-th" data-sort-col="4" data-sort-type="text">
+                        Message Excerpt <i class="fas fa-sort ms-1 sort-icon text-muted opacity-50"></i>
+                    </th>
                     <th style="width: 100px;" class="text-end">Actions</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (empty($messages)): ?>
-                    <tr>
+                    <tr class="empty-row">
                         <td colspan="6" class="text-center py-5 text-muted">
                             <i class="fas fa-inbox fa-3x mb-3 text-secondary d-block opacity-50"></i>
                             <div class="fw-semibold fs-15px">No contact inquiries received yet.</div>
@@ -58,6 +77,7 @@ $messages = get_data('messages');
                         $rawDate = $msg['date'] ?? '';
                         $formattedDate = !empty($rawDate) ? date('d M Y', strtotime($rawDate)) : date('d M Y');
                         $formattedTime = !empty($rawDate) ? date('h:i A', strtotime($rawDate)) : '';
+                        $dateTs = !empty($rawDate) ? (strtotime($rawDate) ?: (int)($msg['id'] ?? 0)) : (int)($msg['id'] ?? 0);
                         $initials = '';
                         $nameParts = explode(' ', trim($msg['name'] ?? 'User'));
                         foreach ($nameParts as $np) {
@@ -68,7 +88,7 @@ $messages = get_data('messages');
                     ?>
                         <tr>
                             <!-- Date & Time -->
-                            <td class="text-nowrap">
+                            <td class="text-nowrap" data-sort="<?= (int)$dateTs; ?>">
                                 <div class="fw-semibold text-dark fs-13px"><?= htmlspecialchars($formattedDate); ?></div>
                                 <?php if (!empty($formattedTime)): ?>
                                     <small class="text-muted fs-11px"><i class="far fa-clock me-1"></i><?= htmlspecialchars($formattedTime); ?></small>
@@ -76,7 +96,7 @@ $messages = get_data('messages');
                             </td>
 
                             <!-- Sender -->
-                            <td>
+                            <td data-sort="<?= htmlspecialchars(mb_strtolower(trim((string)($msg['name'] ?? 'Anonymous')))); ?>">
                                 <div class="d-flex align-items-center">
                                     <div class="rounded-circle me-3 flex-shrink-0 fw-bold d-flex align-items-center justify-content-center shadow-xs" 
                                          style="width: 38px; height: 38px; font-size: 13px; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #b45309; border: 1px solid #fcd34d;">
@@ -89,7 +109,7 @@ $messages = get_data('messages');
                             </td>
 
                             <!-- Contact Info -->
-                            <td>
+                            <td data-sort="<?= htmlspecialchars(mb_strtolower(trim((string)($msg['email'] ?? ($msg['phone'] ?? ''))))); ?>">
                                 <div class="mb-1 text-truncate" style="max-width: 200px;">
                                     <a href="mailto:<?= htmlspecialchars($msg['email'] ?? ''); ?>" class="text-dark text-decoration-none fs-13px fw-500 hover-primary" title="<?= htmlspecialchars($msg['email'] ?? ''); ?>">
                                         <i class="fas fa-envelope text-muted me-1 fs-12px"></i><?= htmlspecialchars($msg['email'] ?? '—'); ?>
@@ -107,14 +127,14 @@ $messages = get_data('messages');
                             </td>
 
                             <!-- Subject Badge -->
-                            <td>
+                            <td data-sort="<?= htmlspecialchars(mb_strtolower(trim((string)($msg['subject'] ?? 'General Inquiry')))); ?>">
                                 <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-semibold fs-12px text-wrap lh-base">
                                     <?= htmlspecialchars($msg['subject'] ?? 'General Inquiry'); ?>
                                 </span>
                             </td>
 
                             <!-- Message Excerpt -->
-                            <td>
+                            <td data-sort="<?= htmlspecialchars(mb_strtolower(trim((string)($msg['message'] ?? '')))); ?>">
                                 <div class="text-muted fs-13px text-truncate" style="max-width: 280px;" title="<?= htmlspecialchars($msg['message'] ?? ''); ?>">
                                     <?= htmlspecialchars(mb_strimwidth($msg['message'] ?? '', 0, 50, '...')); ?>
                                     <button type="button" class="btn btn-link btn-sm p-0 ms-1 text-primary text-decoration-none fw-semibold fs-12px" 
@@ -132,12 +152,14 @@ $messages = get_data('messages');
                                             data-bs-toggle="modal" data-bs-target="#msgModal<?= $msg['id']; ?>">
                                         <i class="fas fa-eye"></i>
                                     </button>
+                                    <?php if (has_permission('messages', 'delete')): ?>
                                     <a href="messages?action=delete&id=<?= $msg['id']; ?>&csrf=<?= csrf_token(); ?>" 
                                        class="btn btn-sm btn-outline-danger" 
                                        title="Delete Message" 
                                        onclick="return confirm('Are you sure you want to delete this message?');">
                                         <i class="fas fa-trash-alt"></i>
                                     </a>
+                                    <?php endif; ?>
                                 </div>
                             </td>
                         </tr>

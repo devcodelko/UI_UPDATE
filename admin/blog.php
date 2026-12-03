@@ -3,6 +3,17 @@ require_once __DIR__ . '/includes/auth.php';
 
 $action = $_GET['action'] ?? 'list';
 $id = $_GET['id'] ?? null;
+
+if ($action === 'create') {
+    require_permission('blog', 'create');
+} elseif ($action === 'edit' || $action === 'toggle') {
+    require_permission('blog', 'edit');
+} elseif ($action === 'delete') {
+    require_permission('blog', 'delete');
+} else {
+    require_permission('blog', 'view');
+}
+
 $editItem = null;
 
 if ($id) {
@@ -24,13 +35,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
 
     if (isset($_POST['action_type']) && $_POST['action_type'] === 'save_header') {
+        require_permission('blog', 'edit');
+        $oldHeader = get_page_header('blog');
         $subtitle = trim($_POST['header_subtitle'] ?? 'Varion Blogs & Insights');
         $title = trim($_POST['header_title'] ?? 'Explore Technology, AI & Business Insights');
+        $newHeader = ['subtitle' => $subtitle, 'title' => $title];
 
-        save_page_header('blog', [
-            'subtitle' => $subtitle,
-            'title' => $title
-        ]);
+        save_page_header('blog', $newHeader);
+        log_activity('UPDATE', 'blog', 'header', 'Updated Blog page header banner', $oldHeader, $newHeader);
 
         set_flash('success', 'Blog page banner header successfully updated!');
         header('Location: blog');
@@ -38,6 +50,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $blogId = !empty($_POST['id']) ? (int)$_POST['id'] : null;
+    if ($blogId) {
+        require_permission('blog', 'edit');
+        $oldBlog = get_item('blogs', $blogId);
+    } else {
+        require_permission('blog', 'create');
+        $oldBlog = null;
+    }
     $title = trim($_POST['title'] ?? '');
     $slug = trim($_POST['slug'] ?? '');
     if (empty($slug)) {
@@ -80,19 +99,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'image' => $image,
         'excerpt' => $excerpt,
         'content' => $content,
-        'tags' => $tags
+        'tags' => $tags,
+        'is_active' => $oldBlog ? (int)($oldBlog['is_active'] ?? 1) : 1
     ];
 
-    save_item('blogs', $blogData);
+    $savedBlog = save_item('blogs', $blogData);
+    $savedId = $savedBlog['id'] ?? $blogId;
+    if ($blogId) {
+        log_activity('UPDATE', 'blog', $savedId, "Updated blog article '{$title}'", $oldBlog, $savedBlog);
+    } else {
+        log_activity('CREATE', 'blog', $savedId, "Published blog article '{$title}'", null, $savedBlog);
+    }
     set_flash('success', 'Blog article successfully published/updated!');
     header('Location: blog');
     exit;
 }
 
+// Handle Toggle Active/Inactive
+if ($action === 'toggle' && $id) {
+    handle_admin_toggle_request('blogs', 'blog', $id, 'blog', 'title', 'Article');
+}
+
 // Handle Delete
 if ($action === 'delete' && $id) {
+    require_permission('blog', 'delete');
     verify_csrf();
+    $oldBlog = get_item('blogs', $id);
     delete_item('blogs', $id);
+    log_activity('DELETE', 'blog', $id, "Deleted blog article '" . ($oldBlog['title'] ?? "#{$id}") . "'", $oldBlog, null);
     set_flash('success', 'Blog article deleted successfully.');
     header('Location: blog');
     exit;
@@ -108,14 +142,42 @@ $blogHeader = get_page_header('blog');
 // Admin Search filter
 $search = trim($_GET['q'] ?? '');
 $filterCategory = trim($_GET['cat'] ?? '');
+$filterStatus = trim($_GET['status'] ?? '');
 
-if (!empty($search) || !empty($filterCategory)) {
-    $blogs = array_filter($blogs, function($b) use ($search, $filterCategory) {
+if (!empty($search) || !empty($filterCategory) || $filterStatus !== '') {
+    $blogs = array_filter($blogs, function($b) use ($search, $filterCategory, $filterStatus) {
         $matchQ = empty($search) || stripos($b['title'] ?? '', $search) !== false;
         $matchC = empty($filterCategory) || strcasecmp($b['category'] ?? '', $filterCategory) === 0;
-        return $matchQ && $matchC;
+        $isAct = (!isset($b['is_active']) || (int)$b['is_active'] === 1);
+        $matchS = ($filterStatus === '') || ($filterStatus === 'active' && $isAct) || ($filterStatus === 'inactive' && !$isAct);
+        return $matchQ && $matchC && $matchS;
     });
 }
+
+$blogs = array_values($blogs);
+$allowedPerPage = [10, 25, 50];
+$perPage = (int)($_GET['per_page'] ?? 10);
+if (!in_array($perPage, $allowedPerPage, true)) {
+    $perPage = 10;
+}
+$totalBlogsCount = count($blogs);
+$totalPages = max(1, (int)ceil($totalBlogsCount / $perPage));
+$currentPage = max(1, min($totalPages, (int)($_GET['page'] ?? 1)));
+$offset = ($currentPage - 1) * $perPage;
+$paginatedBlogs = array_slice($blogs, $offset, $perPage);
+$showingFrom = $totalBlogsCount > 0 ? ($offset + 1) : 0;
+$showingTo = $totalBlogsCount > 0 ? min($offset + count($paginatedBlogs), $totalBlogsCount) : 0;
+
+$buildBlogPageUrl = function ($targetPage, $targetPerPage = null) use ($search, $filterCategory, $filterStatus, $perPage) {
+    $params = [];
+    if ($search !== '') $params['q'] = $search;
+    if ($filterCategory !== '') $params['cat'] = $filterCategory;
+    if ($filterStatus !== '') $params['status'] = $filterStatus;
+    $pp = (int)($targetPerPage ?? $perPage);
+    if ($pp !== 10) $params['per_page'] = $pp;
+    if ((int)$targetPage > 1) $params['page'] = (int)$targetPage;
+    return 'blog' . (!empty($params) ? ('?' . http_build_query($params)) : '');
+};
 ?>
 
 <?php if ($action === 'create' || $action === 'edit'): ?>
@@ -216,6 +278,7 @@ if (!empty($search) || !empty($filterCategory)) {
     </div>
 
 <?php else: ?>
+    <?php if (has_permission('blog', 'edit')): ?>
     <!-- Page Banner / Header Card -->
     <div class="admin-card mb-4">
         <div class="admin-card-header">
@@ -241,28 +304,34 @@ if (!empty($search) || !empty($filterCategory)) {
             </form>
         </div>
     </div>
+    <?php endif; ?>
 
     <!-- Listing View -->
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <div>
             <h2 class="h4 fw-bold mb-1">Blogs &amp; Insights Management</h2>
-            <p class="text-muted mb-0">Manage all 28 articles across categories (Technology, Trending, AI, Development, AI Tools, Comparison).</p>
+            <p class="text-muted mb-0">Manage all articles across categories.</p>
         </div>
+        <?php if (has_permission('blog', 'create')): ?>
         <a href="blog?action=create" class="btn btn-admin-primary">
             <i class="fas fa-pen-nib me-1"></i> Write New Article
         </a>
+        <?php endif; ?>
     </div>
 
     <!-- Search & Filter Bar -->
     <div class="admin-card mb-4 p-3">
         <form method="GET" action="blog" class="row g-2 align-items-center">
-            <div class="col-md-5">
+            <?php if ($perPage !== 10): ?>
+                <input type="hidden" name="per_page" value="<?= (int)$perPage; ?>">
+            <?php endif; ?>
+            <div class="col-md-4">
                 <div class="input-group">
                     <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
                     <input type="text" name="q" class="form-control" placeholder="Search by article title..." value="<?= htmlspecialchars($search); ?>">
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <select name="cat" class="form-select">
                     <option value="">All Categories</option>
                     <?php foreach ($standardCategories as $catKey => $catName): ?>
@@ -270,10 +339,17 @@ if (!empty($search) || !empty($filterCategory)) {
                     <?php endforeach; ?>
                 </select>
             </div>
-            <div class="col-md-3 d-flex gap-2">
+            <div class="col-md-3">
+                <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="active" <?= ($filterStatus === 'active') ? 'selected' : ''; ?>>Active</option>
+                    <option value="inactive" <?= ($filterStatus === 'inactive') ? 'selected' : ''; ?>>Inactive</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
                 <button type="submit" class="btn btn-admin-primary w-100"><i class="fas fa-filter me-1"></i> Filter</button>
-                <?php if (!empty($search) || !empty($filterCategory)): ?>
-                    <a href="blog" class="btn btn-outline-secondary"><i class="fas fa-times"></i></a>
+                <?php if (!empty($search) || !empty($filterCategory) || $filterStatus !== ''): ?>
+                    <a href="blog" class="btn btn-outline-secondary" title="Reset Filters"><i class="fas fa-times"></i></a>
                 <?php endif; ?>
             </div>
         </form>
@@ -281,57 +357,95 @@ if (!empty($search) || !empty($filterCategory)) {
 
     <div class="admin-card">
         <div class="admin-table-responsive">
-            <table class="table admin-table align-middle">
+            <table class="table admin-table align-middle" id="blogsAdminTable" data-sortable-table="1">
                 <thead>
                     <tr>
-                        <th style="width: 50px;">#</th>
+                        <th style="width: 65px;" class="sortable-th" data-sort-col="0" data-sort-type="number" data-sort-dir="desc">
+                            # <i class="fas fa-sort-down ms-1 sort-icon text-primary"></i>
+                        </th>
                         <th style="width: 70px;">Image</th>
-                        <th>Article Title</th>
-                        <th>Category</th>
-                        <th>Author</th>
-                        <th>Date</th>
-                        <th style="width: 140px;" class="text-end">Actions</th>
+                        <th class="sortable-th" data-sort-col="2" data-sort-type="text">
+                            Article Title <i class="fas fa-sort ms-1 sort-icon text-muted opacity-50"></i>
+                        </th>
+                        <th class="sortable-th" data-sort-col="3" data-sort-type="text">
+                            Category <i class="fas fa-sort ms-1 sort-icon text-muted opacity-50"></i>
+                        </th>
+                        <th class="sortable-th" data-sort-col="4" data-sort-type="text">
+                            Author <i class="fas fa-sort ms-1 sort-icon text-muted opacity-50"></i>
+                        </th>
+                        <th class="sortable-th" data-sort-col="5" data-sort-type="number">
+                            Date <i class="fas fa-sort ms-1 sort-icon text-muted opacity-50"></i>
+                        </th>
+                        <th class="sortable-th" data-sort-col="6" data-sort-type="number">
+                            Status <i class="fas fa-sort ms-1 sort-icon text-muted opacity-50"></i>
+                        </th>
+                        <th style="width: 130px;" class="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php if (empty($blogs)): ?>
-                        <tr>
-                            <td colspan="7" class="text-center py-5 text-muted">
+                    <?php if (empty($paginatedBlogs)): ?>
+                        <tr class="empty-row">
+                            <td colspan="8" class="text-center py-5 text-muted">
                                 <i class="fas fa-newspaper fa-2x mb-2 d-block text-secondary"></i>
                                 No matching blog articles found.
                             </td>
                         </tr>
                     <?php else: ?>
-                        <?php foreach ($blogs as $b): ?>
+                        <?php foreach ($paginatedBlogs as $b):
+                            $isActive = (!isset($b['is_active']) || (int)$b['is_active'] === 1);
+                            $catDisplay = $b['category_label'] ?? strtoupper($b['category'] ?? 'General');
+                            $authorDisplay = $b['author'] ?? 'By Varion Advisors';
+                            $dateDisplay = $b['date'] ?? 'October 28, 2024';
+                            $dateTs = strtotime($dateDisplay) ?: 0;
+                        ?>
                             <tr>
-                                <td><?= $b['id']; ?></td>
+                                <td data-sort="<?= (int)$b['id']; ?>"><?= $b['id']; ?></td>
                                 <td>
                                     <img src="../<?= htmlspecialchars($b['image'] ?? 'assets/img/blog/varion/cybercrime.jpg'); ?>" alt="" style="width: 55px; height: 40px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border-color);">
                                 </td>
-                                <td>
+                                <td data-sort="<?= htmlspecialchars(mb_strtolower($b['title'] ?? '')); ?>">
                                     <div class="fw-bold text-dark" style="max-width: 320px; white-space: normal;"><?= htmlspecialchars($b['title'] ?? ''); ?></div>
-                                    <small class="text-muted">Slug: <?= htmlspecialchars($b['slug'] ?? ''); ?></small>
                                 </td>
-                                <td>
-                                    <span class="badge bg-light text-primary border"><?= htmlspecialchars($b['category_label'] ?? strtoupper($b['category'] ?? 'General')); ?></span>
+                                <td data-sort="<?= htmlspecialchars(mb_strtolower($catDisplay)); ?>">
+                                    <span class="badge bg-light text-primary border"><?= htmlspecialchars($catDisplay); ?></span>
                                 </td>
-                                <td>
-                                    <small class="text-muted"><?= htmlspecialchars($b['author'] ?? 'By Varion Advisors'); ?></small>
+                                <td data-sort="<?= htmlspecialchars(mb_strtolower($authorDisplay)); ?>">
+                                    <small class="text-muted"><?= htmlspecialchars($authorDisplay); ?></small>
                                 </td>
-                                <td>
-                                    <small><?= htmlspecialchars($b['date'] ?? 'October 28, 2024'); ?></small>
+                                <td data-sort="<?= (int)$dateTs; ?>">
+                                    <small><?= htmlspecialchars($dateDisplay); ?></small>
+                                </td>
+                                <td data-sort="<?= $isActive ? 1 : 0; ?>">
+                                    <?= render_admin_status_toggle('blog', $b['id'], $isActive, has_permission('blog', 'edit')); ?>
                                 </td>
                                 <td class="text-end">
                                     <div class="action-btns">
-                                        <a href="../blog-details?slug=<?= urlencode($b['slug']); ?>" target="_blank" class="btn btn-sm btn-outline-info" title="View Article on Site">
+                                        <?= render_admin_view_btn([
+                                            'title'    => $b['title'] ?? '',
+                                            'subtitle' => $catDisplay . ' • ' . $authorDisplay . ' • ' . $dateDisplay,
+                                            'badge'    => $isActive ? 'Active' : 'Inactive',
+                                            'badgeCls' => $isActive ? 'bg-success' : 'bg-secondary',
+                                            'image'    => '../' . (!empty($b['image']) ? $b['image'] : 'assets/img/blog/varion/cybercrime.jpg'),
+                                            'fields'   => [
+                                                ['label' => 'Slug', 'value' => $b['slug'] ?? ''],
+                                                ['label' => 'Category', 'value' => $catDisplay]
+                                            ],
+                                            'sections' => [
+                                                ['title' => 'Excerpt', 'text' => $b['excerpt'] ?? ''],
+                                                ['title' => 'Content Preview', 'text' => mb_strimwidth(trim(strip_tags((string)($b['content'] ?? ''))), 0, 500, '...')],
+                                                ['title' => 'Tags', 'tags' => $b['tags'] ?? []]
+                                            ],
+                                            'editUrl'   => has_permission('blog', 'edit') ? 'blog?action=edit&id=' . urlencode((string)$b['id']) : '',
+                                            'publicUrl' => '../blog-details?slug=' . urlencode((string)($b['slug'] ?? ''))
+                                        ]); ?>
+                                        <a href="../blog-details?slug=<?= urlencode($b['slug']); ?>" target="_blank" class="btn btn-sm btn-outline-secondary" title="Open Article on Site">
                                             <i class="fas fa-external-link-alt"></i>
                                         </a>
+                                        <?php if (has_permission('blog', 'edit')): ?>
                                         <a href="blog?action=edit&id=<?= $b['id']; ?>" class="btn btn-sm btn-outline-admin" title="Edit">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        <a href="blog?action=delete&id=<?= $b['id']; ?>&csrf=<?= csrf_token(); ?>" class="btn btn-sm btn-outline-danger" title="Delete">
-                                            <i class="fas fa-trash-alt"></i>
-                                        </a>
+                                        <?php endif; ?>
                                     </div>
                                 </td>
                             </tr>
@@ -340,6 +454,67 @@ if (!empty($search) || !empty($filterCategory)) {
                 </tbody>
             </table>
         </div>
+
+        <?php if ($totalBlogsCount > 0): ?>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 px-4 py-3 border-top bg-light" id="blogPaginationFooter">
+            <div class="d-flex flex-wrap align-items-center gap-3 fs-13px text-muted">
+                <span>
+                    Showing <strong class="text-dark"><?= $showingFrom; ?>&ndash;<?= $showingTo; ?></strong> of <strong class="text-dark"><?= $totalBlogsCount; ?></strong> article<?= $totalBlogsCount === 1 ? '' : 's'; ?>
+                </span>
+                <div class="d-inline-flex align-items-center gap-2">
+                    <span>Per page:</span>
+                    <select class="form-select form-select-sm" style="width: auto;" onchange="window.location.href = this.value;">
+                        <?php foreach ($allowedPerPage as $ppOpt): ?>
+                            <option value="<?= htmlspecialchars($buildBlogPageUrl(1, $ppOpt)); ?>" <?= $perPage === $ppOpt ? 'selected' : ''; ?>>
+                                <?= $ppOpt; ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+
+            <?php if ($totalPages > 1): ?>
+            <nav aria-label="Blog pagination">
+                <ul class="pagination pagination-sm mb-0 gap-1" id="blogPagination">
+                    <li class="page-item <?= $currentPage <= 1 ? 'disabled' : ''; ?>">
+                        <a class="page-link rounded" href="<?= $currentPage > 1 ? htmlspecialchars($buildBlogPageUrl($currentPage - 1)) : '#'; ?>" aria-label="Previous">
+                            <i class="fas fa-chevron-left fs-11px"></i>
+                        </a>
+                    </li>
+                    <?php
+                    $windowStart = max(1, $currentPage - 2);
+                    $windowEnd = min($totalPages, $currentPage + 2);
+                    if ($windowStart > 1): ?>
+                        <li class="page-item">
+                            <a class="page-link rounded" href="<?= htmlspecialchars($buildBlogPageUrl(1)); ?>">1</a>
+                        </li>
+                        <?php if ($windowStart > 2): ?>
+                            <li class="page-item disabled"><span class="page-link border-0 bg-transparent">&hellip;</span></li>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                    <?php for ($pNum = $windowStart; $pNum <= $windowEnd; $pNum++): ?>
+                        <li class="page-item <?= $pNum === $currentPage ? 'active' : ''; ?>">
+                            <a class="page-link rounded" href="<?= htmlspecialchars($buildBlogPageUrl($pNum)); ?>"><?= $pNum; ?></a>
+                        </li>
+                    <?php endfor; ?>
+                    <?php if ($windowEnd < $totalPages): ?>
+                        <?php if ($windowEnd < $totalPages - 1): ?>
+                            <li class="page-item disabled"><span class="page-link border-0 bg-transparent">&hellip;</span></li>
+                        <?php endif; ?>
+                        <li class="page-item">
+                            <a class="page-link rounded" href="<?= htmlspecialchars($buildBlogPageUrl($totalPages)); ?>"><?= $totalPages; ?></a>
+                        </li>
+                    <?php endif; ?>
+                    <li class="page-item <?= $currentPage >= $totalPages ? 'disabled' : ''; ?>">
+                        <a class="page-link rounded" href="<?= $currentPage < $totalPages ? htmlspecialchars($buildBlogPageUrl($currentPage + 1)) : '#'; ?>" aria-label="Next">
+                            <i class="fas fa-chevron-right fs-11px"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
     </div>
 <?php endif; ?>
 

@@ -3,6 +3,17 @@ require_once __DIR__ . '/includes/auth.php';
 
 $action = $_GET['action'] ?? 'list';
 $id = $_GET['id'] ?? null;
+
+if ($action === 'create') {
+    require_permission('services', 'create');
+} elseif ($action === 'edit' || $action === 'toggle') {
+    require_permission('services', 'edit');
+} elseif ($action === 'delete') {
+    require_permission('services', 'delete');
+} else {
+    require_permission('services', 'view');
+}
+
 $editItem = null;
 
 if ($id) {
@@ -14,15 +25,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
 
     if (isset($_POST['action_type']) && $_POST['action_type'] === 'save_header') {
+        require_permission('services', 'edit');
+        $oldHeader = get_page_header('services');
         $subtitle = trim($_POST['header_subtitle'] ?? 'Our Core Services');
         $title = trim($_POST['header_title'] ?? 'Results-Driven Technology Services');
         $desc = trim($_POST['header_desc'] ?? '');
+        $newHeader = ['subtitle' => $subtitle, 'title' => $title, 'desc' => $desc];
 
-        save_page_header('services', [
-            'subtitle' => $subtitle,
-            'title' => $title,
-            'desc' => $desc
-        ]);
+        save_page_header('services', $newHeader);
+        log_activity('UPDATE', 'services', 'header', 'Updated Services page header banner', $oldHeader, $newHeader);
 
         set_flash('success', 'Services page banner header successfully updated!');
         header('Location: services');
@@ -30,6 +41,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $serviceId = !empty($_POST['id']) ? (int)$_POST['id'] : null;
+    if ($serviceId) {
+        require_permission('services', 'edit');
+        $oldSrv = get_item('services', $serviceId);
+    } else {
+        require_permission('services', 'create');
+        $oldSrv = null;
+    }
     $title = trim($_POST['title'] ?? '');
     $slug = trim($_POST['slug'] ?? '');
     if (empty($slug)) {
@@ -68,19 +86,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'image' => $image,
         'short_desc' => $shortDesc,
         'full_desc' => $fullDesc,
-        'features' => $features
+        'features' => $features,
+        'is_active' => $oldSrv ? (int)($oldSrv['is_active'] ?? 1) : 1
     ];
 
-    save_item('services', $serviceData);
+    $savedSrv = save_item('services', $serviceData);
+    $savedId = $savedSrv['id'] ?? $serviceId;
+    if ($serviceId) {
+        log_activity('UPDATE', 'services', $savedId, "Updated service '{$title}'", $oldSrv, $savedSrv);
+    } else {
+        log_activity('CREATE', 'services', $savedId, "Created service '{$title}'", null, $savedSrv);
+    }
     set_flash('success', 'Service successfully saved!');
     header('Location: services');
     exit;
 }
 
+// Handle Toggle Active/Inactive
+if ($action === 'toggle' && $id) {
+    handle_admin_toggle_request('services', 'services', $id, 'services', 'title', 'Service');
+}
+
 // Handle Delete
 if ($action === 'delete' && $id) {
+    require_permission('services', 'delete');
     verify_csrf();
+    $oldSrv = get_item('services', $id);
     delete_item('services', $id);
+    log_activity('DELETE', 'services', $id, "Deleted service '" . ($oldSrv['title'] ?? "#{$id}") . "'", $oldSrv, null);
     set_flash('success', 'Service has been deleted.');
     header('Location: services');
     exit;
@@ -205,6 +238,7 @@ $servicesHeader = get_page_header('services');
     </script>
 
 <?php else: ?>
+    <?php if (has_permission('services', 'edit')): ?>
     <!-- Page Banner / Header Card -->
     <div class="admin-card mb-4">
         <div class="admin-card-header">
@@ -234,12 +268,15 @@ $servicesHeader = get_page_header('services');
             </form>
         </div>
     </div>
+    <?php endif; ?>
 
     <!-- List Table -->
     <div class="admin-card">
         <div class="admin-card-header">
             <h3 class="admin-card-title"><i class="fas fa-cogs text-primary me-2"></i> All Services (<?= count($services); ?>)</h3>
+            <?php if (has_permission('services', 'create')): ?>
             <a href="services?action=create" class="btn btn-sm btn-primary-admin"><i class="fas fa-plus me-1"></i> Add Service</a>
+            <?php endif; ?>
         </div>
         <div class="table-responsive">
             <table class="admin-table">
@@ -247,17 +284,20 @@ $servicesHeader = get_page_header('services');
                     <tr>
                         <th style="width: 70px;">Graphic</th>
                         <th style="width: 50px;">Icon</th>
-                        <th>Title &amp; Slug</th>
+                        <th>Service Title</th>
                         <th>Short Description</th>
                         <th>Features</th>
-                        <th class="text-end" style="width: 130px;">Actions</th>
+                        <th>Status</th>
+                        <th class="text-end" style="width: 100px;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($services)): ?>
-                        <tr><td colspan="6" class="text-center py-4 text-muted">No services found. Click "Add Service" to create one.</td></tr>
+                        <tr><td colspan="7" class="text-center py-4 text-muted">No services found. Click "Add Service" to create one.</td></tr>
                     <?php else: ?>
-                        <?php foreach ($services as $srv): ?>
+                        <?php foreach ($services as $srv):
+                            $isActive = (!isset($srv['is_active']) || (int)$srv['is_active'] === 1);
+                        ?>
                             <tr>
                                 <td>
                                     <img src="../<?= htmlspecialchars(!empty($srv['image']) ? $srv['image'] : 'assets/img/services/service-cloud.png'); ?>" alt="" style="width: 48px; height: 48px; object-fit: contain; border-radius: 6px; border: 1px solid var(--border-color); background: #fff; padding: 2px;">
@@ -269,7 +309,6 @@ $servicesHeader = get_page_header('services');
                                 </td>
                                 <td>
                                     <strong><?= htmlspecialchars($srv['title']); ?></strong>
-                                    <div class="text-muted fs-12px">slug: <code><?= htmlspecialchars($srv['slug']); ?></code></div>
                                 </td>
                                 <td class="fs-13px text-muted" style="max-width: 300px;">
                                     <?= htmlspecialchars($srv['short_desc'] ?? ''); ?>
@@ -277,10 +316,32 @@ $servicesHeader = get_page_header('services');
                                 <td>
                                     <span class="badge bg-light text-dark border"><?= count($srv['features'] ?? []); ?> points</span>
                                 </td>
+                                <td>
+                                    <?= render_admin_status_toggle('services', $srv['id'], $isActive, has_permission('services', 'edit')); ?>
+                                </td>
                                 <td class="text-end">
                                     <div class="action-btns">
+                                        <?= render_admin_view_btn([
+                                            'title'    => $srv['title'] ?? '',
+                                            'subtitle' => 'Slug: ' . ($srv['slug'] ?? ''),
+                                            'badge'    => $isActive ? 'Active' : 'Inactive',
+                                            'badgeCls' => $isActive ? 'bg-success' : 'bg-secondary',
+                                            'image'    => '../' . (!empty($srv['image']) ? $srv['image'] : 'assets/img/services/service-cloud.png'),
+                                            'fields'   => [
+                                                ['label' => 'Icon Class', 'value' => $srv['icon'] ?? '—'],
+                                                ['label' => 'Features Count', 'value' => count($srv['features'] ?? []) . ' points']
+                                            ],
+                                            'sections' => [
+                                                ['title' => 'Short Summary', 'text' => $srv['short_desc'] ?? ''],
+                                                ['title' => 'Full Description', 'text' => $srv['full_desc'] ?? ''],
+                                                ['title' => 'Key Features & Deliverables', 'list' => $srv['features'] ?? []]
+                                            ],
+                                            'editUrl'   => has_permission('services', 'edit') ? 'services?action=edit&id=' . urlencode((string)$srv['id']) : '',
+                                            'publicUrl' => '../services'
+                                        ]); ?>
+                                        <?php if (has_permission('services', 'edit')): ?>
                                         <a href="services?action=edit&id=<?= urlencode($srv['id']); ?>" class="btn btn-sm btn-outline-admin" title="Edit"><i class="fas fa-edit"></i></a>
-                                        <a href="services?action=delete&id=<?= urlencode($srv['id']); ?>&csrf=<?= csrf_token(); ?>" class="btn btn-sm btn-outline-danger" title="Delete"><i class="fas fa-trash-alt"></i></a>
+                                        <?php endif; ?>
                                     </div>
                                 </td>
                             </tr>

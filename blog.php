@@ -2,12 +2,13 @@
 $currentPage = 'blog';
 
 require_once __DIR__ . '/includes/db.php';
-$blogs = get_data('blogs');
+$blogs = filter_active_items(get_data('blogs'));
 $pageHeader = get_page_header('blog');
 
-$pageTitle = 'Blogs & Insights | Varion Advisors - Tech, AI & Business Trends';
-$pageDesc = 'Stay informed with cutting-edge insights, expert analyses, and industry trends covering Artificial Intelligence, cybersecurity, fintech, and digital transformation.';
-$pageKeywords = 'Varion Advisors Blog, Technology Insights, AI Trends, Cybercrime Analysis, Cloud Computing Articles, Data Analytics Whitepapers, Digital Transformation News';
+$seoMeta = get_page_seo('blog');
+$pageTitle = $seoMeta['meta_title'];
+$pageDesc = $seoMeta['meta_desc'];
+$pageKeywords = $seoMeta['meta_keywords'];
 
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';

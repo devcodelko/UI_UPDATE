@@ -1,86 +1,98 @@
 [
-  {
-    "id": 1,
-    "title": "Data Bank and Management",
-    "slug": "data-bank-and-management",
-    "image": "assets/img/services/service-cloud.png",
-    "icon": "fal fa-code",
-    "short_desc": "To conserve data with a paramount level of integrity and protection, our framework provides a robust platform by administering a consolidated storage solution for vastly contrasting and varied data. A place where information can be stored and retrieved.",
-    "full_desc": "To conserve data with a paramount level of integrity and protection, our framework provides a robust platform by administering a consolidated storage solution for vastly contrasting and varied data. A place where information can be stored and retrieved.",
-    "features": [
-      "Enterprise-Grade Reliability & Security",
-      "Custom Architectural Implementation",
-      "Seamless API & Data Pipeline Integration"
-    ]
-  },
-  {
-    "id": 2,
-    "title": "Cyber Security & IT Risk Assessment",
-    "slug": "cyber-security-it-risk-assessment",
-    "image": "assets/img/services/service-blockchain.png",
-    "icon": "fal fa-code",
-    "short_desc": "With the growing importance of big data analytics and the profound usage of data intelligence by various businesses to leverage decision-making processes, it is of utmost relevance that data protection be carried out under an established cyber security ecosystem.",
-    "full_desc": "With the growing importance of big data analytics and the profound usage of data intelligence by various businesses to leverage decision-making processes, it is of utmost relevance that data protection be carried out under an established cyber security ecosystem.",
-    "features": [
-      "Enterprise-Grade Reliability & Security",
-      "Custom Architectural Implementation",
-      "Seamless API & Data Pipeline Integration"
-    ]
-  },
-  {
-    "id": 3,
-    "title": "Software Development",
-    "slug": "software-development",
-    "image": "assets/img/services/service-web.png",
-    "icon": "fal fa-code",
-    "short_desc": "At Varion Advisors Analytics (VAA), We strive to provide specific problem-based solutions to our clients in the form of services & applications. The business & operational requirements of businesses are constantly changing in this evolving organizational ecosystem.",
-    "full_desc": "At Varion Advisors Analytics (VAA), We strive to provide specific problem-based solutions to our clients in the form of services & applications. The business & operational requirements of businesses are constantly changing in this evolving organizational ecosystem.",
-    "features": [
-      "Enterprise-Grade Reliability & Security",
-      "Custom Architectural Implementation",
-      "Seamless API & Data Pipeline Integration"
-    ]
-  },
-  {
-    "id": 4,
-    "title": "Data Analytics And Engineering",
-    "slug": "data-analytics-and-engineering",
-    "image": "assets/img/services/service-ml.png",
-    "icon": "fal fa-code",
-    "short_desc": "Varion Advisors Analytics (VAA) always seeks to provide a complete plug-and-play ecosystem to its clients under the same purview. There is a strong architecture of Data Analytics that is high-quality data and analytics and engineering is in place.",
-    "full_desc": "Varion Advisors Analytics (VAA) always seeks to provide a complete plug-and-play ecosystem to its clients under the same purview. There is a strong architecture of Data Analytics that is high-quality data and analytics and engineering is in place.",
-    "features": [
-      "Enterprise-Grade Reliability & Security",
-      "Custom Architectural Implementation",
-      "Seamless API & Data Pipeline Integration"
-    ]
-  },
-  {
-    "id": 5,
-    "title": "Business Intelligence Consulting",
-    "slug": "business-intelligence-consulting",
-    "image": "assets/img/services/service-ai.png",
-    "icon": "fal fa-code",
-    "short_desc": "Different business environments require different approaches to specific operational requirements. We extend end-to-end business intelligence consulting services to our clients through constant evaluation of the sync between the organization's goals and the prevalent systems.",
-    "full_desc": "Different business environments require different approaches to specific operational requirements. We extend end-to-end business intelligence consulting services to our clients through constant evaluation of the sync between the organization's goals and the prevalent systems.",
-    "features": [
-      "Enterprise-Grade Reliability & Security",
-      "Custom Architectural Implementation",
-      "Seamless API & Data Pipeline Integration"
-    ]
-  },
-  {
-    "id": 6,
-    "title": "Digital Marketing",
-    "slug": "digital-marketing",
-    "image": "assets/img/services/service-marketing.png",
-    "icon": "fal fa-code",
-    "short_desc": "Digital marketing, also called online marketing, is the promotion of brands to connect with potential customers using the Internet and other forms of digital communication. This includes not only email, social media, and web-based advertising but also text and multimedia messages as marketing channels.",
-    "full_desc": "Digital marketing, also called online marketing, is the promotion of brands to connect with potential customers using the Internet and other forms of digital communication. This includes not only email, social media, and web-based advertising but also text and multimedia messages as marketing channels.",
-    "features": [
-      "Enterprise-Grade Reliability & Security",
-      "Custom Architectural Implementation",
-      "Seamless API & Data Pipeline Integration"
-    ]
-  }
+    {
+        "id": 1,
+        "title": "Data Bank and Management",
+        "slug": "data-bank-and-management",
+        "icon": "fal fa-code",
+        "image": "assets/img/services/service-cloud.png",
+        "short_desc": "To conserve data with a paramount level of integrity and protection, our framework provides a robust platform by administering a consolidated storage solution for vastly contrasting and varied data. A place where information can be stored and retrieved.",
+        "full_desc": "To conserve data with a paramount level of integrity and protection, our framework provides a robust platform by administering a consolidated storage solution for vastly contrasting and varied data. A place where information can be stored and retrieved.",
+        "features": [
+            "Enterprise-Grade Reliability & Security",
+            "Custom Architectural Implementation",
+            "Seamless API & Data Pipeline Integration"
+        ],
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
+    },
+    {
+        "id": 2,
+        "title": "Cyber Security & IT Risk Assessment",
+        "slug": "cyber-security-it-risk-assessment",
+        "icon": "fal fa-code",
+        "image": "assets/img/services/service-blockchain.png",
+        "short_desc": "With the growing importance of big data analytics and the profound usage of data intelligence by various businesses to leverage decision-making processes, it is of utmost relevance that data protection be carried out under an established cyber security ecosystem.",
+        "full_desc": "With the growing importance of big data analytics and the profound usage of data intelligence by various businesses to leverage decision-making processes, it is of utmost relevance that data protection be carried out under an established cyber security ecosystem.",
+        "features": [
+            "Enterprise-Grade Reliability & Security",
+            "Custom Architectural Implementation",
+            "Seamless API & Data Pipeline Integration"
+        ],
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 0
+    },
+    {
+        "id": 3,
+        "title": "Software Development",
+        "slug": "software-development",
+        "icon": "fal fa-code",
+        "image": "assets/img/services/service-web.png",
+        "short_desc": "At Varion Advisors Analytics (VAA), We strive to provide specific problem-based solutions to our clients in the form of services & applications. The business & operational requirements of businesses are constantly changing in this evolving organizational ecosystem.",
+        "full_desc": "At Varion Advisors Analytics (VAA), We strive to provide specific problem-based solutions to our clients in the form of services & applications. The business & operational requirements of businesses are constantly changing in this evolving organizational ecosystem.",
+        "features": [
+            "Enterprise-Grade Reliability & Security",
+            "Custom Architectural Implementation",
+            "Seamless API & Data Pipeline Integration"
+        ],
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
+    },
+    {
+        "id": 4,
+        "title": "Data Analytics And Engineering",
+        "slug": "data-analytics-and-engineering",
+        "icon": "fal fa-code",
+        "image": "assets/img/services/service-ml.png",
+        "short_desc": "Varion Advisors Analytics (VAA) always seeks to provide a complete plug-and-play ecosystem to its clients under the same purview. There is a strong architecture of Data Analytics that is high-quality data and analytics and engineering is in place.",
+        "full_desc": "Varion Advisors Analytics (VAA) always seeks to provide a complete plug-and-play ecosystem to its clients under the same purview. There is a strong architecture of Data Analytics that is high-quality data and analytics and engineering is in place.",
+        "features": [
+            "Enterprise-Grade Reliability & Security",
+            "Custom Architectural Implementation",
+            "Seamless API & Data Pipeline Integration"
+        ],
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
+    },
+    {
+        "id": 5,
+        "title": "Business Intelligence Consulting",
+        "slug": "business-intelligence-consulting",
+        "icon": "fal fa-code",
+        "image": "assets/img/services/service-ai.png",
+        "short_desc": "Different business environments require different approaches to specific operational requirements. We extend end-to-end business intelligence consulting services to our clients through constant evaluation of the sync between the organization's goals and the prevalent systems.",
+        "full_desc": "Different business environments require different approaches to specific operational requirements. We extend end-to-end business intelligence consulting services to our clients through constant evaluation of the sync between the organization's goals and the prevalent systems.",
+        "features": [
+            "Enterprise-Grade Reliability & Security",
+            "Custom Architectural Implementation",
+            "Seamless API & Data Pipeline Integration"
+        ],
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
+    },
+    {
+        "id": 6,
+        "title": "Digital Marketing",
+        "slug": "digital-marketing",
+        "icon": "fal fa-code",
+        "image": "assets/img/services/service-marketing.png",
+        "short_desc": "Digital marketing, also called online marketing, is the promotion of brands to connect with potential customers using the Internet and other forms of digital communication. This includes not only email, social media, and web-based advertising but also text and multimedia messages as marketing channels.",
+        "full_desc": "Digital marketing, also called online marketing, is the promotion of brands to connect with potential customers using the Internet and other forms of digital communication. This includes not only email, social media, and web-based advertising but also text and multimedia messages as marketing channels.",
+        "features": [
+            "Enterprise-Grade Reliability & Security",
+            "Custom Architectural Implementation",
+            "Seamless API & Data Pipeline Integration"
+        ],
+        "created_at": "2026-11-27 14:04:05",
+        "is_active": 1
+    }
 ]

@@ -25,9 +25,16 @@ if (!$currentJob && !empty($activeCareers)) {
     $currentJob = $careers[0];
 }
 
-$pageTitle = ($currentJob['title'] ?? 'Product Designer') . ' - Careers | Varion Advisors Analytics';
-$pageDesc = $currentJob['overview'] ?? 'Explore exciting career opportunities at Varion Advisors Analytics.';
-$pageKeywords = 'Varion Advisors Analytics Careers, Job Openings, ' . ($currentJob['title'] ?? '') . ', Tech Jobs';
+$seoMeta = get_page_seo('career-details', [
+    '{title}' => $currentJob['title'] ?? 'Product Designer',
+    '{overview}' => !empty($currentJob['overview']) ? $currentJob['overview'] : 'Explore exciting career opportunities at Varion Advisors Analytics.',
+    '{department}' => $currentJob['department'] ?? '',
+    '{location}' => $currentJob['location'] ?? '',
+    '{tag}' => $currentJob['tag'] ?? ''
+]);
+$pageTitle = $seoMeta['meta_title'];
+$pageDesc = $seoMeta['meta_desc'];
+$pageKeywords = $seoMeta['meta_keywords'];
 
 // Handle Application Form Submission
 $appSuccess = false;

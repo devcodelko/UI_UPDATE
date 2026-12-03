@@ -5,7 +5,7 @@
  */
 if (!isset($allBlogs)) {
     require_once __DIR__ . '/db.php';
-    $allBlogs = get_data('blogs');
+    $allBlogs = filter_active_items(get_data('blogs'));
 }
 $recentList = array_slice($allBlogs, 0, 5);
 

@@ -5,9 +5,10 @@ require_once __DIR__ . '/includes/db.php';
 $careers = get_data('careers');
 $pageHeader = get_page_header('careers');
 
-$pageTitle = 'Careers | Join Varion Advisors - Build the Future with Us';
-$pageDesc = 'Join Varion Advisors and shape the future of technology and enterprise consulting. Discover exciting career opportunities in AI, software engineering, and data analytics.';
-$pageKeywords = 'Varion Advisors Careers, Tech Jobs Lucknow, Mumbai Tech Jobs, Software Engineer Hiring, Data Scientist Jobs, UX UI Designer, Product Management Careers';
+$seoMeta = get_page_seo('careers');
+$pageTitle = $seoMeta['meta_title'];
+$pageDesc = $seoMeta['meta_desc'];
+$pageKeywords = $seoMeta['meta_keywords'];
 
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';

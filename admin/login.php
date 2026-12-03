@@ -35,26 +35,85 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($username) || empty($password)) {
         $error = 'Please enter both username and password.';
     } else {
-        $validUser = !empty($adminData['username']) ? $adminData['username'] : 'admin';
-        $hash = $adminData['password_hash'] ?? '';
-
-        // Check credentials strictly against stored hash (only allow initial default if no hash exists)
-        $passwordMatches = false;
-        if (!empty($hash)) {
-            $passwordMatches = password_verify($password, $hash);
-        } elseif ($password === 'admin' || $password === 'admin123') {
-            $passwordMatches = true;
+        $matchedUser = get_admin_user_by_username($username);
+        if (!$matchedUser && !empty($adminData['username']) && strcasecmp($adminData['username'], $username) === 0) {
+            $matchedUser = $adminData;
         }
 
-        if ($username === $validUser && $passwordMatches) {
-            $_SESSION['admin_logged_in'] = true;
-            $_SESSION['admin_user'] = $validUser;
-            $_SESSION['admin_email'] = $adminData['email'] ?? 'admin@varionadvisors.com';
+        if ($matchedUser) {
+            $hash = $matchedUser['password_hash'] ?? '';
+            $passwordMatches = false;
+            if (!empty($hash)) {
+                $passwordMatches = password_verify($password, $hash);
+            } elseif ((int)($matchedUser['id'] ?? 1) === 1 && ($password === 'admin' || $password === 'admin123')) {
+                $passwordMatches = true;
+            }
 
-            set_flash('success', 'Welcome back, ' . htmlspecialchars($validUser) . '! You have successfully logged in.');
-            header('Location: index');
-            exit;
+            if ($passwordMatches) {
+                if (isset($matchedUser['is_active']) && (int)$matchedUser['is_active'] === 0) {
+                    $error = 'Your account has been deactivated. Please contact Super Admin.';
+                    log_activity(
+                        'LOGIN_FAILED',
+                        'auth',
+                        $matchedUser['id'] ?? null,
+                        'Deactivated user attempted login',
+                        null,
+                        ['username' => $matchedUser['username'], 'reason' => 'inactive'],
+                        $matchedUser
+                    );
+                } else {
+                    if (session_status() === PHP_SESSION_ACTIVE) {
+                        @session_regenerate_id(true);
+                    }
+                    $uid = (int)($matchedUser['id'] ?? 1);
+                    $urole = !empty($matchedUser['role']) ? $matchedUser['role'] : 'super_admin';
+                    $uname = $matchedUser['username'];
+                    $ufull = !empty($matchedUser['full_name']) ? $matchedUser['full_name'] : $uname;
+
+                    $_SESSION['admin_logged_in'] = true;
+                    $_SESSION['admin_user_id'] = $uid;
+                    $_SESSION['admin_user'] = $uname;
+                    $_SESSION['admin_name'] = $ufull;
+                    $_SESSION['admin_email'] = $matchedUser['email'] ?? 'admin@varionadvisors.com';
+                    $_SESSION['admin_role'] = $urole;
+
+                    touch_admin_last_login($uid);
+                    log_activity(
+                        'LOGIN',
+                        'auth',
+                        $uid,
+                        "User '{$uname}' logged into Admin Panel",
+                        null,
+                        ['username' => $uname, 'role' => $urole],
+                        ['id' => $uid, 'username' => $uname, 'role' => $urole]
+                    );
+
+                    set_flash('success', 'Welcome back, ' . htmlspecialchars($ufull) . '! You have successfully logged in.');
+                    header('Location: index');
+                    exit;
+                }
+            } else {
+                log_activity(
+                    'LOGIN_FAILED',
+                    'auth',
+                    $matchedUser['id'] ?? null,
+                    "Failed login attempt (wrong password) for '{$username}'",
+                    null,
+                    ['username' => $username],
+                    ['id' => $matchedUser['id'] ?? null, 'username' => $username, 'role' => $matchedUser['role'] ?? 'unknown']
+                );
+                $error = 'Invalid username or password. Please try again.';
+            }
         } else {
+            log_activity(
+                'LOGIN_FAILED',
+                'auth',
+                null,
+                "Failed login attempt for unknown username '{$username}'",
+                null,
+                ['username' => $username],
+                ['id' => null, 'username' => $username, 'role' => 'guest']
+            );
             $error = 'Invalid username or password. Please try again.';
         }
     }

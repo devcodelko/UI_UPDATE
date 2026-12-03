@@ -5,15 +5,22 @@
  */
 require_once __DIR__ . '/db.php';
 $settings = get_data('settings');
+$headerSeo = get_page_seo($currentPage ?? 'home');
 
-if (!isset($pageTitle)) {
-    $pageTitle = $settings['seo']['meta_title'] ?? 'Varion Consulting | Clarity • Alignment • Transformation | AI & Digital Solutions';
+if (!isset($pageTitle) || trim((string)$pageTitle) === '') {
+    $pageTitle = !empty($headerSeo['meta_title'])
+        ? $headerSeo['meta_title']
+        : ($settings['seo']['meta_title'] ?? 'Varion Consulting | Clarity • Alignment • Transformation | AI & Digital Solutions');
 }
-if (!isset($pageDesc)) {
-    $pageDesc = $settings['seo']['meta_desc'] ?? 'Varion Consulting drives enterprise growth through cutting-edge AI, machine learning, cloud infrastructure, cybersecurity, and strategic digital transformation solutions.';
+if (!isset($pageDesc) || trim((string)$pageDesc) === '') {
+    $pageDesc = !empty($headerSeo['meta_desc'])
+        ? $headerSeo['meta_desc']
+        : ($settings['seo']['meta_desc'] ?? 'Varion Consulting drives enterprise growth through cutting-edge AI, machine learning, cloud infrastructure, cybersecurity, and strategic digital transformation solutions.');
 }
-if (!isset($pageKeywords)) {
-    $pageKeywords = $settings['seo']['meta_keywords'] ?? 'Varion Consulting, Varion Advisors, Artificial Intelligence, Machine Learning, Cloud Computing, Cyber Security, Software Development, Data Analytics, Digital Transformation, IT Consulting India';
+if (!isset($pageKeywords) || trim((string)$pageKeywords) === '') {
+    $pageKeywords = !empty($headerSeo['meta_keywords'])
+        ? $headerSeo['meta_keywords']
+        : ($settings['seo']['meta_keywords'] ?? 'Varion Consulting, Varion Advisors, Artificial Intelligence, Machine Learning, Cloud Computing, Cyber Security, Software Development, Data Analytics, Digital Transformation, IT Consulting India');
 }
 ?>
 <!DOCTYPE html>

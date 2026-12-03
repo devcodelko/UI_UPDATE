@@ -3,6 +3,17 @@ require_once __DIR__ . '/includes/auth.php';
 
 $action = $_GET['action'] ?? 'list';
 $id = $_GET['id'] ?? null;
+
+if ($action === 'create') {
+    require_permission('testimonials', 'create');
+} elseif ($action === 'edit' || $action === 'toggle') {
+    require_permission('testimonials', 'edit');
+} elseif ($action === 'delete') {
+    require_permission('testimonials', 'delete');
+} else {
+    require_permission('testimonials', 'view');
+}
+
 $editItem = null;
 
 if ($id) {
@@ -14,6 +25,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
 
     $testiId = !empty($_POST['id']) ? (int)$_POST['id'] : null;
+    if ($testiId) {
+        require_permission('testimonials', 'edit');
+        $oldTesti = get_item('testimonials', $testiId);
+    } else {
+        require_permission('testimonials', 'create');
+        $oldTesti = null;
+    }
     $name = trim($_POST['name'] ?? '');
     $role = trim($_POST['role'] ?? '');
     $content = trim($_POST['content'] ?? '');
@@ -31,19 +49,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'role' => $role,
         'avatar' => $avatar,
         'content' => $content,
-        'rating' => $rating
+        'rating' => $rating,
+        'is_active' => $oldTesti ? (int)($oldTesti['is_active'] ?? 1) : 1
     ];
 
-    save_item('testimonials', $testiData);
+    $savedTesti = save_item('testimonials', $testiData);
+    $savedId = $savedTesti['id'] ?? $testiId;
+    if ($testiId) {
+        log_activity('UPDATE', 'testimonials', $savedId, "Updated testimonial from '{$name}'", $oldTesti, $savedTesti);
+    } else {
+        log_activity('CREATE', 'testimonials', $savedId, "Added testimonial from '{$name}'", null, $savedTesti);
+    }
     set_flash('success', 'Testimonial saved successfully!');
     header('Location: testimonials');
     exit;
 }
 
+// Handle Toggle Active/Inactive
+if ($action === 'toggle' && $id) {
+    handle_admin_toggle_request('testimonials', 'testimonials', $id, 'testimonials', 'name', 'Testimonial');
+}
+
 // Handle Delete
 if ($action === 'delete' && $id) {
+    require_permission('testimonials', 'delete');
     verify_csrf();
+    $oldTesti = get_item('testimonials', $id);
     delete_item('testimonials', $id);
+    log_activity('DELETE', 'testimonials', $id, "Deleted testimonial from '" . ($oldTesti['name'] ?? "#{$id}") . "'", $oldTesti, null);
     set_flash('success', 'Testimonial deleted successfully.');
     header('Location: testimonials');
     exit;
@@ -133,9 +166,11 @@ $testimonials = get_data('testimonials');
             <h2 class="h4 fw-bold mb-1">Testimonials</h2>
             <p class="text-muted mb-0">Client feedback and endorsements displayed on the Home and About pages.</p>
         </div>
+        <?php if (has_permission('testimonials', 'create')): ?>
         <a href="testimonials?action=create" class="btn btn-admin-primary">
             <i class="fas fa-plus me-1"></i> Add Testimonial
         </a>
+        <?php endif; ?>
     </div>
 
     <div class="admin-card">
@@ -147,16 +182,19 @@ $testimonials = get_data('testimonials');
                         <th>Client</th>
                         <th>Feedback</th>
                         <th>Rating</th>
-                        <th style="width: 140px;" class="text-end">Actions</th>
+                        <th>Status</th>
+                        <th style="width: 100px;" class="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($testimonials)): ?>
                         <tr>
-                            <td colspan="5" class="text-center py-4 text-muted">No testimonials found. Click "Add Testimonial" to add one.</td>
+                            <td colspan="6" class="text-center py-4 text-muted">No testimonials found. Click "Add Testimonial" to add one.</td>
                         </tr>
                     <?php else: ?>
-                        <?php foreach ($testimonials as $t): ?>
+                        <?php foreach ($testimonials as $t):
+                            $isActive = (!isset($t['is_active']) || (int)$t['is_active'] === 1);
+                        ?>
                             <tr>
                                 <td>
                                     <img src="../<?= htmlspecialchars($t['avatar'] ?? 'assets/img/team/team_1.jpg'); ?>" alt="" style="width: 44px; height: 44px; object-fit: cover; border-radius: 50%; border: 1px solid var(--border-color);">
@@ -175,14 +213,32 @@ $testimonials = get_data('testimonials');
                                         <?= str_repeat('★', (int)($t['rating'] ?? 5)); ?>
                                     </span>
                                 </td>
+                                <td>
+                                    <?= render_admin_status_toggle('testimonials', $t['id'], $isActive, has_permission('testimonials', 'edit')); ?>
+                                </td>
                                 <td class="text-end">
                                     <div class="action-btns">
+                                        <?= render_admin_view_btn([
+                                            'title'      => $t['name'] ?? '',
+                                            'subtitle'   => $t['role'] ?? '',
+                                            'badge'      => $isActive ? 'Active' : 'Inactive',
+                                            'badgeCls'   => $isActive ? 'bg-success' : 'bg-secondary',
+                                            'image'      => '../' . (!empty($t['avatar']) ? $t['avatar'] : 'assets/img/team/team_1.jpg'),
+                                            'imageRound' => true,
+                                            'fields'     => [
+                                                ['label' => 'Rating', 'value' => str_repeat('★', (int)($t['rating'] ?? 5)) . ' (' . (int)($t['rating'] ?? 5) . '/5)']
+                                            ],
+                                            'sections'   => [
+                                                ['title' => 'Client Feedback', 'text' => $t['content'] ?? '']
+                                            ],
+                                            'editUrl'    => has_permission('testimonials', 'edit') ? 'testimonials?action=edit&id=' . urlencode((string)$t['id']) : '',
+                                            'publicUrl'  => '../about'
+                                        ]); ?>
+                                        <?php if (has_permission('testimonials', 'edit')): ?>
                                         <a href="testimonials?action=edit&id=<?= $t['id']; ?>" class="btn btn-sm btn-outline-admin" title="Edit">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        <a href="testimonials?action=delete&id=<?= $t['id']; ?>&csrf=<?= csrf_token(); ?>" class="btn btn-sm btn-outline-danger" title="Delete">
-                                            <i class="fas fa-trash-alt"></i>
-                                        </a>
+                                        <?php endif; ?>
                                     </div>
                                 </td>
                             </tr>

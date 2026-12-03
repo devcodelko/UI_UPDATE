@@ -1,0 +1,101 @@
+[
+    {
+        "id": 1,
+        "page_key": "home",
+        "page_name": "Home Page (index)",
+        "meta_title": "Varion Consulting | Clarity • Alignment • Transformation | AI & Digital Solutions",
+        "meta_desc": "Varion Consulting drives enterprise growth through cutting-edge AI, machine learning, cloud infrastructure, cybersecurity, and strategic digital transformation solutions.",
+        "meta_keywords": "Varion Consulting, Varion Advisors, Artificial Intelligence, Machine Learning, Cloud Computing, Cyber Security, Software Development, Data Analytics, Digital Transformation, IT Consulting India",
+        "updated_at": "2026-12-02 10:42:40"
+    },
+    {
+        "id": 2,
+        "page_key": "about",
+        "page_name": "About Us (about)",
+        "meta_title": "About Us | Varion Consulting - Empowering Business Transformation",
+        "meta_desc": "Learn about Varion Consulting - empowering business transformation through AI, advanced data analytics, and cloud engineering.",
+        "meta_keywords": "About Varion Consulting, Varion Advisors, Management Consulting, Technology Advisory, IT Strategy, Digital Innovation, Enterprise Architecture",
+        "updated_at": "2026-12-02 15:16:28"
+    },
+    {
+        "id": 3,
+        "page_key": "services",
+        "page_name": "Services (services)",
+        "meta_title": "Services | Varion Consulting - AI, Cloud, Cybersecurity & Software",
+        "meta_desc": "Explore Varion Consulting cutting-edge technology and digital transformation services.",
+        "meta_keywords": "Data Bank Management, Cybersecurity Risk Assessment, Custom Software Development, Data Analytics Engineering, Business Intelligence Consulting, Digital Marketing, Varion Consulting Services",
+        "updated_at": "2026-12-02 10:42:40"
+    },
+    {
+        "id": 4,
+        "page_key": "projects",
+        "page_name": "Projects Portfolio (project)",
+        "meta_title": "Varion Consulting | Projects",
+        "meta_desc": "Explore Varion Advisors Analytics showcase projects, enterprise platforms, and digital solutions.",
+        "meta_keywords": "Varion Advisors Analytics, Projects, Web Applications, Mobile Applications, Portfolio, CRM Solutions",
+        "updated_at": "2026-12-02 10:42:40"
+    },
+    {
+        "id": 5,
+        "page_key": "team",
+        "page_name": "Our Team (team)",
+        "meta_title": "Our Team - Varion Advisors Analytics",
+        "meta_desc": "Meet the leadership, data scientists, cloud architects, and governance advisors behind Varion Advisors Analytics.",
+        "meta_keywords": "Varion Advisors Analytics, Leadership, Executive Team, Data Scientists, Engineers",
+        "updated_at": "2026-12-02 10:42:40"
+    },
+    {
+        "id": 6,
+        "page_key": "blog",
+        "page_name": "Blogs & Insights (blog)",
+        "meta_title": "Blogs & Insights | Varion Advisors - Tech, AI & Business Trends",
+        "meta_desc": "Stay informed with cutting-edge insights, expert analyses, and industry trends covering Artificial Intelligence, cybersecurity, fintech, and digital transformation.",
+        "meta_keywords": "Varion Advisors Blog, Technology Insights, AI Trends, Cybercrime Analysis, Cloud Computing Articles, Data Analytics Whitepapers, Digital Transformation News",
+        "updated_at": "2026-12-02 10:42:40"
+    },
+    {
+        "id": 7,
+        "page_key": "blog-details",
+        "page_name": "Blog Details Template (blog-details)",
+        "meta_title": "{title} - Varion Advisors Analytics",
+        "meta_desc": "{excerpt}",
+        "meta_keywords": "Varion Advisors Analytics Blog, {category}, {title}, {tags}",
+        "updated_at": "2026-12-02 10:42:40"
+    },
+    {
+        "id": 8,
+        "page_key": "careers",
+        "page_name": "Careers (careers)",
+        "meta_title": "Careers | Join Varion Advisors - Build the Future with Us",
+        "meta_desc": "Join Varion Advisors and shape the future of technology and enterprise consulting. Discover exciting career opportunities in AI, software engineering, and data analytics.",
+        "meta_keywords": "Varion Advisors Careers, Tech Jobs Lucknow, Mumbai Tech Jobs, Software Engineer Hiring, Data Scientist Jobs, UX UI Designer, Product Management Careers",
+        "updated_at": "2026-12-02 10:42:40"
+    },
+    {
+        "id": 9,
+        "page_key": "career-details",
+        "page_name": "Career Details Template (career-details)",
+        "meta_title": "{title} - Careers | Varion Advisors Analytics",
+        "meta_desc": "{overview}",
+        "meta_keywords": "Varion Advisors Analytics Careers, Job Openings, {title}, {department}, Tech Jobs",
+        "updated_at": "2026-12-02 10:42:40"
+    },
+    {
+        "id": 10,
+        "page_key": "contact",
+        "page_name": "Contact Us (contact)",
+        "meta_title": "Contact Us | Varion Consulting - Connect With Our Experts",
+        "meta_desc": "Get in touch with Varion Consulting for expert technology consulting, enterprise solutions, and strategic advisory. Offices in Lucknow and Mumbai.",
+        "meta_keywords": "Contact Varion Consulting, Varion Advisors Office, Lucknow Office, Mumbai Office, IT Consultation, Enterprise Tech Support, Hire Varion Advisors",
+        "updated_at": "2026-12-02 10:42:40"
+    },
+    {
+        "id": 11,
+        "page_key": "privacy-policy",
+        "page_name": "Privacy Policy (privacy-policy)",
+        "meta_title": "Privacy Policy | Varion Advisors Analytics",
+        "meta_desc": "At Varion Advisors Analytics Pvt Ltd, we are committed to protecting the privacy and confidentiality of the personal information of our website visitors and users.",
+        "meta_keywords": "Privacy Policy, Varion Advisors Analytics, Data Privacy, User Terms, Data Security, IT Consulting Privacy",
+        "updated_at": "2026-12-02 10:42:40"
+    }
+]

@@ -4,9 +4,10 @@ $currentPage = 'privacy-policy';
 require_once __DIR__ . '/includes/db.php';
 $policy = get_data('privacy_policy');
 
-$pageTitle = !empty($policy['meta_title']) ? $policy['meta_title'] : (($policy['title'] ?? 'Privacy Policy') . ' | Varion Advisors Analytics');
-$pageDesc = !empty($policy['meta_description']) ? $policy['meta_description'] : 'Read the official Privacy Policy of Varion Advisors Analytics Pvt Ltd. Learn how we collect, use, and protect your information.';
-$pageKeywords = 'Privacy Policy, Varion Advisors Analytics, Data Privacy, User Terms, Data Security, IT Consulting Privacy';
+$seoMeta = get_page_seo('privacy-policy');
+$pageTitle = !empty($policy['meta_title']) ? $policy['meta_title'] : $seoMeta['meta_title'];
+$pageDesc = !empty($policy['meta_description']) ? $policy['meta_description'] : $seoMeta['meta_desc'];
+$pageKeywords = !empty($policy['meta_keywords']) ? $policy['meta_keywords'] : $seoMeta['meta_keywords'];
 
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';
