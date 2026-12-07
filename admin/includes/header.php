@@ -269,8 +269,8 @@ $adminSectionVisible = has_permission('users', 'view') || has_permission('activi
     <div class="admin-main">
         <!-- Topbar -->
         <header class="admin-topbar">
-            <div class="d-flex align-items-center">
-                <button class="btn btn-outline-secondary btn-sm me-3 d-lg-none" id="toggleSidebarBtn">
+            <div class="d-flex align-items-center admin-topbar-left">
+                <button class="btn btn-outline-secondary btn-sm me-2 me-sm-3 flex-shrink-0 d-lg-none" id="toggleSidebarBtn" aria-label="Toggle Menu">
                     <i class="fas fa-bars"></i>
                 </button>
                 <h1 class="admin-topbar-title"><?= htmlspecialchars($pageTitle); ?></h1>
@@ -330,13 +330,22 @@ $adminSectionVisible = has_permission('users', 'view') || has_permission('activi
                     <i class="fas fa-globe"></i>
                     <span>Visit Site</span>
                 </a>
+                <?php
+                $topbarUsername = is_array($_SESSION['admin_user'] ?? null) ? ($_SESSION['admin_user']['username'] ?? 'Admin') : ($_SESSION['admin_user'] ?? 'Admin');
+                $topbarRoleLabel = get_role_label(current_admin_role());
+                $topbarRoleCls = get_role_badge_class(current_admin_role());
+                ?>
                 <div class="dropdown">
-                    <button class="btn btn-sm btn-outline-admin dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
-                        <i class="fas fa-user-circle text-primary fs-5"></i>
-                        <span><?= htmlspecialchars(is_array($_SESSION['admin_user'] ?? null) ? ($_SESSION['admin_user']['username'] ?? 'Admin') : ($_SESSION['admin_user'] ?? 'Admin')); ?></span>
-                        <span class="badge rounded-pill <?= get_role_badge_class(current_admin_role()); ?> fs-10px"><?= htmlspecialchars(get_role_label(current_admin_role())); ?></span>
+                    <button class="btn btn-sm btn-outline-admin dropdown-toggle d-flex align-items-center gap-2 admin-user-btn" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle text-primary fs-5 flex-shrink-0"></i>
+                        <span class="admin-user-name"><?= htmlspecialchars($topbarUsername); ?></span>
+                        <span class="badge rounded-pill <?= $topbarRoleCls; ?> fs-10px d-none d-sm-inline-flex"><?= htmlspecialchars($topbarRoleLabel); ?></span>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                        <li class="px-3 py-2 border-bottom d-sm-none">
+                            <div class="fw-bold text-dark fs-13px"><?= htmlspecialchars($topbarUsername); ?></div>
+                            <span class="badge rounded-pill <?= $topbarRoleCls; ?> fs-10px mt-1"><?= htmlspecialchars($topbarRoleLabel); ?></span>
+                        </li>
                         <li><a class="dropdown-item py-2" href="profile"><i class="fas fa-user-cog me-2 text-muted"></i> Profile &amp; Password</a></li>
                         <?php if (has_permission('settings', 'view')): ?>
                             <li><a class="dropdown-item py-2" href="settings"><i class="fas fa-cog me-2 text-muted"></i> Site Settings</a></li>

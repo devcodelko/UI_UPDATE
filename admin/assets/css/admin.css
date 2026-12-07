@@ -382,6 +382,15 @@ body {
 }
 
 /* Tables */
+.admin-table-responsive,
+.admin-card > .table-responsive {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .admin-table {
   width: 100%;
   margin: 0;
@@ -734,6 +743,10 @@ body {
 
   .admin-main {
     margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
   }
 
   .admin-content {
@@ -742,6 +755,75 @@ body {
 
   .admin-topbar {
     padding: 14px 18px;
+    gap: 12px;
+  }
+
+  .admin-topbar-left {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .admin-topbar-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .admin-user-menu {
+    flex-shrink: 0;
+    gap: 10px;
+  }
+
+  .admin-table-responsive .admin-table,
+  .table-responsive .admin-table {
+    min-width: 680px;
+  }
+
+  .admin-table-responsive .admin-table th,
+  .table-responsive .admin-table th {
+    white-space: nowrap;
+    padding: 12px 14px;
+  }
+
+  .admin-table-responsive .admin-table td,
+  .table-responsive .admin-table td {
+    padding: 12px 14px;
+  }
+
+  .admin-table td .badge {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .admin-topbar {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .admin-topbar-title {
+    font-size: 16px;
+  }
+
+  .admin-user-menu {
+    gap: 8px;
+  }
+
+  .admin-user-btn {
+    padding: 6px 10px !important;
+    max-width: 145px;
+  }
+
+  .admin-user-name {
+    display: inline-block;
+    max-width: 82px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .admin-notif-dropdown {
+    width: min(350px, calc(100vw - 24px));
   }
 }
 

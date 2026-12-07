@@ -37,6 +37,8 @@ $siteEmail = $settings['email'] ?? 'info@varionadvisors.com';
                         <i class="fal fa-times"></i>
                     </button>
                 </div>
+                <?php if (false): ?>
+                <!-- Dynamic Header Menu (commented out - using static menu below)
                 <ul class="navbar-nav m-auto mb-2 mb-lg-0">
                     <?php
                     $dynamicHeaderMenu = function_exists('get_header_menu_items') ? get_header_menu_items(true) : [];
@@ -65,6 +67,34 @@ $siteEmail = $settings['email'] ?? 'info@varionadvisors.com';
                         <a class="nav-link <?= $isMenuCurrent ? 'active' : ''; ?>" href="<?= htmlspecialchars($mUrl); ?>"<?= $targetAttr; ?>><?= htmlspecialchars($mLabel); ?></a>
                     </li>
                     <?php endforeach; ?>
+                </ul>
+                -->
+                <?php endif; ?>
+                <ul class="navbar-nav m-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link <?= ($currentPage === 'home') ? 'active' : ''; ?>" href="./">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= ($currentPage === 'about') ? 'active' : ''; ?>" href="about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= ($currentPage === 'services') ? 'active' : ''; ?>" href="services">Service</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= ($currentPage === 'projects') ? 'active' : ''; ?>" href="project">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= ($currentPage === 'team') ? 'active' : ''; ?>" href="team">Team</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= ($currentPage === 'blog' || $currentPage === 'blog-details') ? 'active' : ''; ?>" href="blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= ($currentPage === 'careers' || $currentPage === 'career-details') ? 'active' : ''; ?>" href="careers">Careers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= ($currentPage === 'contact') ? 'active' : ''; ?>" href="contact">Contact Us</a>
+                    </li>
                 </ul>
                 <div class="nav-side">
                     <?php

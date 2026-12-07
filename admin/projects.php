@@ -612,12 +612,12 @@ require_once __DIR__ . '/includes/header.php';
                 <table class="table admin-table align-middle">
                     <thead>
                         <tr>
-                            <th style="width: 40px;">#</th>
-                            <th>Project Name</th>
-                            <th>Category</th>
-                            <th>Status</th>
-                            <th>Color Theme</th>
-                            <th>Visibility</th>
+                            <th style="width: 48px;">#</th>
+                            <th style="min-width: 190px;">Project Name</th>
+                            <th style="min-width: 220px;">Category</th>
+                            <th style="min-width: 100px;">Status</th>
+                            <th style="min-width: 130px;">Color Theme</th>
+                            <th style="min-width: 110px;">Visibility</th>
                             <th style="width: 100px;" class="text-end">Manage</th>
                         </tr>
                     </thead>

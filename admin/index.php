@@ -246,7 +246,7 @@ $settings = get_data('settings');
                         <?php if (empty($messages)): ?>
                             <tr>
                                 <td colspan="4" class="text-center py-4 text-muted">
-                                    <i class="fal fa-inbox fs-3 d-block mb-2"></i>
+                                    <i class="fas fa-inbox fs-3 d-block mb-2 opacity-50"></i>
                                     No inquiry messages received yet.
                                 </td>
                             </tr>
@@ -294,7 +294,7 @@ $settings = get_data('settings');
                         <?php if (empty($applications)): ?>
                             <tr>
                                 <td colspan="4" class="text-center py-4 text-muted">
-                                    <i class="fal fa-folder-open fs-3 d-block mb-2"></i>
+                                    <i class="far fa-folder-open fs-3 d-block mb-2 opacity-50"></i>
                                     No job applications submitted yet.
                                 </td>
                             </tr>
