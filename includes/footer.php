@@ -209,8 +209,8 @@ $social = $settings['social'] ?? [];
                             <div class="d-flex align-items-center gap-2 flex-wrap mt-2">
                                 <span class="badge bg-white text-secondary border px-2 py-1 fs-12px" id="modalTeamSkill">Skill / Domain</span>
                                 <div class="d-inline-flex align-items-center gap-2 ms-auto" id="modalTeamLinks">
-                                    <a href="#" id="modalTeamLinkedin" target="_blank" class="btn btn-sm btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                                    <a href="#" id="modalTeamEmail" class="btn btn-sm btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;" title="Email"><i class="fal fa-envelope"></i></a>
+                                    <a href="#" id="modalTeamLinkedin" target="_blank" rel="noopener noreferrer" class="modal-team-social-btn is-linkedin" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" id="modalTeamEmail" class="modal-team-social-btn is-email" title="Email" aria-label="Email"><i class="fal fa-envelope"></i></a>
                                 </div>
                             </div>
                         </div>

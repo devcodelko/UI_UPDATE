@@ -218,7 +218,7 @@ $settings = get_data('settings');
             <?php if (has_permission('error_logs', 'view')): ?>
                 <a href="error-logs" class="btn btn-outline-admin"><i class="fas fa-bug text-danger me-1"></i> Error Logs</a>
             <?php endif; ?>
-            <a href="../" target="_blank" class="btn btn-primary-admin ms-auto"><i class="fas fa-external-link-alt me-1"></i> View Live Site</a>
+            <!-- <a href="../" target="_blank" class="btn btn-primary-admin ms-auto"><i class="fas fa-external-link-alt me-1"></i> View Live Site</a> -->
         </div>
     </div>
 </div>
@@ -227,7 +227,7 @@ $settings = get_data('settings');
     <?php if (has_permission('messages', 'view')): ?>
     <!-- Recent Contact Inquiries -->
     <div class="col-lg-6">
-        <div class="admin-card mb-0">
+        <div class="admin-card mb- 0">
             <div class="admin-card-header">
                 <h3 class="admin-card-title"><i class="fas fa-envelope me-2 text-primary"></i> Recent Inquiries</h3>
                 <a href="messages" class="btn btn-sm btn-outline-admin">View All</a>
@@ -317,6 +317,7 @@ $settings = get_data('settings');
                                             <span class="text-muted fs-12px">None</span>
                                         <?php endif; ?>
                                     </td>
+                                    
                                 </tr>
                             <?php endforeach; ?>
                         <?php endif; ?>

@@ -337,13 +337,13 @@ $teamHeader = get_page_header('team');
     <?php endif; ?>
 
     <!-- Listing View -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
             <h2 class="h4 fw-bold mb-1">Team Members</h2>
             <p class="text-muted mb-0">Manage leadership, executive advisors, and department heads displayed on the website.</p>
         </div>
         <?php if (has_permission('team', 'create')): ?>
-        <a href="team?action=create" class="btn btn-admin-primary">
+        <a href="team?action=create" class="btn btn-admin-primary text-nowrap flex-shrink-0">
             <i class="fas fa-plus me-1"></i> Add New Member
         </a>
         <?php endif; ?>
