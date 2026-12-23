@@ -97,8 +97,8 @@ require_once __DIR__ . '/includes/header.php';
             <!-- 2. Rich WYSIWYG Editor for Policy Content -->
             <div class="admin-card mb-4">
                 <div class="admin-card-header d-flex justify-content-between align-items-center">
-                    <h3 class="admin-card-title"><i class="fas fa-file-contract text-warning me-2"></i> Policy Content (Rich WYSIWYG Editor)</h3>
-                    <span class="badge bg-light text-dark border">Summernote Editor</span>
+                    <h3 class="admin-card-title"><i class="fas fa-file-contract text-warning me-2"></i> Policy Content</h3>
+                    
                 </div>
                 <div class="admin-card-body">
                     <div class="mb-2">
